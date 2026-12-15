@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         String    @default("OWNER")
+  business     Business?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Business {
+  id                      String        @id @default(cuid())
+  ownerId                 String        @unique
+  owner                   User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name                    String
+  slug                    String        @unique
+  category                String        @default("Barber Shop")
+  description             String        @default("")
+  address                 String        @default("")
+  phone                   String        @default("")
+  timezone                String        @default("America/Los_Angeles")
+  currency                String        @default("USD")
+  slotIntervalMinutes     Int           @default(15)
+  bufferMinutes           Int           @default(10)
+  minNoticeMinutes        Int           @default(120)
+  maxAdvanceDays          Int           @default(30)
+  cancellationWindowHours Int           @default(24)
+  isDemo                  Boolean       @default(false)
+  services                Service[]
+  staff                   StaffMember[]
+  bookings                Booking[]
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+}
+
+model Service {
+  id              String    @id @default(cuid())
+  businessId      String
+  business        Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name            String
+  description     String    @default("")
+  durationMinutes Int
+  priceCents      Int
+  depositCents    Int
+  isActive        Boolean   @default(true)
+  sortOrder       Int       @default(0)
+  bookings        Booking[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([businessId, isActive])
+}
+
+model StaffMember {
+  id           String             @id @default(cuid())
+  businessId   String
+  business     Business           @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name         String
+  roleTitle    String             @default("Specialist")
+  bio          String             @default("")
+  isActive     Boolean            @default(true)
+  workingHours StaffWorkingHour[]
+  breaks       StaffBreak[]
+  daysOff      StaffDayOff[]
+  bookings     Booking[]
+  timeBlocks   StaffTimeBlock[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  @@index([businessId, isActive])
+}
+
+model StaffWorkingHour {
+  id        String      @id @default(cuid())
+  staffId   String
+  staff     StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  // 0 = Sunday .. 6 = Saturday
+  dayOfWeek Int
+  isWorking Boolean     @default(true)
+  startTime String
+  endTime   String
+
+  @@unique([staffId, dayOfWeek])
+}
+
+model StaffBreak {
+  id        String      @id @default(cuid())
+  staffId   String
+  staff     StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  // Null means the break applies on every working day
+  dayOfWeek Int?
+  label     String      @default("Lunch break")
+  startTime String
+  endTime   String
+}
+
+model StaffDayOff {
+  id      String      @id @default(cuid())
+  staffId String
+  staff   StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  // YYYY-MM-DD in business timezone
+  date    String
+  reason  String      @default("Day off")
+
+  @@unique([staffId, date])
+}
+
+model Booking {
+  id                 String           @id @default(cuid())
+  businessId         String
+  business           Business         @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  serviceId          String
+  service            Service          @relation(fields: [serviceId], references: [id])
+  staffId            String
+  staff              StaffMember      @relation(fields: [staffId], references: [id])
+  customerName       String
+  customerEmail      String
+  customerPhone      String           @default("")
+  notes              String           @default("")
+  startAt            DateTime
+  endAt              DateTime
+  bufferMinutes      Int              @default(0)
+  // CONFIRMED | COMPLETED | CANCELLED | NO_SHOW
+  status             String           @default("CONFIRMED")
+  priceCents         Int
+  depositCents       Int
+  // HELD_DEMO | REFUNDED_DEMO | FORFEITED_DEMO | HELD_STRIPE | REFUNDED_STRIPE | FORFEITED_STRIPE | NONE
+  depositStatus      String           @default("HELD_DEMO")
+  // DEMO | STRIPE
+  paymentProvider    String           @default("DEMO")
+  paymentReference   String           @default("")
+  manageToken        String           @unique
+  cancelledAt        DateTime?
+  cancellationReason String?
+  reminders          Reminder[]
+  timeBlocks         StaffTimeBlock[]
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@index([businessId, startAt])
+  @@index([staffId, startAt])
+}
+
+model StaffTimeBlock {
+  id               String      @id @default(cuid())
+  staffId          String
+  staff            StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  bookingId        String
+  booking          Booking     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  // UTC epoch minute; unique constraint prevents concurrent double bookings
+  blockStartMinute Int
+
+  @@unique([staffId, blockStartMinute])
+  @@index([bookingId])
+}
+
+model Reminder {
+  id             String    @id @default(cuid())
+  bookingId      String
+  booking        Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  // CONFIRMATION | REMINDER_24H | REMINDER_2H
+  type           String
+  channel        String    @default("EMAIL")
+  recipientEmail String
+  scheduledFor   DateTime
+  // PENDING | SENT | CANCELLED | FAILED
+  status         String    @default("PENDING")
+  sentAt         DateTime?
+  deliveryNote   String    @default("")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status, scheduledFor])
+}

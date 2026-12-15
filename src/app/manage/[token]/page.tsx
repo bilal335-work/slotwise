@@ -1,0 +1,104 @@
+import { notFound } from "next/navigation";
+import { prisma } from "@/lib/db";
+import { todayDateInZone } from "@/lib/format";
+import { ManageBookingClient } from "@/components/ManageBookingClient";
+
+export const dynamic = "force-dynamic";
+
+export default async function ManageBookingPage({
+  params,
+}: {
+  params: Promise<{ token: string }>;
+}) {
+  const { token } = await params;
+
+  const booking = await prisma.booking.findUnique({
+    where: { manageToken: token },
+    include: {
+      business: {
+        include: {
+          staff: {
+            where: { isActive: true },
+            orderBy: { createdAt: "asc" },
+          },
+        },
+      },
+      service: true,
+      staff: true,
+      reminders: { orderBy: { scheduledFor: "asc" } },
+    },
+  });
+
+  if (!booking) {
+    notFound();
+  }
+
+  const now = new Date();
+  const hoursUntilStart = (booking.startAt.getTime() - now.getTime()) / 3_600_000;
+  const eligibleForRefund = hoursUntilStart >= booking.business.cancellationWindowHours;
+  const canModifyOnline =
+    booking.status === "CONFIRMED" && booking.startAt.getTime() > now.getTime();
+
+  return (
+    <div className="min-h-screen bg-[#faf6ef] px-6 py-10 text-[#1c1917]">
+      <div className="mx-auto max-w-2xl">
+        <ManageBookingClient
+          manageToken={token}
+          booking={{
+            id: booking.id,
+            status: booking.status,
+            startAtIso: booking.startAt.toISOString(),
+            endAtIso: booking.endAt.toISOString(),
+            customerName: booking.customerName,
+            customerEmail: booking.customerEmail,
+            customerPhone: booking.customerPhone,
+            notes: booking.notes,
+            priceCents: booking.priceCents,
+            depositCents: booking.depositCents,
+            depositStatus: booking.depositStatus,
+            paymentProvider: booking.paymentProvider,
+            paymentReference: booking.paymentReference,
+            cancellationReason: booking.cancellationReason,
+          }}
+          business={{
+            name: booking.business.name,
+            slug: booking.business.slug,
+            address: booking.business.address,
+            phone: booking.business.phone,
+            timezone: booking.business.timezone,
+            currency: booking.business.currency,
+            maxAdvanceDays: booking.business.maxAdvanceDays,
+            cancellationWindowHours: booking.business.cancellationWindowHours,
+            isDemo: booking.business.isDemo,
+          }}
+          service={{
+            id: booking.service.id,
+            name: booking.service.name,
+            durationMinutes: booking.service.durationMinutes,
+          }}
+          staff={{
+            id: booking.staff.id,
+            name: booking.staff.name,
+            roleTitle: booking.staff.roleTitle,
+          }}
+          allStaff={booking.business.staff.map((s) => ({
+            id: s.id,
+            name: s.name,
+            roleTitle: s.roleTitle,
+          }))}
+          reminders={booking.reminders.map((r) => ({
+            id: r.id,
+            type: r.type,
+            status: r.status,
+            scheduledForIso: r.scheduledFor.toISOString(),
+            sentAtIso: r.sentAt ? r.sentAt.toISOString() : null,
+            deliveryNote: r.deliveryNote,
+          }))}
+          todayDate={todayDateInZone(booking.business.timezone)}
+          eligibleForRefund={eligibleForRefund}
+          canModifyOnline={canModifyOnline}
+        />
+      </div>
+    </div>
+  );
+}
