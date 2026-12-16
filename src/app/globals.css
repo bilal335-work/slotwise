@@ -28,3 +28,140 @@ body {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes slotwise-switch-on {
+  0% {
+    transform: translateX(0) scaleX(1);
+    transform-origin: left center;
+  }
+  45% {
+    transform: translateX(6px) scaleX(1.36);
+    transform-origin: left center;
+  }
+  100% {
+    transform: translateX(20px) scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+@keyframes slotwise-switch-off {
+  0% {
+    transform: translateX(20px) scaleX(1);
+    transform-origin: right center;
+  }
+  45% {
+    transform: translateX(14px) scaleX(1.36);
+    transform-origin: right center;
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+    transform-origin: right center;
+  }
+}
+
+.slotwise-switch-on {
+  animation: slotwise-switch-on 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slotwise-switch-off {
+  animation: slotwise-switch-off 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slotwise-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.slotwise-skeleton {
+  background: linear-gradient(
+    90deg,
+    #f4efe8 0%,
+    rgba(176, 138, 60, 0.16) 50%,
+    #f4efe8 100%
+  );
+  background-size: 200% 100%;
+  animation: slotwise-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes slotwise-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slotwise-reveal {
+  animation: slotwise-reveal 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slotwise-progress-fill {
+  0% {
+    transform: scaleX(0.06);
+  }
+  100% {
+    transform: scaleX(0.88);
+  }
+}
+
+@keyframes slotwise-progress-sheen {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.slotwise-progress-sheen {
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    rgba(176, 138, 60, 0.35) 0%,
+    rgba(176, 138, 60, 0.62) 50%,
+    rgba(176, 138, 60, 0.35) 100%
+  );
+  background-size: 200% 100%;
+  animation:
+    slotwise-progress-fill 2600ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    slotwise-progress-sheen 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .slotwise-switch-on,
+  .slotwise-switch-off,
+  .slotwise-skeleton,
+  .slotwise-reveal,
+  .slotwise-progress-sheen {
+    animation: none !important;
+  }
+
+  .slotwise-progress-sheen {
+    transform: scaleX(0.88);
+  }
+
+  /* Knob still lands on the correct side without the slide. */
+  .slotwise-switch-on {
+    transform: translateX(20px);
+  }
+
+  .slotwise-switch-off {
+    transform: translateX(0);
+  }
+}

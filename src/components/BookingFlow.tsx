@@ -5,6 +5,7 @@ import Link from "next/link";
 import { DateTime } from "luxon";
 import { Calendar, CheckCircle2, Clock, CreditCard, User } from "lucide-react";
 import { formatDuration, formatMoney } from "@/lib/format";
+import { SlotsSkeleton } from "@/components/SlotsSkeleton";
 
 interface PublicService {
   id: string;
@@ -484,14 +485,20 @@ export function BookingFlow({
           </div>
 
           <div className="mt-5 border-t border-[#e2d7cf] pt-5">
+            <span className="sr-only" role="status" aria-live="polite">
+              {loadingSlots ? "Checking live openings..." : ""}
+            </span>
             {loadingSlots ? (
-              <p className="py-6 text-sm text-[#6f5f63]">Checking live openings...</p>
+              <SlotsSkeleton />
             ) : slotsError ? (
               <p className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]">
                 {slotsError}
               </p>
             ) : groupedSlots.length === 0 ? (
-              <div className="rounded-sm border border-[#e2d7cf] bg-[#fbf9f6] p-5 text-sm text-[#6f5f63]">
+              <div
+                key={`${selectedDate}-${selectedStaffId}-${selectedServiceId}-empty`}
+                className="slotwise-reveal rounded-sm border border-[#e2d7cf] bg-[#fbf9f6] p-5 text-sm text-[#6f5f63]"
+              >
                 No open slots left on{" "}
                 <span className="font-mono-num font-medium text-[#241419]">
                   {selectedDate}
@@ -499,7 +506,10 @@ export function BookingFlow({
                 . Try another day or choose &ldquo;First available&rdquo; above.
               </div>
             ) : (
-              <div className="space-y-5">
+              <div
+                key={`${selectedDate}-${selectedStaffId}-${selectedServiceId}`}
+                className="slotwise-reveal space-y-5"
+              >
                 {groupedSlots.map((group) => (
                   <div key={group.label}>
                     <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6f5f63]">
@@ -646,13 +656,26 @@ export function BookingFlow({
             <button
               type="submit"
               disabled={submitting || !selectedSlot || !selectedService}
-              className="w-full rounded-sm bg-[#5c1a24] px-5 py-3 text-sm font-semibold text-[#fbf9f6] transition hover:bg-[#47131c] disabled:cursor-not-allowed disabled:opacity-50"
+              aria-busy={submitting}
+              className={`relative w-full overflow-hidden rounded-sm bg-[#5c1a24] px-5 py-3 text-sm font-semibold text-[#fbf9f6] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c1a24] ${
+                submitting
+                  ? "cursor-wait"
+                  : "hover:bg-[#47131c] disabled:cursor-not-allowed disabled:opacity-50"
+              }`}
             >
-              {submitting
-                ? "Locking slot & recording deposit..."
-                : selectedService && selectedSlot
-                  ? `Confirm & hold ${formatMoney(selectedService.depositCents, business.currency)} deposit (${stripeEnabled ? "Stripe" : "Demo"})`
-                  : "Pick a time slot above to continue"}
+              {submitting && (
+                <span
+                  aria-hidden="true"
+                  className="slotwise-progress-sheen pointer-events-none absolute inset-0 border-b-2 border-[#b08a3c]"
+                />
+              )}
+              <span className="relative z-10">
+                {submitting
+                  ? "Locking slot & recording deposit..."
+                  : selectedService && selectedSlot
+                    ? `Confirm & hold ${formatMoney(selectedService.depositCents, business.currency)} deposit (${stripeEnabled ? "Stripe" : "Demo"})`
+                    : "Pick a time slot above to continue"}
+              </span>
             </button>
           </form>
         </section>

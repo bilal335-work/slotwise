@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
 import { formatDateInZone, formatMoney, formatTimeInZone } from "@/lib/format";
 import { BookingStatusBadge, DepositStatusBadge } from "@/components/StatusBadge";
+import { BookingStatusTabs } from "@/components/BookingStatusTabs";
 
 export const dynamic = "force-dynamic";
 
@@ -52,28 +53,7 @@ export default async function DashboardBookingsPage({
           </h1>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
-          {STATUS_TABS.map((tab) => {
-            const active = tab.key === activeFilter;
-            return (
-              <Link
-                key={tab.key}
-                href={
-                  tab.key === "ALL"
-                    ? "/dashboard/bookings"
-                    : `/dashboard/bookings?status=${tab.key}`
-                }
-                className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition ${
-                  active
-                    ? "border-[#5c1a24] bg-[#5c1a24] text-[#fbf9f6]"
-                    : "border-[#e2d7cf] bg-[#ffffff] text-[#6f5f63] hover:text-[#241419]"
-                }`}
-              >
-                {tab.label}
-              </Link>
-            );
-          })}
-        </div>
+        <BookingStatusTabs tabs={STATUS_TABS} activeFilter={activeFilter} />
       </div>
 
       <div className="overflow-x-auto rounded-sm border border-[#e2d7cf] bg-[#ffffff]">

@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { DateTime } from "luxon";
 import { formatDuration, formatMoney } from "@/lib/format";
 import { BookingStatusBadge, DepositStatusBadge } from "@/components/StatusBadge";
+import { HoldToConfirmButton } from "@/components/HoldToConfirmButton";
+import { SlotsSkeleton } from "@/components/SlotsSkeleton";
 
 interface ManageProps {
   manageToken: string;
@@ -341,14 +343,20 @@ export function ManageBookingClient(props: ManageProps) {
                 </div>
 
                 <div className="mt-3">
+                  <span className="sr-only" role="status" aria-live="polite">
+                    {loadingSlots ? "Loading open slots..." : ""}
+                  </span>
                   {loadingSlots ? (
-                    <p className="text-xs text-[#6f5f63]">Loading open slots...</p>
+                    <SlotsSkeleton variant="compact" />
                   ) : slots.length === 0 ? (
                     <p className="text-xs text-[#6f5f63]">
                       No openings on that day. Try another date.
                     </p>
                   ) : (
-                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                    <div
+                      key={`${newDate}-${newStaffId}`}
+                      className="slotwise-reveal grid grid-cols-3 gap-2 sm:grid-cols-5"
+                    >
                       {slots.map((s) => (
                         <button
                           key={s.startAt}
@@ -397,14 +405,16 @@ export function ManageBookingClient(props: ManageProps) {
                   className="mt-3 w-full rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-xs text-[#241419]"
                 />
                 <div className="mt-3 flex gap-2">
-                  <button
-                    type="button"
+                  <HoldToConfirmButton
+                    label="Confirm cancellation"
+                    busyLabel="Cancelling..."
+                    busy={actionLoading}
                     disabled={actionLoading}
-                    onClick={handleCancel}
-                    className="rounded-sm bg-[#5c1a24] px-4 py-2 text-xs font-semibold text-[#fbf9f6] transition hover:bg-[#47131c] disabled:opacity-50"
-                  >
-                    {actionLoading ? "Cancelling..." : "Confirm cancellation"}
-                  </button>
+                    onConfirm={handleCancel}
+                    hint="Hold to confirm"
+                    hintPosition="below"
+                    className="rounded-sm px-4 py-2 font-semibold"
+                  />
                 </div>
               </div>
             )}

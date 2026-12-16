@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { HoldToConfirmButton } from "@/components/HoldToConfirmButton";
 
 export function BookingActionsClient({
   bookingId,
@@ -62,14 +63,16 @@ export function BookingActionsClient({
         {loading === "NO_SHOW" ? "Saving..." : "Mark no-show"}
       </button>
       {!compact && (
-        <button
-          type="button"
+        <HoldToConfirmButton
+          label="Cancel & refund deposit"
+          busyLabel="Cancelling..."
+          busy={loading === "CANCELLED"}
           disabled={loading !== null}
-          onClick={() => updateStatus("CANCELLED")}
-          className="rounded-[2px] border border-[#5c1a24]/35 bg-[#5c1a24]/10 px-2.5 py-1 text-xs font-medium text-[#5c1a24] transition hover:bg-[#5c1a24]/20 disabled:opacity-50"
-        >
-          {loading === "CANCELLED" ? "Cancelling..." : "Cancel & refund deposit"}
-        </button>
+          onConfirm={() => updateStatus("CANCELLED")}
+          hint="Hold"
+          hintPosition="inline"
+          className="rounded-[2px] px-2.5 py-1 font-medium"
+        />
       )}
       {error && <span className="text-xs text-[#5c1a24]">{error}</span>}
     </div>
