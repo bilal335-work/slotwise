@@ -48,23 +48,18 @@ export default async function DashboardBookingsPage({
   return (
     <div className="space-y-6">
       <BookingsScrollRestore />
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
-            Bookings Ledger
-          </p>
-          <h1 className="font-display mt-1 text-3xl tracking-tight text-ink">
-            All bookings
-          </h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Bookings</h1>
         </div>
 
         <BookingStatusTabs tabs={STATUS_TABS} activeFilter={activeFilter} />
       </div>
 
-      <div className="overflow-x-auto rounded-[3px] border border-line bg-surface">
+      <div className="overflow-x-auto rounded-lg bg-surface">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-line bg-paper text-[11px] uppercase tracking-wider text-ink-2">
+            <tr className="border-b border-line text-[13px] text-ink-2">
               <th className="px-5 py-3 font-semibold">When</th>
               <th className="px-5 py-3 font-semibold">Customer</th>
               <th className="px-5 py-3 font-semibold">Service</th>
@@ -85,7 +80,7 @@ export default async function DashboardBookingsPage({
                         Share your booking page to receive your first appointment:{" "}
                         <Link
                           href={`/b/${business.slug}`}
-                          className="font-medium text-accent underline hover:text-teal"
+                          className="font-medium underline underline-offset-4"
                         >
                           Open /b/{business.slug}
                         </Link>
@@ -104,7 +99,7 @@ export default async function DashboardBookingsPage({
                       <p className="text-xs">
                         <Link
                           href="/dashboard/bookings"
-                          className="font-medium text-accent underline hover:text-teal"
+                          className="font-medium underline underline-offset-4"
                         >
                           Clear filter to show all bookings
                         </Link>
@@ -149,7 +144,7 @@ export default async function DashboardBookingsPage({
                     <td className="px-5 py-3.5 text-right">
                       <BookingOpenLink
                         href={detailHref}
-                        className="rounded-[3px] border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink transition hover:bg-surface-2"
+                        className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink transition hover:bg-surface-2"
                       >
                         Open
                       </BookingOpenLink>

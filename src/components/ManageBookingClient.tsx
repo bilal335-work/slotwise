@@ -5,7 +5,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DateTime } from "luxon";
 import { Check } from "lucide-react";
-import { formatDuration, formatMoney } from "@/lib/format";
+import {
+  formatDuration,
+  formatMoney,
+  reminderStatusLabel,
+  reminderTypeLabel,
+} from "@/lib/format";
 import { BookingStatusBadge, DepositStatusBadge } from "@/components/StatusBadge";
 import { HoldToConfirmButton } from "@/components/HoldToConfirmButton";
 import { SlotsSkeleton } from "@/components/SlotsSkeleton";
@@ -192,35 +197,31 @@ export function ManageBookingClient(props: ManageProps) {
 
   return (
     <div className="space-y-6">
-      <section className="overflow-hidden rounded-[6px] border border-line bg-surface">
-        <div className="bg-teal px-6 py-5 text-on-teal">
+      <section className="rounded-lg bg-surface">
+        <div className="px-6 pt-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.14em] text-on-teal/75">
+              <p className="text-[13px] font-medium text-ink-2">
                 {business.name}
               </p>
-              <h1 className="font-display mt-1 text-2xl tracking-tight text-on-teal sm:text-3xl">
+              <h1 className="mt-1 text-2xl font-semibold tracking-tight">
                 Manage your appointment
               </h1>
-              <p className="mt-1 font-mono-num text-xs text-on-teal/75">
+              <p className="mt-1 text-sm text-ink-2">
                 {business.address}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 rounded-[3px] bg-surface px-2.5 py-1.5">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <BookingStatusBadge status={booking.status} />
               <DepositStatusBadge status={booking.depositStatus} />
             </div>
           </div>
         </div>
 
-        {/* Diary time ruler record rows */}
+        
         <div className="divide-y divide-line">
           <div className="flex items-stretch">
-            <div className="relative flex w-24 shrink-0 flex-col justify-center border-r border-line bg-paper px-3 py-4 font-mono-num">
-              <span
-                className="absolute -right-[1px] top-5 h-[1px] w-2 bg-accent"
-                aria-hidden="true"
-              />
+            <div className="flex w-24 shrink-0 flex-col justify-center px-5 py-4 font-mono-num">
               <span className="text-xs font-semibold text-ink">
                 {startDt.toFormat("HH:mm")}
               </span>
@@ -229,7 +230,7 @@ export function ManageBookingClient(props: ManageProps) {
               </span>
             </div>
             <div className="flex-1 px-5 py-4">
-              <p className="font-mono-num text-[11px] uppercase tracking-wider text-ink-2">
+              <p className="text-[13px] text-ink-2">
                 Date &amp; time
               </p>
               <p className="mt-1 font-mono-num text-sm font-semibold text-ink">
@@ -240,7 +241,7 @@ export function ManageBookingClient(props: ManageProps) {
 
           <dl className="grid divide-y divide-line text-sm sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             <div className="px-5 py-4">
-              <dt className="font-mono-num text-[11px] uppercase tracking-wider text-ink-2">
+              <dt className="text-[13px] text-ink-2">
                 Service
               </dt>
               <dd className="mt-1 font-semibold text-ink">
@@ -248,7 +249,7 @@ export function ManageBookingClient(props: ManageProps) {
               </dd>
             </div>
             <div className="px-5 py-4">
-              <dt className="font-mono-num text-[11px] uppercase tracking-wider text-ink-2">
+              <dt className="text-[13px] text-ink-2">
                 Staff
               </dt>
               <dd className="mt-1 font-semibold text-ink">
@@ -259,7 +260,7 @@ export function ManageBookingClient(props: ManageProps) {
 
           <dl className="grid divide-y divide-line text-sm sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             <div className="px-5 py-4">
-              <dt className="font-mono-num text-[11px] uppercase tracking-wider text-ink-2">
+              <dt className="text-[13px] text-ink-2">
                 Customer
               </dt>
               <dd className="mt-1 text-ink">
@@ -267,7 +268,7 @@ export function ManageBookingClient(props: ManageProps) {
               </dd>
             </div>
             <div className="px-5 py-4">
-              <dt className="font-mono-num text-[11px] uppercase tracking-wider text-ink-2">
+              <dt className="text-[13px] text-ink-2">
                 Price &amp; deposit
               </dt>
               <dd className="mt-1 font-mono-num font-medium text-ink">
@@ -280,7 +281,7 @@ export function ManageBookingClient(props: ManageProps) {
 
         <div className="p-6">
           {booking.notes && (
-            <p className="mb-4 rounded-[3px] border border-line bg-paper px-3 py-2 text-xs text-ink-2">
+            <p className="mb-4 rounded-lg border border-line bg-paper px-3 py-2 text-xs text-ink-2">
               Note: {booking.notes}
             </p>
           )}
@@ -288,7 +289,7 @@ export function ManageBookingClient(props: ManageProps) {
           {actionMessage && (
             <p
               role="status"
-              className="mb-4 rounded-[3px] border border-success/35 bg-success/10 px-3 py-2 text-sm text-success"
+              className="mb-4 rounded-lg border border-success/35 bg-success/10 px-3 py-2 text-sm text-success"
             >
               {actionMessage}
             </p>
@@ -296,7 +297,7 @@ export function ManageBookingClient(props: ManageProps) {
           {actionError && (
             <p
               role="alert"
-              className="mb-4 rounded-[3px] border border-danger/35 bg-danger/10 px-3 py-2 text-sm text-danger"
+              className="mb-4 rounded-lg border border-danger/35 bg-danger/10 px-3 py-2 text-sm text-danger"
             >
               {actionError}
             </p>
@@ -306,12 +307,12 @@ export function ManageBookingClient(props: ManageProps) {
             <div className="border-t border-line pt-5">
               <p className="max-w-[65ch] text-xs leading-relaxed text-ink-2">
                 Policy: Reschedule or cancel at least{" "}
-                <span className="font-mono-num font-semibold text-ink">
+                <span className="text-sm font-medium text-ink">
                   {business.cancellationWindowHours} hours
                 </span>{" "}
                 before your appointment for a deposit refund.{" "}
                 {props.eligibleForRefund
-                  ? "You're currently outside the cutoff window, so cancelling will refund your deposit."
+                  ? "You are still ahead of that cutoff, so cancelling now refunds your deposit."
                   : "You're inside the late window, so cancelling forfeits the deposit and online rescheduling is closed."}
               </p>
 
@@ -323,7 +324,7 @@ export function ManageBookingClient(props: ManageProps) {
                       setShowReschedule((v) => !v);
                       setShowCancelConfirm(false);
                     }}
-                    className="rounded-[3px] border border-ink bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-2"
+                    className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-2"
                   >
                     {showReschedule ? "Close reschedule" : "Reschedule appointment"}
                   </button>
@@ -342,7 +343,7 @@ export function ManageBookingClient(props: ManageProps) {
                       setShowCancelConfirm((v) => !v);
                       setShowReschedule(false);
                     }}
-                    className="rounded-[3px] border border-danger/50 bg-surface px-4 py-2 text-sm font-medium text-danger transition hover:bg-danger/10"
+                    className="rounded-lg border border-danger/50 bg-surface px-4 py-2 text-sm font-medium text-danger transition hover:bg-danger/10"
                   >
                     {showCancelConfirm ? "Keep appointment" : "Cancel appointment"}
                   </button>
@@ -352,7 +353,7 @@ export function ManageBookingClient(props: ManageProps) {
               {showReschedule && (
                 <form
                   onSubmit={handleReschedule}
-                  className="mt-5 rounded-[6px] border border-line bg-paper p-5"
+                  className="mt-5 rounded-lg border border-line bg-paper p-5"
                 >
                   <h2 className="text-sm font-semibold text-ink">
                     Choose a new time
@@ -361,7 +362,7 @@ export function ManageBookingClient(props: ManageProps) {
                     <div>
                       <label
                         htmlFor="reschedule-date"
-                        className="block font-mono-num text-[11px] font-medium uppercase tracking-wider text-ink-2"
+                        className="block text-[13px] font-medium text-ink-2"
                       >
                         Date
                       </label>
@@ -371,13 +372,13 @@ export function ManageBookingClient(props: ManageProps) {
                         min={props.todayDate}
                         value={newDate}
                         onChange={(e) => setNewDate(e.target.value)}
-                        className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 font-mono-num text-xs text-ink"
+                        className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 font-mono-num text-xs text-ink"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="reschedule-staff"
-                        className="block font-mono-num text-[11px] font-medium uppercase tracking-wider text-ink-2"
+                        className="block text-[13px] font-medium text-ink-2"
                       >
                         Staff
                       </label>
@@ -385,7 +386,7 @@ export function ManageBookingClient(props: ManageProps) {
                         id="reschedule-staff"
                         value={newStaffId}
                         onChange={(e) => setNewStaffId(e.target.value)}
-                        className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-xs text-ink"
+                        className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-xs text-ink"
                       >
                         <option value="any">First available</option>
                         {allStaff.map((s) => (
@@ -409,7 +410,7 @@ export function ManageBookingClient(props: ManageProps) {
                         <button
                           type="button"
                           onClick={() => setSlotsRetry((v) => v + 1)}
-                          className="mt-1.5 rounded-[3px] border border-danger bg-surface px-2.5 py-1 font-semibold transition hover:bg-surface-2"
+                          className="mt-1.5 rounded-lg border border-danger bg-surface px-2.5 py-1 font-semibold transition hover:bg-surface-2"
                         >
                           Try loading openings again
                         </button>
@@ -432,10 +433,10 @@ export function ManageBookingClient(props: ManageProps) {
                               type="button"
                               aria-pressed={isPicked}
                               onClick={() => setPickedSlot(s.startAt)}
-                              className={`flex items-center justify-center gap-1.5 rounded-[3px] border px-2 py-2 font-mono-num text-xs transition ${
+                              className={`flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 font-mono-num text-xs transition ${
                                 isPicked
-                                  ? "border-accent bg-accent font-semibold text-surface"
-                                  : "border-line bg-surface font-medium text-ink hover:border-ink"
+                                  ? "border-teal bg-teal font-semibold text-on-teal"
+                                  : "border-line bg-surface font-medium text-ink hover:border-teal/50"
                               }`}
                             >
                               {isPicked && (
@@ -458,7 +459,7 @@ export function ManageBookingClient(props: ManageProps) {
                       type="submit"
                       disabled={!pickedSlot || actionLoading}
                       aria-describedby={!pickedSlot ? "reschedule-submit-hint" : undefined}
-                      className="rounded-[3px] bg-accent px-4 py-2 text-xs font-semibold text-surface transition hover:bg-accent-hover disabled:opacity-50"
+                      className="rounded-lg bg-teal px-4 py-2 text-xs font-semibold text-surface transition hover:bg-teal-mid disabled:opacity-50"
                     >
                       {actionLoading ? "Saving..." : "Confirm new time"}
                     </button>
@@ -475,7 +476,7 @@ export function ManageBookingClient(props: ManageProps) {
               )}
 
               {showCancelConfirm && (
-                <div className="mt-5 rounded-[6px] border border-danger/35 bg-danger/5 p-5">
+                <div className="mt-5 rounded-lg border border-danger/35 bg-danger/5 p-5">
                   <p className="text-sm font-semibold text-ink">
                     {props.eligibleForRefund
                       ? `Cancel appointment & refund ${formatMoney(booking.depositCents, business.currency)} (${booking.paymentProvider === "DEMO" ? "Demo mode" : "Stripe"})`
@@ -498,7 +499,7 @@ export function ManageBookingClient(props: ManageProps) {
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
                     placeholder="Schedule conflict or feeling unwell"
-                    className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-xs text-ink"
+                    className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-xs text-ink"
                   />
                   <div className="mt-4 flex gap-2">
                     <HoldToConfirmButton
@@ -509,7 +510,7 @@ export function ManageBookingClient(props: ManageProps) {
                       onConfirm={handleCancel}
                       hint="Hold to confirm"
                       hintPosition="below"
-                      className="rounded-[3px] px-4 py-2 font-semibold"
+                      className="rounded-lg px-4 py-2 font-semibold"
                     />
                   </div>
                 </div>
@@ -525,10 +526,10 @@ export function ManageBookingClient(props: ManageProps) {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-[6px] border border-line bg-surface">
+      <section className="rounded-lg bg-surface">
         <div className="border-b border-line bg-paper px-6 py-4">
-          <h2 className="font-display text-lg tracking-tight text-ink">
-            Scheduled email reminders (Demo stub)
+          <h2 className="text-lg tracking-tight text-ink">
+            Scheduled email reminders
           </h2>
         </div>
         {reminders.length === 0 ? (
@@ -550,8 +551,8 @@ export function ManageBookingClient(props: ManageProps) {
                 </div>
                 <div className="flex flex-1 flex-wrap items-center justify-between gap-2 px-5 py-3">
                   <div>
-                    <span className="font-mono-num font-semibold text-ink">
-                      {r.type}
+                    <span className="text-sm font-medium text-ink">
+                      {reminderTypeLabel(r.type)}
                     </span>
                     <p className="mt-0.5 text-ink-2">
                       {r.deliveryNote ||
@@ -560,8 +561,8 @@ export function ManageBookingClient(props: ManageProps) {
                         }).toFormat("MMM d, h:mm a")}`}
                     </p>
                   </div>
-                  <span className="rounded-full border border-line bg-surface-2 px-2.5 py-0.5 font-mono-num text-[11px] uppercase text-ink-2">
-                    {r.status}
+                  <span className="text-[13px] text-ink-2">
+                    {reminderStatusLabel(r.status)}
                   </span>
                 </div>
               </div>

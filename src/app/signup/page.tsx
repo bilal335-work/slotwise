@@ -23,11 +23,11 @@ const CATEGORIES = [
   "Salon",
 ];
 
-const SETUP_RULER = [
-  { step: "09:00", label: "Public booking link", detail: "Services & prices live" },
-  { step: "10:00", label: "Deposit rule", detail: "Hold chair & set refund cutoff" },
-  { step: "11:00", label: "Staff columns", detail: "Weekly hours, breaks & days off" },
-  { step: "12:00", label: "Reminders", detail: "24h & 2h queue active" },
+const SETUP_ROWS = [
+  { step: "First", label: "Public booking link", detail: "Services and prices" },
+  { step: "Then", label: "Deposit rule", detail: "Refund cutoff" },
+  { step: "Then", label: "Staff hours", detail: "Breaks and days off" },
+  { step: "Then", label: "Reminders", detail: "24h and 2h" },
 ];
 
 export default function SignupPage() {
@@ -74,50 +74,44 @@ export default function SignupPage() {
 
   return (
     <div className="grid min-h-screen bg-paper text-ink lg:grid-cols-12">
-      <aside className="flex flex-col justify-between bg-teal px-6 py-8 text-on-teal lg:col-span-5 lg:px-12 lg:py-12">
+      <aside className="flex flex-col justify-between bg-surface-2/60 px-6 py-8 text-ink lg:col-span-5 lg:px-12 lg:py-12">
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-teal"
+            className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <Logo size={26} />
-            <span className="font-display text-xl tracking-tight text-on-teal">
+            <span className="text-lg font-semibold tracking-tight">
               Slotwise
             </span>
           </Link>
 
-          <p className="mt-10 font-mono-num text-[11px] uppercase tracking-[0.16em] text-on-teal/75">
-            New shop ledger
+          <p className="mt-10 text-[13px] text-ink-2">
+            New shop
           </p>
-          <h2 className="font-display mt-2 text-3xl leading-[1.1] text-on-teal">
-            Put your real calendar online with deposit rules built in.
+          <h2 className="mt-2 text-3xl font-semibold leading-[1.15] tracking-tight">
+            Put your calendar online with deposit rules built in.
           </h2>
-          <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-on-teal/80">
-            Your booking page, staff diary columns, and deposit rules are ready as soon
-            as you create your account.
+          <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-ink-2">
+            Your booking page, staff hours and deposit rules are ready as soon as
+            you create your account.
           </p>
 
-          <div className="mt-8 overflow-hidden rounded-[6px] border border-on-teal/20 bg-teal-mid/55">
-            <div className="border-b border-on-teal/15 px-4 py-2 font-mono-num text-[10px] uppercase tracking-wider text-on-teal/75">
-              Included in your shop diary
+          <div className="mt-8 overflow-hidden rounded-lg bg-surface">
+            <div className="border-b border-line px-4 py-2 text-[13px] text-ink-2">
+              What you get
             </div>
-            <ul className="divide-y divide-on-teal/15">
-              {SETUP_RULER.map((item, idx) => (
+            <ul className="divide-y divide-line">
+              {SETUP_ROWS.map((item, idx) => (
                 <li key={item.step} className="flex items-stretch text-xs">
-                  <span className="relative w-16 shrink-0 border-r border-on-teal/15 px-3 py-2.5 font-mono-num text-[11px] text-on-teal/80">
-                    <span
-                      className={`absolute -right-[1px] top-3.5 h-[1px] w-1.5 ${
-                        idx === 1 ? "bg-accent" : "bg-on-teal/50"
-                      }`}
-                      aria-hidden="true"
-                    />
+                  <span className="w-16 shrink-0 border-r border-line px-3 py-2.5 font-mono-num text-[13px] text-ink-2">
                     {item.step}
                   </span>
                   <div className="flex flex-1 items-center justify-between gap-2 px-3 py-2.5">
-                    <span className="font-medium text-on-teal">
+                    <span className="font-medium">
                       {item.label}
                     </span>
-                    <span className="font-mono-num text-[11px] text-on-teal/75">
+                    <span className="font-mono-num text-[13px] text-ink-2">
                       {item.detail}
                     </span>
                   </div>
@@ -127,17 +121,17 @@ export default function SignupPage() {
           </div>
         </div>
 
-        <p className="mt-8 font-mono-num text-xs text-on-teal/70">
-          Deposits hold appointments and reduce last-minute empty chairs.
+        <p className="mt-8 text-sm text-ink-2">
+          Deposits hold appointments and cut down last-minute empty chairs.
         </p>
       </aside>
 
       <main className="flex items-center justify-center px-4 py-12 sm:px-8 lg:col-span-7">
-        <div className="w-full max-w-md rounded-[6px] border border-line bg-surface p-6 sm:p-8">
-          <p className="font-mono-num text-[11px] uppercase tracking-[0.14em] text-ink-2">
+        <div className="w-full max-w-md rounded-lg bg-surface p-6 sm:p-8">
+          <p className="text-[13px] text-ink-2">
             Shop setup
           </p>
-          <h1 className="font-display mt-1.5 text-3xl tracking-tight text-ink">
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight">
             Create your shop account
           </h1>
           <p className="mt-2 text-sm text-ink-2">
@@ -158,7 +152,7 @@ export default function SignupPage() {
                 value={ownerName}
                 onChange={(e) => setOwnerName(e.target.value)}
                 placeholder="Elena Vasquez"
-                className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-2 focus:outline-offset-0 focus:outline-accent"
+                className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal focus:outline-2 focus:outline-offset-0 focus:outline-accent"
               />
             </div>
 
@@ -175,7 +169,7 @@ export default function SignupPage() {
                 value={businessName}
                 onChange={(e) => setBusinessName(e.target.value)}
                 placeholder="Hawthorne Watch &amp; Clock Repair"
-                className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-2 focus:outline-offset-0 focus:outline-accent"
+                className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal focus:outline-2 focus:outline-offset-0 focus:outline-accent"
               />
             </div>
 
@@ -191,7 +185,7 @@ export default function SignupPage() {
                   id="category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-2 focus:outline-offset-0 focus:outline-accent"
+                  className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal focus:outline-2 focus:outline-offset-0 focus:outline-accent"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -211,7 +205,7 @@ export default function SignupPage() {
                   id="timezone"
                   value={timezone}
                   onChange={(e) => setTimezone(e.target.value)}
-                  className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 font-mono-num text-xs text-ink focus:border-ink focus:outline-2 focus:outline-offset-0 focus:outline-accent"
+                  className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal focus:outline-2 focus:outline-offset-0 focus:outline-accent"
                 >
                   {TIMEZONES.map((tz) => (
                     <option key={tz} value={tz}>
@@ -233,7 +227,7 @@ export default function SignupPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="elena@hawthorneclock.co.uk"
-                className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-2 focus:outline-offset-0 focus:outline-accent"
+                className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal focus:outline-2 focus:outline-offset-0 focus:outline-accent"
               />
             </div>
 
@@ -251,14 +245,14 @@ export default function SignupPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-ink focus:outline-2 focus:outline-offset-0 focus:outline-accent"
+                className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal focus:outline-2 focus:outline-offset-0 focus:outline-accent"
               />
             </div>
 
             {error && (
               <p
                 role="alert"
-                className="rounded-[3px] border border-danger/35 bg-danger/10 px-3 py-2 text-sm text-danger"
+                className="rounded-lg border border-danger/35 bg-danger/10 px-3 py-2 text-sm text-danger"
               >
                 {error}
               </p>
@@ -267,7 +261,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-[3px] bg-accent px-4 py-2.5 text-sm font-semibold text-surface transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+              className="w-full rounded-lg bg-teal px-4 py-2.5 text-sm font-semibold text-surface transition hover:bg-teal-mid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
             >
               {submitting ? "Creating shop..." : "Create shop account"}
             </button>
@@ -277,7 +271,7 @@ export default function SignupPage() {
             Already have a shop?{" "}
             <Link
               href="/login"
-              className="font-semibold text-ink underline hover:text-accent"
+              className="font-semibold text-ink underline hover:underline hover:underline-offset-4"
             >
               Sign in
             </Link>

@@ -3,11 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export function ReminderRunnerButton({
-  variant = "light",
-}: {
-  variant?: "light" | "dark";
-}) {
+export function ReminderRunnerButton() {
   const router = useRouter();
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<string | null>(null);
@@ -32,14 +28,9 @@ export function ReminderRunnerButton({
   }
 
   const buttonClass =
-    variant === "dark"
-      ? "rounded-[3px] border border-on-teal/35 bg-teal-mid px-4 py-2 text-xs font-semibold text-on-teal transition hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-teal disabled:opacity-50"
-      : "rounded-[3px] border border-ink bg-surface px-4 py-2 text-xs font-medium text-ink transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50";
+    "rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-2 disabled:opacity-50";
 
-  const resultClass =
-    variant === "dark"
-      ? "font-mono-num text-xs text-on-teal/90"
-      : "font-mono-num text-xs text-ink-2";
+  const resultClass = "text-[13px] text-ink-2";
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -49,7 +40,7 @@ export function ReminderRunnerButton({
         disabled={running}
         className={buttonClass}
       >
-        {running ? "Running..." : "Run due reminders (Demo stub)"}
+        {running ? "Running..." : "Run due reminders"}
       </button>
       {result && (
         <span role="status" className={resultClass}>

@@ -23,7 +23,7 @@ export function HoldToConfirmButton({
   holdDurationMs = 900,
   hint = "Hold to confirm",
   hintPosition = "below",
-  className = "rounded-[3px] px-4 py-2 font-semibold",
+  className = "rounded-lg px-4 py-2 font-semibold",
 }: HoldToConfirmButtonProps) {
   const [holding, setHolding] = useState(false);
   const [armed, setArmed] = useState(false);
@@ -185,7 +185,7 @@ export function HoldToConfirmButton({
       onKeyDown={handleKeyDown}
       onClick={handleClick}
       onBlur={handleBlur}
-      className={`relative inline-flex touch-none select-none items-center justify-center overflow-hidden rounded-[3px] border text-xs transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`relative inline-flex touch-none select-none items-center justify-center overflow-hidden rounded-lg border text-xs transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50 ${
         armed
           ? "border-danger bg-danger text-surface"
           : "border-danger/40 bg-danger/10 text-danger hover:bg-danger/15"

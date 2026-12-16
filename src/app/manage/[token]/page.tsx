@@ -43,20 +43,20 @@ export default async function ManageBookingPage({
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-line bg-surface">
+      <header>
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-[3px] text-xs text-ink-2 transition hover:text-ink"
+            className="inline-flex items-center gap-2 rounded-lg text-xs text-ink-2 transition hover:text-ink"
           >
             <Logo size={18} />
-            <span className="font-mono-num uppercase tracking-[0.12em]">
+            <span className="">
               Slotwise
             </span>
           </Link>
           <Link
             href={`/b/${booking.business.slug}`}
-            className="font-mono-num text-xs font-medium text-ink underline hover:text-accent"
+            className="text-sm font-medium underline underline-offset-4"
           >
             {booking.business.name}
           </Link>

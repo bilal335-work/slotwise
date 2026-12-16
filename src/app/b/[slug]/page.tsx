@@ -44,27 +44,15 @@ export default async function PublicBusinessBookingPage({
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      {business.isDemo && (
-        <div className="border-b border-line bg-surface-2 px-4 py-2.5 text-center text-xs text-ink-2 sm:px-6">
-          <span className="font-mono-num font-semibold uppercase tracking-wider text-ink">
-            Fictional Demo Business
-          </span>
-          {" · "}
-          Payments run in {paymentMode.label}. No real card is charged and emails are
-          logged locally.
-        </div>
-      )}
-
-      <header className="border-b border-line bg-surface">
-        <div className="h-1 w-full bg-teal" aria-hidden="true" />
+      <header>
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-[3px] text-xs text-ink-2 transition hover:text-ink"
+              className="inline-flex items-center gap-2 rounded-lg text-xs text-ink-2 transition hover:text-ink"
             >
               <Logo size={18} />
-              <span className="font-mono-num uppercase tracking-[0.12em]">
+              <span className="">
                 Booked with Slotwise
               </span>
             </Link>
@@ -72,27 +60,22 @@ export default async function PublicBusinessBookingPage({
             <div className="flex items-center gap-2.5 text-xs">
               <Link
                 href="/"
-                className="rounded-[3px] border border-line bg-surface px-3 py-1.5 font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink"
+                className="rounded-lg border border-line bg-surface px-3 py-1.5 font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink"
               >
                 About Slotwise
               </Link>
               <Link
                 href="/login"
-                className="rounded-[3px] border border-ink bg-teal px-3.5 py-1.5 font-medium text-on-teal transition hover:bg-teal-mid"
+                className="rounded-lg border border-line bg-surface px-3 py-1.5 font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink"
               >
-                Owner login
+                Owner sign in
               </Link>
             </div>
           </div>
 
           <div className="mt-6">
-            <div className="flex items-center gap-2">
-              <span className="h-[1px] w-6 bg-accent" aria-hidden="true" />
-              <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.16em] text-ink-2">
-                {business.category}
-              </p>
-            </div>
-            <h1 className="font-display mt-2 text-4xl leading-[1.04] tracking-[-0.03em] text-ink sm:text-5xl">
+            <p className="text-[13px] font-medium text-ink-2">{business.category}</p>
+            <h1 className="mt-2 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
               {business.name}
             </h1>
             {business.description && (
@@ -100,28 +83,34 @@ export default async function PublicBusinessBookingPage({
                 {business.description}
               </p>
             )}
-            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono-num text-xs text-ink-2">
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-2">
               {business.address && (
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   {business.address}
                 </span>
               )}
               {business.phone && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
+                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   {business.phone}
                 </span>
               )}
             </div>
+            {business.isDemo && (
+              <p className="mt-4 text-[13px] text-ink-2">
+                Fictional demo shop. Payments run in {paymentMode.label}, no real
+                card is charged and reminder emails are recorded locally.
+              </p>
+            )}
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         {business.services.length === 0 || business.staff.length === 0 ? (
-          <div className="rounded-[6px] border border-line bg-surface p-8 text-center">
-            <h2 className="font-display text-xl text-ink">
+          <div className="rounded-lg bg-surface p-8">
+            <h2 className="text-xl font-semibold">
               Online booking isn&apos;t open yet
             </h2>
             <p className="mt-2 text-sm text-ink-2">

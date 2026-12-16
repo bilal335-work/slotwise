@@ -6,6 +6,8 @@ import {
   formatDateTimeInZone,
   formatDuration,
   formatMoney,
+  reminderStatusLabel,
+  reminderTypeLabel,
 } from "@/lib/format";
 import { BookingStatusBadge, DepositStatusBadge } from "@/components/StatusBadge";
 import { BookingActionsClient } from "@/components/BookingActionsClient";
@@ -52,7 +54,7 @@ export default async function DashboardBookingDetailPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <Link
             href={backHref}
@@ -60,7 +62,7 @@ export default async function DashboardBookingDetailPage({
           >
             &larr; Back to bookings
           </Link>
-          <h1 className="font-display mt-1 text-3xl tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight">
             {booking.customerName}
           </h1>
           <p className="mt-1 font-mono-num text-xs text-ink-2">
@@ -76,13 +78,13 @@ export default async function DashboardBookingDetailPage({
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
-          <section className="rounded-[3px] border border-line bg-surface p-6">
-            <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
+          <section className="rounded-lg bg-surface p-6">
+            <h2 className="text-lg font-semibold tracking-tight">
               Appointment details
             </h2>
             <dl className="mt-4 grid gap-4 border-t border-line pt-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-ink-2">
+                <dt className="text-[13px] text-ink-2">
                   Service
                 </dt>
                 <dd className="mt-1 font-medium text-ink">
@@ -90,7 +92,7 @@ export default async function DashboardBookingDetailPage({
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-ink-2">
+                <dt className="text-[13px] text-ink-2">
                   Assigned staff
                 </dt>
                 <dd className="mt-1 font-medium text-ink">
@@ -98,7 +100,7 @@ export default async function DashboardBookingDetailPage({
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-[11px] uppercase tracking-wider text-ink-2">
+                <dt className="text-[13px] text-ink-2">
                   Scheduled time
                 </dt>
                 <dd className="mt-1 font-mono-num font-medium text-ink">
@@ -106,13 +108,13 @@ export default async function DashboardBookingDetailPage({
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-ink-2">
+                <dt className="text-[13px] text-ink-2">
                   Customer email
                 </dt>
                 <dd className="mt-1 text-ink">{booking.customerEmail}</dd>
               </div>
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-ink-2">
+                <dt className="text-[13px] text-ink-2">
                   Phone
                 </dt>
                 <dd className="mt-1 font-mono-num text-ink">
@@ -121,10 +123,10 @@ export default async function DashboardBookingDetailPage({
               </div>
               {booking.notes && (
                 <div className="sm:col-span-2">
-                  <dt className="text-[11px] uppercase tracking-wider text-ink-2">
+                  <dt className="text-[13px] text-ink-2">
                     Customer notes
                   </dt>
-                  <dd className="mt-1 rounded-[3px] border border-line bg-paper p-3 text-xs text-ink">
+                  <dd className="mt-1 rounded-lg border border-line bg-paper p-3 text-xs text-ink">
                     {booking.notes}
                   </dd>
                 </div>
@@ -132,7 +134,7 @@ export default async function DashboardBookingDetailPage({
             </dl>
 
             <div className="mt-6 border-t border-line pt-4">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-2">
+              <p className="mb-2 text-[13px] font-medium text-ink-2">
                 Owner status actions
               </p>
               <BookingActionsClient
@@ -150,19 +152,19 @@ export default async function DashboardBookingDetailPage({
             </div>
           </section>
 
-          <section className="rounded-[3px] border border-line bg-surface p-6">
-            <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
+          <section className="rounded-lg bg-surface p-6">
+            <h2 className="text-lg font-semibold tracking-tight">
               Scheduled email reminders
             </h2>
             <div className="mt-3 divide-y divide-line text-sm">
               {booking.reminders.map((reminder) => (
                 <div key={reminder.id} className="py-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-num text-xs font-semibold text-ink">
-                      {reminder.type}
+                    <span className="text-sm font-medium text-ink">
+                      {reminderTypeLabel(reminder.type)}
                     </span>
-                    <span className="rounded-[3px] border border-line bg-surface-2 px-2 py-0.5 font-mono-num text-[11px] text-ink-2">
-                      {reminder.status}
+                    <span className="text-[13px] text-ink-2">
+                      {reminderStatusLabel(reminder.status)}
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-ink-2">
@@ -170,7 +172,7 @@ export default async function DashboardBookingDetailPage({
                     {formatDateTimeInZone(reminder.scheduledFor, business.timezone)}
                   </p>
                   {reminder.deliveryNote && (
-                    <p className="mt-1 font-mono-num text-[11px] text-ink-2">
+                    <p className="mt-1 text-xs text-ink-2">
                       {reminder.deliveryNote}
                     </p>
                   )}
@@ -181,8 +183,8 @@ export default async function DashboardBookingDetailPage({
         </div>
 
         <aside className="space-y-6 lg:col-span-5">
-          <section className="rounded-[3px] border border-line bg-surface p-6">
-            <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
+          <section className="rounded-lg bg-surface p-6">
+            <h2 className="text-lg font-semibold tracking-tight">
               Deposit &amp; payment
             </h2>
             <dl className="mt-4 space-y-3 border-t border-line pt-4 text-sm">
@@ -210,7 +212,7 @@ export default async function DashboardBookingDetailPage({
               <div className="flex justify-between">
                 <dt className="text-ink-2">Provider</dt>
                 <dd className="font-mono-num text-xs text-ink">
-                  {booking.paymentProvider}
+                  {booking.paymentProvider === "DEMO" ? "Demo" : booking.paymentProvider}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
@@ -222,8 +224,8 @@ export default async function DashboardBookingDetailPage({
             </dl>
           </section>
 
-          <section className="rounded-[3px] border border-line bg-surface-2 p-6">
-            <h2 className="text-lg font-bold font-bold tracking-tight text-ink">
+          <section className="rounded-lg bg-surface-2/70 p-6">
+            <h2 className="text-lg font-semibold tracking-tight text-ink">
               Customer manage link
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-ink-2">
@@ -232,7 +234,7 @@ export default async function DashboardBookingDetailPage({
             </p>
             <Link
               href={`/manage/${booking.manageToken}`}
-              className="mt-4 inline-flex items-center rounded-[3px] bg-accent px-4 py-2 text-xs font-semibold text-paper transition hover:bg-accent-hover"
+              className="mt-4 inline-flex items-center rounded-lg bg-teal px-4 py-2 text-xs font-semibold text-paper transition hover:bg-teal-mid"
             >
               Open customer manage page
             </Link>

@@ -142,37 +142,30 @@ export default async function DashboardCalendarPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
-        <div className="flex items-center gap-4">
-          <span className="font-display text-5xl font-extrabold leading-[0.88] tracking-[-0.04em] text-ink tabular-nums sm:text-6xl">
-            {safeDayStart.toFormat("d")}
-          </span>
-          <div className="border-l border-accent pl-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
-              Staff Calendar
-            </p>
-            <h1 className="font-display mt-0.5 text-xl font-bold tracking-tight text-ink sm:text-2xl">
-              {safeDayStart.toFormat("EEEE, MMMM yyyy")}
-            </h1>
-          </div>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Calendar</h1>
+          <p className="mt-1 text-sm text-ink-2">
+            {safeDayStart.toFormat("EEEE d MMMM yyyy")}
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/dashboard/calendar?date=${prevDate}`}
-            className="rounded-[3px] border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-2"
+            className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-2"
           >
             Previous day
           </Link>
           <Link
             href={`/dashboard/calendar?date=${todayStr}`}
-            className="rounded-[3px] border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-2"
+            className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-2"
           >
             Today
           </Link>
           <Link
             href={`/dashboard/calendar?date=${nextDate}`}
-            className="rounded-[3px] border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-2"
+            className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-surface-2"
           >
             Next day
           </Link>
@@ -181,11 +174,11 @@ export default async function DashboardCalendarPage({
               type="date"
               name="date"
               defaultValue={safeDayStart.toISODate()!}
-              className="rounded-[3px] border border-line bg-surface px-2.5 py-1.5 font-mono-num text-xs text-ink focus:border-teal"
+              className="rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono-num text-xs text-ink focus:border-teal"
             />
             <button
               type="submit"
-              className="rounded-[3px] bg-accent px-3 py-1.5 text-xs font-semibold text-paper transition hover:bg-accent-hover"
+              className="rounded-lg bg-teal px-3 py-1.5 text-xs font-semibold text-paper transition hover:bg-teal-mid"
             >
               Go
             </button>
@@ -193,7 +186,7 @@ export default async function DashboardCalendarPage({
         </div>
       </div>
 
-      {/* Mobile stacked staff columns */}
+      {/* Mobile staff list */}
       <div className="space-y-4 md:hidden">
         {staffList.map((staff) => {
           const wh = staff.workingHours[0];
@@ -205,16 +198,16 @@ export default async function DashboardCalendarPage({
           return (
             <section
               key={staff.id}
-              className="rounded-[3px] border border-line bg-surface"
+              className="rounded-lg bg-surface"
             >
               <div className="border-b border-line px-4 py-3.5">
-                <h2 className="text-base font-bold font-bold text-ink">
+                <h2 className="text-base font-semibold text-ink">
                   {staff.name}
                 </h2>
                 <p className="text-xs text-ink-2">{staff.roleTitle}</p>
                 <div className="mt-1.5 font-mono-num text-xs">
                   {dayOff ? (
-                    <span className="rounded-[3px] border border-teal/30 bg-accent/10 px-2 py-0.5 text-accent">
+                    <span className="text-ink-2">
                       Day off: {dayOff.reason}
                     </span>
                   ) : wh && wh.isWorking ? (
@@ -247,9 +240,9 @@ export default async function DashboardCalendarPage({
                       <Link
                         key={booking.id}
                         href={`/dashboard/bookings/${booking.id}`}
-                        className={`block rounded-[3px] px-3 py-2.5 transition ${
+                        className={`block rounded-lg px-3 py-2.5 transition ${
                           isCancelled
-                            ? "border border-line diary-hatch bg-surface-2 text-ink-2"
+                            ? "border border-line bg-surface-2 text-ink-2"
                             : "border border-teal/25 bg-teal/10 text-ink hover:bg-teal/15"
                         }`}
                       >
@@ -258,8 +251,10 @@ export default async function DashboardCalendarPage({
                             {formatTimeInZone(booking.startAt, business.timezone)} -{" "}
                             {formatTimeInZone(booking.endAt, business.timezone)}
                           </span>
-                          <span className="font-mono-num text-[10px] uppercase tracking-wider opacity-85">
-                            {booking.status}
+                          <span className="text-[13px] text-ink-2">
+                            {booking.status === "CANCELLED"
+                              ? "Cancelled"
+                              : "Confirmed"}
                           </span>
                         </div>
                         <p className="mt-1 text-sm font-semibold">
@@ -276,11 +271,11 @@ export default async function DashboardCalendarPage({
         })}
       </div>
 
-      {/* Desktop staff columns with left time ruler */}
-      <div className="hidden overflow-x-auto rounded-[3px] border border-line bg-surface md:block">
+      {/* Desktop staff columns */}
+      <div className="hidden overflow-x-auto rounded-lg bg-surface md:block">
         <div className="min-w-[720px]">
           <div className="flex border-b border-line bg-paper">
-            <div className="w-16 shrink-0 border-r border-line px-2 py-3 text-right font-mono-num text-[10px] uppercase tracking-wider text-ink-2">
+            <div className="w-16 shrink-0 border-r border-line px-2 py-3 text-right text-[13px] text-ink-2">
               Time
             </div>
             <div
@@ -299,7 +294,7 @@ export default async function DashboardCalendarPage({
                 return (
                   <div key={staff.id} className="px-4 py-3">
                     <div className="flex items-baseline justify-between gap-2">
-                      <h2 className="text-base font-bold font-bold text-ink">
+                      <h2 className="text-base font-semibold text-ink">
                         {staff.name}
                       </h2>
                       <span className="font-mono-num text-[11px] text-ink-2">
@@ -309,7 +304,7 @@ export default async function DashboardCalendarPage({
                     <p className="text-xs text-ink-2">{staff.roleTitle}</p>
                     <div className="mt-1.5 font-mono-num text-[11px]">
                       {dayOff ? (
-                        <span className="rounded-[3px] border border-teal/30 bg-accent/10 px-1.5 py-0.5 text-accent">
+                        <span className="text-ink-2">
                           Day off: {dayOff.reason}
                         </span>
                       ) : wh && wh.isWorking ? (
@@ -347,10 +342,6 @@ export default async function DashboardCalendarPage({
                     className="absolute right-0 left-0 border-t border-line pr-2 pt-1 text-right font-mono-num text-[11px] text-ink-2"
                     style={{ top: `${idx * HOUR_PX}px`, height: `${HOUR_PX}px` }}
                   >
-                    <span
-                      className="absolute -right-[1px] top-0 h-[1px] w-1.5 bg-accent"
-                      aria-hidden="true"
-                    />
                     {String(hr).padStart(2, "0")}:00
                   </div>
                 );
@@ -441,9 +432,9 @@ export default async function DashboardCalendarPage({
                             left: `calc(${leftPct}% + 4px)`,
                             width: `calc(${widthPct}% - 8px)`,
                           }}
-                          className={`absolute z-10 overflow-hidden rounded-[3px] px-2.5 py-1.5 transition ${
+                          className={`absolute z-10 overflow-hidden rounded-lg px-2.5 py-1.5 transition ${
                             isCancelled
-                              ? "border border-line diary-hatch bg-surface-2 text-ink-2 hover:bg-line/40"
+                              ? "border border-line bg-surface-2 text-ink-2 hover:bg-line/40"
                               : "border border-teal/25 bg-teal/10 text-ink hover:bg-teal/15"
                           }`}
                         >
@@ -452,16 +443,8 @@ export default async function DashboardCalendarPage({
                               {formatTimeInZone(booking.startAt, business.timezone)}
                             </span>
                             {height >= 44 && (
-                              <span
-                                className={`shrink-0 rounded-[3px] px-1 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${
-                                  isCancelled
-                                    ? "bg-line text-ink-2"
-                                    : "bg-accent-hover text-surface-2"
-                                }`}
-                              >
-                                {booking.status === "CONFIRMED"
-                                  ? "OK"
-                                  : booking.status}
+                              <span className="shrink-0 text-[11px] text-ink-2">
+                                {isCancelled ? "Cancelled" : "Confirmed"}
                               </span>
                             )}
                           </div>
@@ -487,16 +470,16 @@ export default async function DashboardCalendarPage({
       {/* Quick legend */}
       <div className="flex flex-wrap items-center gap-4 text-xs text-ink-2">
         <span className="inline-flex items-center gap-2">
-          <span className="h-3 w-3 rounded-[3px] border border-teal/25 bg-teal/15" />
+          <span className="h-3 w-3 rounded-lg border border-teal/25 bg-teal/15" />
           Active booking block
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="h-3 w-3 rounded-[3px] border border-line diary-hatch bg-surface-2" />
+          <span className="h-3 w-3 rounded-lg border border-line bg-surface-2" />
           Cancelled
         </span>
         <span className="inline-flex items-center gap-1.5 font-mono-num">
           <BookingStatusBadge status="CONFIRMED" />
-          <span className="text-[11px]">Click any booking block for details</span>
+          <span className="text-[11px]">Select a booking for details</span>
         </span>
       </div>
     </div>

@@ -92,12 +92,12 @@ export function BookingStatusTabs({
       ref={containerRef}
       role="navigation"
       aria-label="Booking status filter"
-      className="relative flex flex-wrap gap-1.5 rounded-[3px] border border-line bg-surface p-1"
+      className="relative flex flex-wrap gap-1 rounded-lg bg-surface-2/70 p-1"
     >
       {pill && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute z-10 rounded-[3px] bg-teal"
+          className="pointer-events-none absolute z-10 rounded-lg bg-surface"
           style={{
             left: pill.left,
             right: pill.right,
@@ -124,11 +124,11 @@ export function BookingStatusTabs({
             href={href}
             aria-current={active ? "page" : undefined}
             onClick={() => setOptimisticFilter(tab.key)}
-            className={`relative z-20 inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`relative z-20 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               active
                 ? pill
-                  ? "border-transparent bg-transparent font-semibold text-on-teal"
-                  : "border-teal bg-teal font-semibold text-on-teal"
+                  ? "border-transparent bg-transparent font-semibold text-ink"
+                  : "border-transparent bg-surface font-semibold text-ink"
                 : "border-transparent bg-transparent font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"
             }`}
           >

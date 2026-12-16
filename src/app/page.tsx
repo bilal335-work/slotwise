@@ -5,9 +5,27 @@ import { DEMO_BUSINESS_SLUG, ensureDemoBusiness } from "@/lib/demo-seed";
 import { formatDuration, formatMoney } from "@/lib/format";
 import { DemoLoginButton } from "@/components/DemoLoginButton";
 import { Logo } from "@/components/Logo";
-import { BookingSpotlight } from "@/components/BookingSpotlight";
 
 export const dynamic = "force-dynamic";
+
+const CHECKS = [
+  {
+    title: "The slot is really free",
+    body: "Availability is worked out in the shop timezone, across daylight saving changes, with breaks, days off, notice windows and buffers taken out.",
+  },
+  {
+    title: "Two people cannot take the same time",
+    body: "Each booking locks the staff member minute by minute inside a database transaction. If two customers submit at once, one gets the slot and the other gets a clear message.",
+  },
+  {
+    title: "The deposit follows the policy",
+    body: "Customers hold their time with a deposit. Cancelling inside the cutoff refunds it, cancelling late keeps it, and the manage link applies the same rule every time.",
+  },
+  {
+    title: "Reminders are recorded",
+    body: "Confirmation, 24 hour and 2 hour reminders are stored with the booking, so the owner can see what was sent and what is still pending.",
+  },
+];
 
 export default async function HomePage() {
   await ensureDemoBusiness();
@@ -24,33 +42,22 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2.5 rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
+      <header>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
+          <Link href="/" className="inline-flex items-center gap-2.5 rounded-lg">
             <Logo size={24} />
-            <span className="font-display text-xl tracking-tight text-ink">
-              Slotwise
-            </span>
+            <span className="text-lg font-semibold tracking-tight">Slotwise</span>
           </Link>
-          <nav className="flex flex-wrap items-center gap-4 text-sm font-medium text-ink-2 sm:gap-6">
-            <Link
-              href={`/b/${DEMO_BUSINESS_SLUG}`}
-              className="rounded-[3px] transition hover:text-ink"
-            >
+          <nav className="flex flex-wrap items-center gap-5 text-sm font-medium text-ink-2">
+            <Link href={`/b/${DEMO_BUSINESS_SLUG}`} className="hidden rounded-lg transition hover:text-ink sm:inline">
               Demo booking page
             </Link>
-            <Link
-              href="/login"
-              className="rounded-[3px] transition hover:text-ink"
-            >
+            <Link href="/login" className="rounded-lg transition hover:text-ink">
               Sign in
             </Link>
             <Link
               href="/signup"
-              className="rounded-[3px] border border-ink bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition hover:bg-surface-2 sm:text-sm"
+              className="rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-surface-2"
             >
               Create shop account
             </Link>
@@ -58,265 +65,145 @@ export default async function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <section className="grid gap-12 border-b border-line pb-16 lg:grid-cols-12 lg:items-start">
+      <main className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pt-16">
+        <section className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-2.5">
-              <span className="h-[1px] w-8 bg-accent" aria-hidden="true" />
-              <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.16em] text-ink-2">
-                Appointment diary &amp; deposit ledger
-              </p>
-            </div>
-
-            <h1 className="font-display mt-4 text-4xl leading-[1.04] tracking-[-0.03em] text-ink sm:text-6xl">
-              Deposits that hold the chair, and a diary that stays honest.
+            <h1 className="max-w-[16ch] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
+              Booking and deposits for local shops.
             </h1>
-
-            <p className="mt-6 max-w-[64ch] text-base leading-relaxed text-ink-2 sm:text-lg">
-              Slotwise gives barbers, clinics, studios, and repair shops a real-time
-              booking ledger. Customers choose a service, pick a staff column or first
-              open slot, hold their time with a deposit, and reschedule from a single link.
+            <p className="mt-6 max-w-[62ch] text-base leading-relaxed text-ink-2 sm:text-lg">
+              Customers pick a service, choose a staff member or the first open
+              slot, hold their time with a deposit, and reschedule or cancel
+              from one private link. Owners see the day, the deposits and the
+              reminders in one place.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={`/b/${DEMO_BUSINESS_SLUG}`}
-                className="inline-flex items-center gap-2 rounded-[3px] bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex items-center gap-2 rounded-lg bg-teal px-5 py-3 text-sm font-semibold text-on-teal transition hover:bg-teal-mid"
               >
-                Open fictional demo shop
+                Open the demo booking page
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <DemoLoginButton
-                label="One-click demo owner login"
-                className="inline-flex items-center justify-center rounded-[3px] border border-ink bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+                label="Sign in to the demo shop"
+                className="inline-flex items-center justify-center rounded-lg border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:bg-surface-2 disabled:opacity-60"
               />
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 font-mono-num text-xs text-ink-2">
-              <span>Local SQLite diary</span>
-              <span aria-hidden="true">/</span>
-              <span>DST-safe minute locks</span>
-              <span aria-hidden="true">/</span>
-              <span>Demo Payment Mode</span>
-              <span aria-hidden="true">/</span>
-              <span>Stub email reminders</span>
-            </div>
+            <p className="mt-6 text-sm text-ink-2">
+              The demo shop is fictional. Payments run in demo mode and no
+              real card is charged.
+            </p>
           </div>
 
           <aside
-            aria-label="Fictional demo shop diary page"
-            className="overflow-hidden rounded-[6px] border border-line bg-surface lg:col-span-5"
+            aria-label="Demo shop services"
+            className="rounded-lg bg-surface p-5 sm:p-6 lg:col-span-5"
           >
-            <div className="bg-teal px-5 py-5 text-on-teal">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="font-mono-num text-[11px] uppercase tracking-[0.14em] text-on-teal/75">
-                    Fictional Demo Shop Ledger
-                  </p>
-                  <h2 className="font-display mt-1.5 text-2xl leading-tight text-on-teal">
-                    {demoBusiness?.name ?? "Bramwell Barber Shop"}
-                  </h2>
-                  <p className="mt-1 font-mono-num text-xs text-on-teal/80">
-                    {demoBusiness?.address ?? "Portland, OR"}
-                  </p>
-                </div>
-                <span className="shrink-0 rounded-[3px] border border-on-teal/25 bg-teal-mid px-2.5 py-1 font-mono-num text-[11px] text-on-teal">
-                  {demoBusiness?.timezone ?? "America/Los_Angeles"}
-                </span>
-              </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-lg font-semibold">
+                {demoBusiness?.name ?? "Bramwell Barber Shop"}
+              </h2>
+              <p className="text-[13px] text-ink-2">
+                {demoBusiness?.address ?? "Portland, OR"}
+              </p>
             </div>
+            <p className="mt-1 text-[13px] text-ink-2">
+              Fictional demo shop · {demoBusiness?.timezone ?? "America/Los_Angeles"}
+            </p>
 
-            <div className="flex border-b border-line bg-surface-2 font-mono-num text-[11px] font-medium uppercase tracking-wider text-ink-2">
-              <div className="w-24 shrink-0 border-r border-line px-3 py-2">
-                Time ruler
-              </div>
-              <div className="flex flex-1 items-center justify-between px-4 py-2">
-                <span>Service</span>
-                <span>Price / Deposit</span>
-              </div>
-            </div>
-
-            <ul className="divide-y divide-line">
-              {services.map((service, index) => (
+            <ul className="mt-4 divide-y divide-line border-t border-line">
+              {services.map((service) => (
                 <li
                   key={service.id}
-                  className="flex items-stretch justify-between text-sm"
+                  className="flex items-baseline justify-between gap-4 py-3.5 text-sm"
                 >
-                  <div className="relative flex w-24 shrink-0 flex-col justify-center border-r border-line bg-paper px-3 py-3.5 font-mono-num text-xs text-ink-2">
-                    <span
-                      className={`absolute -right-[1px] top-4 h-[1px] w-2 ${
-                        index === 0 ? "bg-accent" : "bg-ink-2"
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <span className="font-medium text-ink">
+                  <div>
+                    <p className="font-medium">{service.name}</p>
+                    <p className="mt-0.5 text-[13px] text-ink-2">
                       {formatDuration(service.durationMinutes)}
-                    </span>
-                    <span className="mt-0.5 text-[10px] text-ink-2">
-                      {String(9 + index).padStart(2, "0")}:00
-                    </span>
+                    </p>
                   </div>
-                  <div className="flex flex-1 items-center justify-between gap-3 px-4 py-3.5">
-                    <p className="font-semibold text-ink">{service.name}</p>
-                    <div className="shrink-0 text-right font-mono-num">
-                      <p className="text-sm font-semibold text-ink">
-                        {formatMoney(service.priceCents)}
-                      </p>
-                      <p className="text-[11px] text-ink-2">
-                        {formatMoney(service.depositCents)} dep.
-                      </p>
-                    </div>
+                  <div className="shrink-0 text-right">
+                    <p className="font-mono-num font-medium">
+                      {formatMoney(service.priceCents)}
+                    </p>
+                    <p className="mt-0.5 font-mono-num text-[13px] text-ink-2">
+                      {formatMoney(service.depositCents)} deposit
+                    </p>
                   </div>
                 </li>
               ))}
             </ul>
 
-            <div className="border-t border-line bg-surface-2 px-5 py-4 text-xs text-ink-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono-num text-[11px] font-medium uppercase tracking-wider text-ink">
-                  Staff columns:
-                </span>
-                {staff.map((member) => (
-                  <span
-                    key={member.id}
-                    className="rounded-[3px] border border-line bg-surface px-2 py-0.5 font-medium text-ink"
-                  >
-                    {member.name}
-                  </span>
-                ))}
-              </div>
-              <p className="mt-2 font-mono-num text-[11px] text-ink-2">
-                Policy: {demoBusiness?.cancellationWindowHours ?? 24}h notice for deposit
-                refunds, {demoBusiness?.bufferMinutes ?? 10} min buffer between visits.
-              </p>
-            </div>
+            <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-ink-2">
+              With {staff.map((member) => member.name).join(", ")}.{" "}
+              {demoBusiness?.cancellationWindowHours ?? 24} hours notice for a
+              deposit refund, {demoBusiness?.bufferMinutes ?? 10} minutes
+              between visits.
+            </p>
           </aside>
         </section>
 
-        <BookingSpotlight
-          staffNames={staff.map((s) => s.name)}
-          bufferMinutes={demoBusiness?.bufferMinutes ?? 10}
-          cancellationWindowHours={demoBusiness?.cancellationWindowHours ?? 24}
-        />
-
-        <section className="mt-16 grid gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-8">
-            <div className="flex items-center gap-2.5">
-              <span className="h-[1px] w-6 bg-accent" aria-hidden="true" />
-              <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.14em] text-ink-2">
-                Ledger workflow
-              </p>
-            </div>
-            <h2 className="font-display mt-3 text-2xl leading-[1.15] text-ink sm:text-3xl">
-              How a booking moves through Slotwise
+        <section className="mt-20 grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-semibold tracking-tight">
+              What gets checked before a slot is confirmed
             </h2>
-
-            <ol className="mt-6 divide-y divide-line overflow-hidden rounded-[6px] border border-line bg-surface">
-              <li className="flex items-stretch">
-                <div className="relative flex w-16 shrink-0 items-start justify-center border-r border-line bg-paper py-6 font-mono-num text-sm font-semibold text-accent">
-                  <span
-                    className="absolute -right-[1px] top-7 h-[1px] w-2 bg-accent"
-                    aria-hidden="true"
-                  />
-                  01
-                </div>
-                <div className="p-6">
-                  <h3 className="text-base font-semibold text-ink">
-                    Real staff schedules, breaks, and timezone rules
-                  </h3>
-                  <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-ink-2">
-                    Slots are computed in the shop&apos;s IANA timezone across daylight
-                    saving transitions, skipping each staff member&apos;s breaks, days
-                    off, minimum notice window, and appointment buffers.
-                  </p>
-                </div>
-              </li>
-              <li className="flex items-stretch">
-                <div className="relative flex w-16 shrink-0 items-start justify-center border-r border-line bg-paper py-6 font-mono-num text-sm font-semibold text-ink">
-                  <span
-                    className="absolute -right-[1px] top-7 h-[1px] w-2 bg-ink-2"
-                    aria-hidden="true"
-                  />
-                  02
-                </div>
-                <div className="p-6">
-                  <h3 className="text-base font-semibold text-ink">
-                    Concurrent double-booking protection
-                  </h3>
-                  <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-ink-2">
-                    Bookings reserve minute-level staff lock rows inside a database
-                    transaction. If two customers submit the same opening at the exact
-                    same time, only one succeeds and the second gets a clean conflict
-                    prompt.
-                  </p>
-                </div>
-              </li>
-              <li className="flex items-stretch">
-                <div className="relative flex w-16 shrink-0 items-start justify-center border-r border-line bg-paper py-6 font-mono-num text-sm font-semibold text-ink">
-                  <span
-                    className="absolute -right-[1px] top-7 h-[1px] w-2 bg-ink-2"
-                    aria-hidden="true"
-                  />
-                  03
-                </div>
-                <div className="p-6">
-                  <h3 className="text-base font-semibold text-ink">
-                    Self-serve manage links &amp; honest policy enforcement
-                  </h3>
-                  <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-ink-2">
-                    Every confirmation includes a unique manage link where customers can
-                    reschedule or cancel. Refunds and forfeitures follow the shop&apos;s
-                    cancellation cutoff window automatically.
-                  </p>
-                </div>
-              </li>
-            </ol>
+            <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-ink-2">
+              The same checks run for the demo shop and for a real account.
+              Nothing here is a screenshot of a promise.
+            </p>
           </div>
-
-          <aside className="rounded-[6px] border border-teal bg-teal p-6 text-on-teal lg:col-span-4">
-            <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.14em] text-on-teal/75">
-              Fictional Demo Scope
-            </p>
-            <h2 className="font-display mt-2 text-2xl leading-tight text-on-teal">
-              Honest local setup
-            </h2>
-            <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-on-teal/85">
-              Slotwise runs locally on SQLite with zero paid API keys. Unless Stripe test
-              keys are configured in your environment, deposit holds and refunds run in
-              Demo Payment Mode.
-            </p>
-            <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-on-teal/85">
-              Confirmation and reminder emails are stored as scheduled records and marked
-              sent by a local stub worker, with delivery notes logged in the database.
-            </p>
-            <div className="mt-6 rounded-[3px] border border-on-teal/20 bg-teal-mid p-4 font-mono-num text-xs">
-              <p className="font-semibold text-on-teal">
-                Demo owner credentials
-              </p>
-              <p className="mt-1.5 text-on-teal/90">
-                owner@demo.slotwise.app
-              </p>
-              <p className="text-on-teal/90">demo-barber-login</p>
+          <div className="lg:col-span-8">
+            <div className="divide-y divide-line border-t border-line">
+              {CHECKS.map((check) => (
+                <div key={check.title} className="py-5">
+                  <h3 className="text-base font-semibold">{check.title}</h3>
+                  <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-ink-2">
+                    {check.body}
+                  </p>
+                </div>
+              ))}
             </div>
-          </aside>
+          </div>
+        </section>
+
+        <section className="mt-20 border-t border-line pt-10">
+          <h2 className="text-2xl font-semibold tracking-tight">Honest limits</h2>
+          <div className="mt-4 grid gap-6 text-sm leading-relaxed text-ink-2 sm:grid-cols-3">
+            <p className="max-w-[62ch]">
+              Slotwise runs locally on SQLite. Unless Stripe test keys are set,
+              deposit holds and refunds run in demo payment mode and are
+              recorded locally.
+            </p>
+            <p className="max-w-[62ch]">
+              Reminder emails are stored as scheduled records and marked sent
+              by a local worker. No live email is sent in the demo setup.
+            </p>
+            <p className="max-w-[62ch]">
+              Demo owner sign in is owner@demo.slotwise.app with password
+              demo-barber-login. The shop, staff and bookings are fictional.
+            </p>
+          </div>
         </section>
       </main>
 
-      <footer className="mt-16 border-t border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-ink-2 sm:px-6">
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm text-ink-2 sm:px-6">
           <div className="flex items-center gap-3">
             <Logo size={20} />
-            <span className="font-display text-base text-ink">Slotwise</span>
-            <span className="font-mono-num">
-              Fictional demo shop: Bramwell Barber Shop (SQLite local store)
-            </span>
+            <span className="font-semibold text-ink">Slotwise</span>
+            <span>Fictional demo shop, stored in SQLite</span>
           </div>
-          <div className="flex flex-wrap items-center gap-4 font-mono-num">
+          <div className="flex flex-wrap items-center gap-5">
             <Link href={`/b/${DEMO_BUSINESS_SLUG}`} className="hover:text-ink">
               Demo booking
             </Link>
             <Link href="/login" className="hover:text-ink">
-              Owner login
+              Owner sign in
             </Link>
             <Link href="/signup" className="hover:text-ink">
               Create account

@@ -16,11 +16,8 @@ export default async function DashboardServicesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-line pb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
-          Catalog
-        </p>
-        <h1 className="font-display mt-1 text-3xl tracking-tight text-ink">
+      <div>
+        <h1 className="mt-1 text-3xl tracking-tight text-ink">
           Services &amp; deposits
         </h1>
       </div>

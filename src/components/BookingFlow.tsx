@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { DateTime } from "luxon";
-import { Calendar, Check, CheckCircle2, Clock, CreditCard, User } from "lucide-react";
+import { Check, CheckCircle2, CreditCard, User } from "lucide-react";
 import { formatDuration, formatMoney } from "@/lib/format";
 import { SlotsSkeleton } from "@/components/SlotsSkeleton";
 
@@ -285,18 +285,16 @@ export function BookingFlow({
     }).toFormat("EEEE, MMMM d, yyyy 'at' h:mm a ZZZZ");
 
     return (
-      <div className="mx-auto max-w-2xl overflow-hidden rounded-[6px] border border-line bg-surface">
-        <div className="bg-teal px-6 py-5 text-on-teal sm:px-8">
+      <div className="mx-auto max-w-2xl rounded-lg bg-surface">
+        <div className="px-6 pt-6 sm:px-8 sm:pt-8">
           <div className="flex items-start gap-3">
             <CheckCircle2
-              className="mt-0.5 h-6 w-6 shrink-0 text-on-teal"
+              className="mt-0.5 h-6 w-6 shrink-0 text-success"
               aria-hidden="true"
             />
             <div>
-              <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.14em] text-on-teal/80">
-                Appointment Confirmed
-              </p>
-              <h2 className="font-display mt-1 text-3xl tracking-tight text-on-teal">
+              <p className="text-[13px] font-medium text-ink-2">Appointment confirmed</p>
+              <h2 className="mt-1 text-2xl font-semibold tracking-tight">
                 You&apos;re booked at {business.name}
               </h2>
             </div>
@@ -306,7 +304,7 @@ export function BookingFlow({
         <div className="p-6 sm:p-8">
           <dl className="grid gap-4 border-b border-line pb-6 text-sm sm:grid-cols-2">
             <div>
-              <dt className="font-mono-num text-[11px] uppercase tracking-wider text-ink-2">
+              <dt className="text-[13px] text-ink-2">
                 Service
               </dt>
               <dd className="mt-1 font-semibold text-ink">
@@ -314,7 +312,7 @@ export function BookingFlow({
               </dd>
             </div>
             <div>
-              <dt className="font-mono-num text-[11px] uppercase tracking-wider text-ink-2">
+              <dt className="text-[13px] text-ink-2">
                 With
               </dt>
               <dd className="mt-1 font-semibold text-ink">
@@ -322,7 +320,7 @@ export function BookingFlow({
               </dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="font-mono-num text-[11px] uppercase tracking-wider text-ink-2">
+              <dt className="text-[13px] text-ink-2">
                 When
               </dt>
               <dd className="mt-1 font-mono-num font-medium text-ink">
@@ -330,7 +328,7 @@ export function BookingFlow({
               </dd>
             </div>
             <div>
-              <dt className="font-mono-num text-[11px] uppercase tracking-wider text-ink-2">
+              <dt className="text-[13px] text-ink-2">
                 Deposit
               </dt>
               <dd className="mt-1 font-mono-num font-semibold text-success">
@@ -339,7 +337,7 @@ export function BookingFlow({
               </dd>
             </div>
             <div>
-              <dt className="font-mono-num text-[11px] uppercase tracking-wider text-ink-2">
+              <dt className="text-[13px] text-ink-2">
                 Reference
               </dt>
               <dd className="mt-1 font-mono-num text-xs text-ink-2">
@@ -349,14 +347,13 @@ export function BookingFlow({
           </dl>
 
           <p className="mt-5 max-w-[65ch] text-sm leading-relaxed text-ink-2">
-            A confirmation record has been logged in our demo email stub, and reminders are
-            scheduled for 24 hours and 2 hours before your visit.
+            Reminders are scheduled for 24 hours and 2 hours before your visit. In this demo setup they are recorded locally instead of emailed.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href={`/manage/${confirmation.manageToken}`}
-              className="inline-flex items-center rounded-[3px] bg-accent px-5 py-2.5 text-sm font-semibold text-surface transition hover:bg-accent-hover"
+              className="inline-flex items-center rounded-lg bg-teal px-5 py-2.5 text-sm font-semibold text-surface transition hover:bg-teal-mid"
             >
               Open manage booking link
             </Link>
@@ -366,7 +363,7 @@ export function BookingFlow({
                 setConfirmation(null);
                 setSelectedSlot(null);
               }}
-              className="inline-flex items-center rounded-[3px] border border-ink bg-surface px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-surface-2"
+              className="inline-flex items-center rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-surface-2"
             >
               Book another slot
             </button>
@@ -376,100 +373,62 @@ export function BookingFlow({
     );
   }
 
-  const summaryRulerRows = [
+  const summaryRows = [
     {
-      tick: "01",
       label: "Service",
       value: selectedService?.name ?? "None selected",
       mono: false,
     },
     {
-      tick: "02",
       label: "Staff",
       value: selectedStaffName,
       mono: false,
     },
     {
-      tick: "03",
       label: "Date",
       value: selectedDate,
       mono: true,
     },
     {
-      tick: "04",
       label: "Time",
       value: selectedSlot ? selectedSlot.localTimeLabel : "Pick a slot",
       mono: true,
-      highlight: Boolean(selectedSlot),
     },
   ];
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-      {/* Left sticky summary rail (stacks on top on mobile) */}
-      <aside className="min-w-0 overflow-hidden rounded-[6px] border border-teal bg-teal text-on-teal lg:sticky lg:top-6 lg:col-span-4">
-        <div className="border-b border-on-teal/15 px-5 py-4">
-          <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.14em] text-on-teal/75">
-            Booking Summary
-          </p>
-          <h2 className="font-display mt-1 text-xl leading-tight text-on-teal">
-            {business.name}
-          </h2>
-          <p className="mt-1 font-mono-num text-[11px] text-on-teal/70">
-            {business.timezone}
-          </p>
-        </div>
+      <aside className="min-w-0 rounded-lg bg-surface-2/70 p-5 lg:sticky lg:top-6 lg:col-span-4">
+        <p className="text-[13px] font-medium text-ink-2">Your booking</p>
+        <h2 className="mt-1 text-xl font-semibold leading-tight">{business.name}</h2>
+        <p className="mt-1 text-[13px] text-ink-2">{business.timezone}</p>
 
-        {/* Time ruler rail summary */}
-        <div className="divide-y divide-on-teal/15">
-          {summaryRulerRows.map((row) => (
-            <div key={row.tick} className="flex items-stretch text-sm">
-              <div className="relative flex w-12 shrink-0 items-center justify-center border-r border-on-teal/15 bg-teal-mid/45 font-mono-num text-[11px] text-on-teal/75">
-                <span
-                  className={`absolute -right-[1px] top-1/2 h-[1px] w-1.5 ${
-                    row.highlight ? "bg-accent" : "bg-on-teal/45"
-                  }`}
-                  aria-hidden="true"
-                />
-                {row.tick}
-              </div>
-              <div className="flex flex-1 items-center justify-between gap-2 px-4 py-2.5 lg:py-3">
-                <span className="inline-flex items-center gap-1.5 text-xs text-on-teal/75">
-                  {row.label === "Date" && (
-                    <Calendar className="h-3.5 w-3.5 text-on-teal/70" aria-hidden="true" />
-                  )}
-                  {row.label === "Time" && (
-                    <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                  )}
-                  {row.label}
-                </span>
-                <span
-                  className={`text-right text-xs font-semibold ${
-                    row.mono ? "font-mono-num" : ""
-                  } ${row.highlight ? "text-accent-tint" : "text-on-teal"}`}
-                >
-                  {row.value}
-                </span>
-              </div>
+        <dl className="mt-5 divide-y divide-line border-t border-line">
+          {summaryRows.map((row) => (
+            <div key={row.label} className="flex items-baseline justify-between gap-4 py-3 text-sm">
+              <dt className="text-ink-2">{row.label}</dt>
+              <dd className={`text-right font-medium ${row.mono ? "font-mono-num" : ""}`}>
+                {row.value}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
 
         {selectedService && (
-          <dl className="space-y-2 border-t border-on-teal/15 bg-teal-mid/35 px-5 py-4 text-sm">
+          <dl className="space-y-2 border-t border-line pt-4 text-sm">
             <div className="flex justify-between gap-2">
-              <dt className="text-on-teal/75">Service total</dt>
-              <dd className="font-mono-num font-medium text-on-teal">
+              <dt className="text-ink-2">Service total</dt>
+              <dd className="font-mono-num font-medium">
                 {formatMoney(selectedService.priceCents, business.currency)}
               </dd>
             </div>
             <div className="flex justify-between gap-2">
-              <dt className="font-semibold text-accent-tint">Deposit due now</dt>
-              <dd className="font-mono-num font-semibold text-accent-tint">
+              <dt className="font-medium">Deposit due now</dt>
+              <dd className="font-mono-num font-semibold">
                 {formatMoney(selectedService.depositCents, business.currency)}
               </dd>
             </div>
-            <div className="hidden justify-between gap-2 text-xs text-on-teal/75 sm:flex">
+            <div className="flex justify-between gap-2 text-[13px] text-ink-2">
               <dt>Remaining at shop</dt>
               <dd className="font-mono-num">
                 {formatMoney(
@@ -481,53 +440,36 @@ export function BookingFlow({
           </dl>
         )}
 
-        <div className="hidden border-t border-on-teal/15 px-5 py-4 text-xs leading-relaxed text-on-teal/85 lg:block">
-          Free reschedule or deposit refund up to{" "}
-          <span className="font-mono-num font-semibold text-on-teal">
-            {business.cancellationWindowHours} hours
-          </span>{" "}
-          before your appointment. Later cancellations forfeit the deposit.
-        </div>
+        <p className="mt-5 hidden text-[13px] leading-relaxed text-ink-2 lg:block">
+          Free reschedule or deposit refund up to {business.cancellationWindowHours}{" "}
+          hours before your appointment. Later cancellations keep the deposit.
+        </p>
       </aside>
 
-      {/* Right step flow */}
+      {/* Booking steps */}
       <div className="min-w-0 space-y-8 lg:col-span-8">
-        <nav
-          aria-label="Booking progress"
-          className="overflow-hidden rounded-[6px] border border-line bg-surface"
-        >
-          <ol className="grid grid-cols-2 divide-y divide-line sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-            {progressSteps.map((step, index) => (
+        <nav aria-label="Booking progress">
+          <ol className="flex flex-wrap gap-x-6 gap-y-2">
+            {progressSteps.map((step) => (
               <li
                 key={step.key}
                 aria-current={step.isCurrent ? "step" : undefined}
-                className={`flex items-center gap-2.5 px-4 py-3 ${
-                  index % 2 === 0 ? "border-r border-line sm:border-r-0" : ""
-                } ${step.isCurrent ? "bg-surface-2" : ""}`}
+                className={`flex items-center gap-2 text-sm ${
+                  step.isCurrent
+                    ? "font-semibold text-ink"
+                    : step.done
+                      ? "font-medium text-ink"
+                      : "text-ink-2"
+                }`}
               >
-                <span
-                  aria-hidden="true"
-                  className={`font-mono-num flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border text-[11px] font-semibold ${
-                    step.done
-                      ? "border-success bg-success text-surface"
-                      : step.isCurrent
-                        ? "border-accent bg-accent text-on-accent"
-                        : "border-line bg-paper text-ink-2"
-                  }`}
-                >
-                  {step.done ? <Check className="h-3 w-3" strokeWidth={2.5} /> : step.number}
-                </span>
-                <span
-                  className={`truncate text-xs ${
-                    step.isCurrent
-                      ? "font-bold text-ink"
-                      : step.done
-                        ? "font-semibold text-ink"
-                        : "font-medium text-ink-2"
-                  }`}
-                >
-                  {step.label}
-                </span>
+                {step.done ? (
+                  <Check className="h-4 w-4 text-success" strokeWidth={2.5} aria-hidden="true" />
+                ) : step.isCurrent ? (
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                ) : (
+                  <span className="h-1.5 w-1.5 rounded-full bg-line" aria-hidden="true" />
+                )}
+                {step.label}
                 <span className="sr-only">
                   {step.done
                     ? " (completed)"
@@ -540,15 +482,12 @@ export function BookingFlow({
           </ol>
         </nav>
 
-        <section className="overflow-hidden rounded-[6px] border border-line bg-surface">
-          <div className="flex items-center justify-between border-b border-line bg-paper px-5 py-3.5 sm:px-6">
-            <h2 className="font-display text-lg tracking-tight text-ink">
-              <span className="font-mono-num mr-2 text-xs font-semibold text-accent">
-                01
-              </span>
+        <section className="rounded-lg bg-surface">
+          <div className="flex items-center justify-between px-5 pt-5 sm:px-6">
+            <h2 className="text-base font-semibold">
               Pick a service
             </h2>
-            <span className="font-mono-num text-xs text-ink-2">
+            <span className="text-[13px] text-ink-2">
               {services.length} available
             </span>
           </div>
@@ -570,7 +509,7 @@ export function BookingFlow({
                 >
                   <div className="flex min-w-0 items-start gap-3">
                     <span
-                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border ${
+                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border ${
                         active
                           ? "border-teal bg-teal text-on-teal"
                           : "border-line bg-paper"
@@ -608,12 +547,9 @@ export function BookingFlow({
           </div>
         </section>
 
-        <section className="rounded-[6px] border border-line bg-surface p-5 sm:p-6">
+        <section className="rounded-lg bg-surface p-5 sm:p-6">
           <div className="flex items-center justify-between border-b border-line pb-3">
-            <h2 className="font-display text-lg tracking-tight text-ink">
-              <span className="font-mono-num mr-2 text-xs font-semibold text-accent">
-                02
-              </span>
+            <h2 className="text-base font-semibold">
               Choose staff
             </h2>
             <span className="text-xs text-ink-2">Specific person or first open</span>
@@ -624,10 +560,10 @@ export function BookingFlow({
               type="button"
               aria-pressed={selectedStaffId === "any"}
               onClick={() => setSelectedStaffId("any")}
-              className={`rounded-[3px] border p-4 text-left transition ${
+              className={`rounded-lg border p-4 text-left transition ${
                 selectedStaffId === "any"
                   ? "border-teal bg-surface-2/70"
-                  : "border-line bg-surface hover:bg-paper"
+                  : "border-transparent bg-paper hover:border-line"
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -644,7 +580,7 @@ export function BookingFlow({
                   </span>
                 </div>
                 <span
-                  className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border ${
+                  className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border ${
                     selectedStaffId === "any"
                       ? "border-teal bg-teal text-on-teal"
                       : "border-line bg-paper"
@@ -668,10 +604,10 @@ export function BookingFlow({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedStaffId(member.id)}
-                  className={`rounded-[3px] border p-4 text-left transition ${
+                  className={`rounded-lg border p-4 text-left transition ${
                     active
                       ? "border-teal bg-surface-2/70"
-                      : "border-line bg-surface hover:bg-paper"
+                      : "border-transparent bg-paper hover:border-line"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -685,12 +621,12 @@ export function BookingFlow({
                       >
                         {member.name}
                       </p>
-                      <p className="font-mono-num text-[11px] font-medium text-ink-2">
+                      <p className="text-xs text-ink-2">
                         {member.roleTitle}
                       </p>
                     </div>
                     <span
-                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border ${
+                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border ${
                         active
                           ? "border-teal bg-teal text-on-teal"
                           : "border-line bg-paper"
@@ -710,12 +646,9 @@ export function BookingFlow({
           </div>
         </section>
 
-        <section className="rounded-[6px] border border-line bg-surface p-5 sm:p-6">
+        <section className="rounded-lg bg-surface p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-            <h2 className="font-display text-lg tracking-tight text-ink">
-              <span className="font-mono-num mr-2 text-xs font-semibold text-accent">
-                03
-              </span>
+            <h2 className="text-base font-semibold">
               Pick date &amp; time
             </h2>
             <span className="font-mono-num text-xs text-ink-2">
@@ -733,19 +666,19 @@ export function BookingFlow({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedDate(d.iso)}
-                    className={`flex min-w-[64px] shrink-0 flex-col items-center rounded-[3px] border px-2.5 py-2 text-center transition ${
+                    className={`flex min-w-[64px] shrink-0 flex-col items-center rounded-lg border px-2.5 py-2 text-center transition ${
                       active
                         ? "border-teal border-b-2 border-b-[var(--accent)] bg-teal font-semibold text-on-teal"
-                        : "border-line bg-paper text-ink hover:border-ink"
+                        : "border-line bg-paper text-ink hover:border-teal/50"
                     }`}
                   >
-                    <span className="font-mono-num text-[10px] font-medium uppercase tracking-wider opacity-75">
+                    <span className="text-[13px] font-medium opacity-75">
                       {d.dow}
                     </span>
                     <span className="my-0.5 font-mono-num text-lg font-bold leading-none tabular-nums">
                       {d.day}
                     </span>
-                    <span className="font-mono-num text-[10px] uppercase opacity-75">
+                    <span className="text-[13px] opacity-75">
                       {d.month}
                     </span>
                   </button>
@@ -755,7 +688,7 @@ export function BookingFlow({
 
             <div className="shrink-0">
               <label
-                className="mb-1 block font-mono-num text-[11px] font-medium uppercase tracking-[0.12em] text-ink-2"
+                className="mb-1 block text-[13px] font-medium text-ink-2"
                 htmlFor="booking-date-input"
               >
                 Choose another date
@@ -769,7 +702,7 @@ export function BookingFlow({
                 onChange={(e) => {
                   if (e.target.value) setSelectedDate(e.target.value);
                 }}
-                className="w-full rounded-[3px] border border-line bg-paper px-3 py-2 font-mono-num text-xs text-ink focus:border-ink sm:w-auto"
+                className="w-full rounded-lg border border-line bg-paper px-3 py-2 font-mono-num text-xs text-ink focus:border-teal sm:w-auto"
               />
             </div>
           </div>
@@ -783,14 +716,14 @@ export function BookingFlow({
             ) : slotsError ? (
               <div
                 role="alert"
-                className="rounded-[3px] border border-danger/35 bg-danger/10 px-4 py-3 text-sm text-danger"
+                className="rounded-lg border border-danger/35 bg-danger/10 px-4 py-3 text-sm text-danger"
               >
                 <p className="font-semibold">Openings failed to load.</p>
                 <p className="mt-0.5">{slotsError} Your picks above are kept.</p>
                 <button
                   type="button"
                   onClick={() => setSlotsRetry((v) => v + 1)}
-                  className="mt-2 rounded-[3px] border border-danger bg-surface px-3 py-1.5 text-xs font-semibold text-danger transition hover:bg-surface-2"
+                  className="mt-2 rounded-lg border border-danger bg-surface px-3 py-1.5 text-xs font-semibold text-danger transition hover:bg-surface-2"
                 >
                   Try loading openings again
                 </button>
@@ -798,7 +731,7 @@ export function BookingFlow({
             ) : groupedSlots.length === 0 ? (
               <div
                 key={`${selectedDate}-${selectedStaffId}-${selectedServiceId}-empty`}
-                className="slotwise-reveal rounded-[3px] border border-line bg-paper p-5 text-sm text-ink-2"
+                className="slotwise-reveal rounded-lg border border-line bg-paper p-5 text-sm text-ink-2"
               >
                 No open slots left on{" "}
                 <span className="font-mono-num font-medium text-ink">
@@ -813,7 +746,7 @@ export function BookingFlow({
               >
                 {groupedSlots.map((group) => (
                   <div key={group.label}>
-                    <p className="mb-2 font-mono-num text-[11px] font-medium uppercase tracking-[0.14em] text-ink-2">
+                    <p className="mb-2 text-[13px] font-medium text-ink-2">
                       {group.label}
                     </p>
                     <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
@@ -826,10 +759,10 @@ export function BookingFlow({
                             aria-pressed={isPicked}
                             disabled={submitting}
                             onClick={() => setSelectedSlot(slot)}
-                            className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-[3px] border px-2 py-2.5 font-mono-num text-xs transition disabled:cursor-not-allowed disabled:opacity-40 disabled:line-through ${
+                            className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border px-2 py-2.5 font-mono-num text-xs transition disabled:cursor-not-allowed disabled:opacity-40 disabled:line-through ${
                               isPicked
-                                ? "border-accent bg-accent font-semibold text-surface"
-                                : "border-line bg-paper font-medium text-ink hover:border-ink hover:bg-surface-2"
+                                ? "border-teal bg-teal font-semibold text-on-teal"
+                                : "border-line bg-paper font-medium text-ink hover:border-teal/50 hover:bg-surface-2"
                             }`}
                           >
                             {isPicked && (
@@ -851,15 +784,12 @@ export function BookingFlow({
           </div>
         </section>
 
-        <section className="rounded-[6px] border border-line bg-surface p-5 sm:p-6">
+        <section className="rounded-lg bg-surface p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-            <h2 className="font-display text-lg tracking-tight text-ink">
-              <span className="font-mono-num mr-2 text-xs font-semibold text-accent">
-                04
-              </span>
+            <h2 className="text-base font-semibold">
               Your details &amp; deposit
             </h2>
-            <span className="rounded-full border border-line bg-surface-2 px-2.5 py-0.5 font-mono-num text-[11px] font-medium text-ink-2">
+            <span className="text-[13px] text-ink-2">
               {paymentModeLabel}
             </span>
           </div>
@@ -890,7 +820,7 @@ export function BookingFlow({
                     }
                   }}
                   placeholder="Jordan Alvarez"
-                  className={`mt-1.5 w-full rounded-[3px] border bg-surface px-3 py-2 text-sm text-ink focus:border-ink ${
+                  className={`mt-1.5 w-full rounded-lg border bg-surface px-3 py-2 text-sm text-ink focus:border-teal ${
                     nameError ? "border-danger" : "border-line"
                   }`}
                 />
@@ -928,7 +858,7 @@ export function BookingFlow({
                     }
                   }}
                   placeholder="jordan@fastmail.com"
-                  className={`mt-1.5 w-full rounded-[3px] border bg-surface px-3 py-2 text-sm text-ink focus:border-ink ${
+                  className={`mt-1.5 w-full rounded-lg border bg-surface px-3 py-2 text-sm text-ink focus:border-teal ${
                     emailError ? "border-danger" : "border-line"
                   }`}
                 />
@@ -956,7 +886,7 @@ export function BookingFlow({
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="(503) 555-0199"
-                  className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 font-mono-num text-sm text-ink focus:border-ink"
+                  className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
                 />
               </div>
               <div>
@@ -971,12 +901,12 @@ export function BookingFlow({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Anything your barber should know"
-                  className="mt-1.5 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-ink"
+                  className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
                 />
               </div>
             </div>
 
-            <div className="rounded-[3px] border border-line bg-surface-2 p-4 text-sm">
+            <div className="rounded-lg border border-line bg-surface-2 p-4 text-sm">
               <div className="flex items-center gap-2 font-semibold text-ink">
                 <CreditCard className="h-4 w-4 text-ink" aria-hidden="true" />
                 <span>
@@ -997,7 +927,7 @@ export function BookingFlow({
             {submitError && (
               <p
                 role="alert"
-                className="rounded-[3px] border border-danger/35 bg-danger/10 px-3 py-2 text-sm text-danger"
+                className="rounded-lg border border-danger/35 bg-danger/10 px-3 py-2 text-sm text-danger"
               >
                 {submitError}
               </p>
@@ -1009,10 +939,10 @@ export function BookingFlow({
                 disabled={submitting || !selectedSlot || !selectedService}
                 aria-busy={submitting}
                 aria-describedby="booking-submit-hint"
-                className={`relative w-full overflow-hidden rounded-[3px] bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`relative w-full overflow-hidden rounded-lg bg-teal px-5 py-3 text-sm font-semibold text-on-teal transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   submitting
                     ? "cursor-wait"
-                    : "hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
+                    : "hover:bg-teal-mid disabled:cursor-not-allowed disabled:opacity-50"
                 }`}
               >
                 {submitting && (

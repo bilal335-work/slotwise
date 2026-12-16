@@ -130,9 +130,9 @@ export function ServicesManagerClient({
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-      <div className="rounded-[3px] border border-line bg-surface lg:col-span-7">
+      <div className="rounded-lg bg-surface lg:col-span-7">
         <div className="border-b border-line px-6 py-4">
-          <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
+          <h2 className="text-lg font-semibold tracking-tight">
             Current services
           </h2>
         </div>
@@ -150,7 +150,7 @@ export function ServicesManagerClient({
                   <div className="flex items-center gap-2">
                     <p className="font-semibold text-ink">{service.name}</p>
                     {!isActive && (
-                      <span className="rounded-[3px] border border-line bg-surface-2 px-1.5 py-0.5 text-[11px] text-ink-2">
+                      <span className="text-[13px] text-ink-2">
                         Hidden
                       </span>
                     )}
@@ -205,9 +205,9 @@ export function ServicesManagerClient({
 
       <form
         onSubmit={handleAdd}
-        className="rounded-[3px] border border-line bg-surface p-6 lg:col-span-5"
+        className="rounded-lg bg-surface p-6 lg:col-span-5"
       >
-        <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
+        <h2 className="text-lg font-semibold tracking-tight">
           Add a service
         </h2>
         <div className="mt-4 space-y-4">
@@ -224,7 +224,7 @@ export function ServicesManagerClient({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Straight-Razor Shave"
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
 
@@ -241,7 +241,7 @@ export function ServicesManagerClient({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Warm lather, two-pass shave, and cold towel finish."
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
 
@@ -261,7 +261,7 @@ export function ServicesManagerClient({
                 step={5}
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                className="mt-1 w-full rounded-[3px] border border-line bg-surface px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal"
+                className="mt-1 w-full rounded-lg border border-line bg-paper px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal"
               />
             </div>
             <div>
@@ -281,7 +281,7 @@ export function ServicesManagerClient({
                   setPriceDollars(e.target.value);
                   if (depositError) setDepositError(null);
                 }}
-                className="mt-1 w-full rounded-[3px] border border-line bg-surface px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal"
+                className="mt-1 w-full rounded-lg border border-line bg-paper px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal"
               />
             </div>
             <div>
@@ -303,7 +303,7 @@ export function ServicesManagerClient({
                   setDepositDollars(e.target.value);
                   if (depositError) setDepositError(null);
                 }}
-                className={`mt-1 w-full rounded-[3px] border bg-surface px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal ${
+                className={`mt-1 w-full rounded-lg border bg-surface px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal ${
                   depositError ? "border-teal" : "border-line"
                 }`}
               />
@@ -311,7 +311,7 @@ export function ServicesManagerClient({
           </div>
 
           {depositError && (
-            <p id="service-deposit-error" className="text-xs text-accent">
+            <p id="service-deposit-error" className="text-[13px] text-danger">
               {depositError}
             </p>
           )}
@@ -319,7 +319,7 @@ export function ServicesManagerClient({
           {error && (
             <p
               role="alert"
-              className="rounded-[3px] border border-teal/30 bg-teal/10 px-3 py-2 text-xs text-accent"
+              className="rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-[13px] text-success"
             >
               {error}
             </p>
@@ -328,7 +328,7 @@ export function ServicesManagerClient({
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-[3px] bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent transition hover:bg-accent-hover disabled:opacity-50"
+            className="w-full rounded-lg bg-teal px-4 py-2.5 text-sm font-semibold text-on-teal transition hover:bg-teal-mid disabled:opacity-50"
           >
             {saving ? "Adding..." : "Add service"}
           </button>

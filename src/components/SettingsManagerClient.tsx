@@ -57,8 +57,8 @@ export function SettingsManagerClient({
 
   return (
     <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
-      <div className="rounded-[3px] border border-line bg-surface p-6">
-        <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
+      <div className="rounded-lg bg-surface p-6">
+        <h2 className="text-lg font-semibold tracking-tight">
           Shop profile
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -74,7 +74,7 @@ export function SettingsManagerClient({
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
           <div>
@@ -89,7 +89,7 @@ export function SettingsManagerClient({
               required
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
           <div className="sm:col-span-2">
@@ -104,7 +104,7 @@ export function SettingsManagerClient({
               rows={2}
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
           <div>
@@ -118,7 +118,7 @@ export function SettingsManagerClient({
               id="settings-address"
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
           <div>
@@ -132,14 +132,14 @@ export function SettingsManagerClient({
               id="settings-phone"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
         </div>
       </div>
 
-      <div className="rounded-[3px] border border-line bg-surface p-6">
-        <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
+      <div className="rounded-lg bg-surface p-6">
+        <h2 className="text-lg font-semibold tracking-tight">
           Scheduling &amp; cancellation policy
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -155,7 +155,7 @@ export function SettingsManagerClient({
               required
               value={form.timezone}
               onChange={(e) => setForm({ ...form, timezone: e.target.value })}
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
             />
           </div>
           <div>
@@ -175,7 +175,7 @@ export function SettingsManagerClient({
               onChange={(e) =>
                 setForm({ ...form, slotIntervalMinutes: Number(e.target.value) })
               }
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
             />
           </div>
           <div>
@@ -194,7 +194,7 @@ export function SettingsManagerClient({
               onChange={(e) =>
                 setForm({ ...form, bufferMinutes: Number(e.target.value) })
               }
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
             />
           </div>
           <div>
@@ -213,7 +213,7 @@ export function SettingsManagerClient({
               onChange={(e) =>
                 setForm({ ...form, minNoticeMinutes: Number(e.target.value) })
               }
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
             />
           </div>
           <div>
@@ -232,7 +232,7 @@ export function SettingsManagerClient({
               onChange={(e) =>
                 setForm({ ...form, maxAdvanceDays: Number(e.target.value) })
               }
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
             />
           </div>
           <div>
@@ -254,13 +254,13 @@ export function SettingsManagerClient({
                   cancellationWindowHours: Number(e.target.value),
                 })
               }
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 font-mono-num text-sm text-ink focus:border-teal"
             />
           </div>
         </div>
       </div>
 
-      <div className="rounded-[3px] border border-line bg-surface-2 p-5 text-sm">
+      <div className="rounded-lg bg-surface-2/70 p-5 text-sm">
         <p className="font-semibold text-ink">Payment mode: {paymentModeLabel}</p>
         <p className="mt-1 text-xs text-ink-2">
           Deposits run in Demo Payment Mode by default with zero API keys. Set{" "}
@@ -273,7 +273,7 @@ export function SettingsManagerClient({
       {message && (
         <p
           role="status"
-          className="rounded-[3px] border border-accent/60 bg-surface-2 px-3 py-2 text-sm text-ink"
+          className="rounded-lg border border-accent/60 bg-surface-2 px-3 py-2 text-sm text-ink"
         >
           {message}
         </p>
@@ -281,7 +281,7 @@ export function SettingsManagerClient({
       {error && (
         <p
           role="alert"
-          className="rounded-[3px] border border-teal/30 bg-accent/10 px-3 py-2 text-sm text-accent"
+          className="rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-sm text-success"
         >
           {error}
         </p>
@@ -290,7 +290,7 @@ export function SettingsManagerClient({
       <button
         type="submit"
         disabled={saving}
-        className="rounded-[3px] bg-accent px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-accent-hover disabled:opacity-50"
+        className="rounded-lg bg-teal px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-teal-mid disabled:opacity-50"
       >
         {saving ? "Saving..." : "Save settings"}
       </button>

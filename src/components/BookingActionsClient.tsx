@@ -50,7 +50,7 @@ export function BookingActionsClient({
         type="button"
         disabled={loading !== null}
         onClick={() => updateStatus("COMPLETED")}
-        className="rounded-[3px] border border-ink/30 bg-surface px-2.5 py-1 text-xs font-medium text-ink transition hover:bg-surface-2 disabled:opacity-50"
+        className="rounded-lg border border-ink/30 bg-surface px-2.5 py-1 text-xs font-medium text-ink transition hover:bg-surface-2 disabled:opacity-50"
       >
         {loading === "COMPLETED" ? "Saving..." : "Mark completed"}
       </button>
@@ -58,7 +58,7 @@ export function BookingActionsClient({
         type="button"
         disabled={loading !== null}
         onClick={() => updateStatus("NO_SHOW")}
-        className="rounded-[3px] border border-accent/50 bg-accent/10 px-2.5 py-1 text-xs font-medium text-warning transition hover:bg-accent/20 disabled:opacity-50"
+        className="rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-1 text-xs font-medium text-warning transition hover:bg-warning/20 disabled:opacity-50"
       >
         {loading === "NO_SHOW" ? "Saving..." : "Mark no-show"}
       </button>
@@ -72,12 +72,12 @@ export function BookingActionsClient({
             onConfirm={() => updateStatus("CANCELLED")}
             hint="Hold"
             hintPosition="inline"
-            className="rounded-[3px] px-2.5 py-1 font-medium"
+            className="rounded-lg px-2.5 py-1 font-medium"
           />
         </div>
       )}
       {error && (
-        <span role="alert" className="text-xs text-accent">
+        <span role="alert" className="text-[13px] text-danger">
           {error}
         </span>
       )}

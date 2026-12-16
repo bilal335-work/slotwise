@@ -100,11 +100,11 @@ export default async function DashboardTodayPage() {
   });
 
   function getHeatClass(count: number): string {
-    if (count === 0) return "border-line bg-paper text-ink-2";
-    if (count === 1) return "border-teal/20 bg-teal/10 text-ink";
-    if (count <= 3) return "border-teal/35 bg-teal/25 text-ink";
-    if (count <= 5) return "border-teal/60 bg-teal/60 text-on-teal";
-    return "border-teal bg-teal text-on-teal";
+    if (count === 0) return "bg-surface text-ink-2";
+    if (count === 1) return "bg-teal/10 text-ink";
+    if (count <= 3) return "bg-teal/20 text-ink";
+    if (count <= 5) return "bg-teal/35 text-ink";
+    return "bg-teal text-on-teal";
   }
 
   // Staff workload bars from today's bookings
@@ -124,161 +124,105 @@ export default async function DashboardTodayPage() {
   const maxStaffCount = Math.max(1, ...staffWorkload.map((s) => s.count));
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
-        <div className="flex items-center gap-4 sm:gap-5">
-          <span className="font-display text-[68px] leading-[0.86] tracking-[-0.04em] text-ink tabular-nums sm:text-[84px]">
-            {todayStart.toFormat("d")}
-          </span>
-          <div className="border-l border-accent pl-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
-              Today Ledger
-            </p>
-            <h1 className="font-display mt-0.5 text-xl font-bold tracking-tight text-ink sm:text-2xl">
-              {todayStart.toFormat("EEEE")}
-            </h1>
-            <p className="font-mono-num text-xs text-ink-2">
-              {todayStart.toFormat("MMMM yyyy")} · {business.timezone}
-            </p>
-          </div>
+    <div className="space-y-10">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Today</h1>
+          <p className="mt-1 text-sm text-ink-2">
+            {todayStart.toFormat("EEEE d MMMM yyyy")} · {business.timezone}
+          </p>
         </div>
-
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/dashboard/calendar"
-            className="rounded-[3px] border border-line bg-surface px-3.5 py-2 text-xs font-medium text-ink transition hover:bg-surface-2"
+            className="rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium transition hover:bg-surface-2"
           >
-            Open staff calendar
+            Staff calendar
           </Link>
           <Link
             href={`/b/${business.slug}`}
-            className="rounded-[3px] bg-accent px-3.5 py-2 text-xs font-semibold text-on-teal transition hover:bg-accent-hover"
+            className="rounded-lg bg-teal px-3.5 py-2 text-sm font-semibold text-on-teal transition hover:bg-teal-mid"
           >
-            Book walk-in / test slot
+            Book a walk-in
           </Link>
         </div>
       </div>
 
-      <section className="grid grid-cols-2 rounded-[3px] border border-line bg-surface lg:grid-cols-12">
-        <div className="border-b border-line bg-surface-2/45 p-5 col-span-2 lg:col-span-5 lg:border-b-0 lg:border-r">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-2">
-            Deposits held
-          </p>
-          <p className="font-mono-num mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            {formatMoney(depositsHeldCents, business.currency)}
-          </p>
-          <p className="mt-1 font-mono-num text-xs text-ink-2">
-            Plus {formatMoney(depositsForfeitedCents, business.currency)} late-cancel kept
-          </p>
-        </div>
+      <p className="border-y border-line py-4 text-sm leading-relaxed text-ink-2">
+        <span className="font-mono-num font-medium text-ink">{todayBookings.length}</span>{" "}
+        bookings today,{" "}
+        <span className="font-mono-num font-medium text-ink">
+          {todayBookings.filter((b) => b.status === "CONFIRMED").length}
+        </span>{" "}
+        confirmed ·{" "}
+        <span className="font-mono-num font-medium text-ink">
+          {formatMoney(depositsHeldCents, business.currency)}
+        </span>{" "}
+        in deposits held,{" "}
+        <span className="font-mono-num">
+          {formatMoney(depositsForfeitedCents, business.currency)}
+        </span>{" "}
+        kept from late cancellations ·{" "}
+        <span className="font-mono-num font-medium text-ink">{upcomingConfirmedCount}</span>{" "}
+        upcoming confirmed ·{" "}
+        <span className="font-mono-num font-medium text-ink">{noShowCount}</span>{" "}
+        no-shows of {allBookings.length} stored bookings
+      </p>
 
-        <div className="border-b border-line p-5 sm:border-r lg:col-span-3 lg:border-b-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-2">
-            Today&apos;s bookings
-          </p>
-          <p className="font-mono-num mt-2 text-2xl font-semibold text-ink sm:text-3xl">
-            {todayBookings.length}
-          </p>
-          <p className="mt-1 font-mono-num text-xs text-ink-2">
-            {todayBookings.filter((b) => b.status === "CONFIRMED").length} confirmed
-          </p>
-        </div>
-
-        <div className="border-b border-line p-5 sm:border-b-0 sm:border-r lg:col-span-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-2">
-            Upcoming
-          </p>
-          <p className="font-mono-num mt-2 text-2xl font-semibold text-ink">
-            {upcomingConfirmedCount}
-          </p>
-          <p className="mt-1 text-xs text-ink-2">Confirmed</p>
-        </div>
-
-        <div className="p-5 lg:col-span-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-2">
-            No-shows
-          </p>
-          <p className="font-mono-num mt-2 text-2xl font-semibold text-accent">
-            {noShowCount}
-          </p>
-          <p className="mt-1 font-mono-num text-xs text-ink-2">
-            of {allBookings.length} stored
-          </p>
-        </div>
-      </section>
-
-      <section className="grid gap-6 lg:grid-cols-12">
-        <div className="rounded-[3px] border border-line bg-surface p-5 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-            <h2 className="text-sm font-bold font-bold uppercase tracking-[0.12em] text-ink">
-              14-day booking heatmap
-            </h2>
-            <span className="font-mono-num text-[11px] text-ink-2">
-              Count per day from stored bookings
-            </span>
+      <section className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-base font-semibold">Next 14 days</h2>
+            <p className="text-[13px] text-ink-2">Bookings per day</p>
           </div>
-
           <div className="mt-4 grid grid-cols-7 gap-1.5 sm:grid-cols-[repeat(14,minmax(0,1fr))]">
             {heatmapDays.map((day) => (
               <div
                 key={day.iso}
                 title={`${day.label}: ${day.count} booking${day.count === 1 ? "" : "s"}`}
-                className={`flex flex-col items-center justify-between rounded-[3px] border px-1 py-2 text-center ${getHeatClass(
-                  day.count
-                )} ${day.isToday ? "ring-2 ring-inset ring-accent" : ""}`}
+                className={`flex flex-col items-center rounded-lg px-1 py-2.5 text-center ${getHeatClass(day.count)}`}
               >
-                <span className="text-[10px] font-semibold uppercase tracking-wider opacity-80">
-                  {day.initial}
-                </span>
-                <span className="font-mono-num mt-1 text-sm font-semibold leading-none">
+                <span className="text-[13px] opacity-75">{day.initial}</span>
+                <span className="font-mono-num mt-1 text-sm font-medium leading-none">
                   {day.dayNum}
                 </span>
-                <span className="font-mono-num mt-1.5 text-[10px] opacity-75">
+                <span className="font-mono-num mt-1.5 text-[13px] opacity-75">
                   {day.count}
                 </span>
+                <span
+                  className={`mt-1.5 h-1.5 w-1.5 rounded-full ${day.isToday ? "bg-accent" : "bg-transparent"}`}
+                  aria-hidden="true"
+                />
               </div>
             ))}
           </div>
+          <p className="mt-3 text-[13px] text-ink-2">The dot marks today.</p>
         </div>
 
-        <div className="rounded-[3px] border border-line bg-surface p-5 lg:col-span-4">
-          <div className="flex items-center justify-between border-b border-line pb-3">
-            <h2 className="text-sm font-bold font-bold uppercase tracking-[0.12em] text-ink">
-              Staff workload today
-            </h2>
-            <span className="font-mono-num text-[11px] text-ink-2">
-              {todayBookings.length} total
-            </span>
+        <div className="lg:col-span-4">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-base font-semibold">Staff today</h2>
+            <p className="text-[13px] text-ink-2">{todayBookings.length} total</p>
           </div>
-
           {staffWorkload.length === 0 ? (
-            <div className="mt-4 space-y-2 text-xs text-ink-2">
+            <div className="mt-4 space-y-2 text-sm text-ink-2">
               <p>No active staff members yet.</p>
-              <Link
-                href="/dashboard/staff"
-                className="inline-block font-medium text-accent underline hover:text-teal"
-              >
+              <Link href="/dashboard/staff" className="font-medium text-ink underline underline-offset-4">
                 Add staff members
               </Link>
             </div>
           ) : (
-            <div className="mt-4 space-y-3">
+            <div className="mt-4 space-y-4">
               {staffWorkload.map((member) => {
                 const widthPct = Math.round((member.count / maxStaffCount) * 100);
-                const isLead = member.count > 0 && member.count === maxStaffCount;
                 return (
                   <div key={member.id}>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-ink">{member.name}</span>
-                      <span className="font-mono-num font-semibold text-ink">
-                        {member.count}
-                      </span>
+                    <div className="flex items-baseline justify-between text-sm">
+                      <span className="font-medium">{member.name}</span>
+                      <span className="font-mono-num text-ink-2">{member.count}</span>
                     </div>
-                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-[3px] border border-line bg-surface-2">
-                      <div
-                        className={`h-full ${isLead ? "bg-accent" : "bg-teal-mid"}`}
-                        style={{ width: `${widthPct}%` }}
-                      />
+                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
+                      <div className="h-full bg-teal-mid" style={{ width: `${widthPct}%` }} />
                     </div>
                   </div>
                 );
@@ -288,89 +232,63 @@ export default async function DashboardTodayPage() {
         </div>
       </section>
 
-      <section className="rounded-[3px] border border-line bg-surface">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-4 sm:px-6">
-          <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
-            Today&apos;s schedule
-          </h2>
-          <span className="font-mono-num text-xs text-ink-2">
-            {business.timezone}
-          </span>
+      <section>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-xl font-semibold tracking-tight">Today&apos;s schedule</h2>
+          <p className="text-[13px] text-ink-2">{business.timezone}</p>
         </div>
 
         {todayBookings.length === 0 ? (
-          <div className="space-y-3 p-8 text-center text-sm text-ink-2">
+          <div className="mt-4 border-t border-line py-8 text-sm text-ink-2">
             <p>No appointments scheduled for today yet.</p>
-            <div className="flex flex-wrap items-center justify-center gap-3 text-xs">
-              <Link
-                href="/dashboard/calendar"
-                className="rounded-[3px] border border-line bg-surface px-3 py-1.5 font-medium text-ink transition hover:bg-surface-2"
-              >
+            <p className="mt-3 flex flex-wrap gap-4">
+              <Link href="/dashboard/calendar" className="font-medium text-ink underline underline-offset-4">
                 View calendar
               </Link>
-              <Link
-                href={`/b/${business.slug}`}
-                className="rounded-[3px] bg-accent px-3 py-1.5 font-semibold text-on-teal transition hover:bg-accent-hover"
-              >
+              <Link href={`/b/${business.slug}`} className="font-medium text-ink underline underline-offset-4">
                 Open booking page
               </Link>
-            </div>
+            </p>
           </div>
         ) : (
-          <div className="divide-y divide-line">
+          <div className="mt-2 divide-y divide-line border-t border-line">
             {todayBookings.map((booking) => (
-              <div key={booking.id} className="flex items-stretch">
-                <div className="relative w-24 shrink-0 border-r border-line bg-paper px-3 py-4 sm:w-32 sm:px-4">
-                  <span
-                    className="absolute -right-[1px] top-6 h-[1px] w-2 bg-accent"
-                    aria-hidden="true"
-                  />
-                  <p className="font-mono-num text-xs font-semibold text-ink sm:text-sm">
+              <div key={booking.id} className="flex flex-wrap gap-x-6 gap-y-3 py-4 sm:flex-nowrap">
+                <div className="w-24 shrink-0">
+                  <p className="font-mono-num text-sm font-medium">
                     {formatTimeInZone(booking.startAt, business.timezone)}
                   </p>
-                  <p className="font-mono-num mt-0.5 text-[11px] text-ink-2">
+                  <p className="mt-0.5 text-[13px] text-ink-2">
                     {formatDuration(booking.service.durationMinutes)}
                   </p>
                 </div>
-
-                <div className="flex flex-1 flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Link
-                        href={`/dashboard/bookings/${booking.id}`}
-                        className="font-semibold text-ink hover:text-accent hover:underline"
-                      >
-                        {booking.customerName}
-                      </Link>
-                      <BookingStatusBadge status={booking.status} />
-                      <DepositStatusBadge status={booking.depositStatus} />
-                    </div>
-                    <p className="mt-1 text-sm text-ink-2">
-                      {booking.service.name} with{" "}
-                      <span className="font-medium text-ink">
-                        {booking.staff.name}
-                      </span>{" "}
-                      ·{" "}
-                      <span className="font-mono-num">
-                        {formatMoney(booking.depositCents, business.currency)}
-                      </span>{" "}
-                      deposit
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <BookingActionsClient
-                      bookingId={booking.id}
-                      currentStatus={booking.status}
-                      compact
-                    />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <Link
                       href={`/dashboard/bookings/${booking.id}`}
-                      className="rounded-[3px] border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink transition hover:bg-surface-2"
+                      className="font-semibold hover:underline hover:underline-offset-4"
                     >
-                      Details
+                      {booking.customerName}
                     </Link>
+                    <BookingStatusBadge status={booking.status} />
+                    <DepositStatusBadge status={booking.depositStatus} />
                   </div>
+                  <p className="mt-1 text-sm text-ink-2">
+                    {booking.service.name} with {booking.staff.name} ·{" "}
+                    <span className="font-mono-num">
+                      {formatMoney(booking.depositCents, business.currency)}
+                    </span>{" "}
+                    deposit
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <BookingActionsClient bookingId={booking.id} currentStatus={booking.status} compact />
+                  <Link
+                    href={`/dashboard/bookings/${booking.id}`}
+                    className="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[13px] font-medium transition hover:bg-surface-2"
+                  >
+                    Details
+                  </Link>
                 </div>
               </div>
             ))}
@@ -378,19 +296,17 @@ export default async function DashboardTodayPage() {
         )}
       </section>
 
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[3px] border border-teal bg-teal px-6 py-4 text-on-teal">
+      <section className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
         <div className="text-sm">
-          <p className="font-semibold text-on-teal">
-            Email reminder queue (Stub worker)
-          </p>
-          <p className="mt-0.5 text-xs text-on-teal/75">
+          <p className="font-medium">Reminder queue</p>
+          <p className="mt-0.5 text-[13px] text-ink-2">
             <span className="font-mono-num">{sentReminders}</span> sent ·{" "}
-            <span className="font-mono-num">{pendingReminders}</span> pending in SQLite.
-            Run the worker here or via{" "}
-            <code className="font-mono-num text-on-teal">npm run reminders:run</code>.
+            <span className="font-mono-num">{pendingReminders}</span> pending. Run the
+            local worker here or with{" "}
+            <code className="font-mono-num">npm run reminders:run</code>.
           </p>
         </div>
-        <ReminderRunnerButton variant="dark" />
+        <ReminderRunnerButton />
       </section>
     </div>
   );

@@ -47,6 +47,27 @@ export function slugify(input: string): string {
     .slice(0, 48);
 }
 
+const REMINDER_TYPE_LABELS: Record<string, string> = {
+  CONFIRMATION: "Confirmation email",
+  REMINDER_24H: "24 hour reminder",
+  REMINDER_2H: "2 hour reminder",
+};
+
+const REMINDER_STATUS_LABELS: Record<string, string> = {
+  PENDING: "Pending",
+  SENT: "Sent",
+  FAILED: "Failed",
+  SKIPPED: "Skipped",
+};
+
+export function reminderTypeLabel(type: string): string {
+  return REMINDER_TYPE_LABELS[type] ?? type;
+}
+
+export function reminderStatusLabel(status: string): string {
+  return REMINDER_STATUS_LABELS[status] ?? status;
+}
+
 export const DAY_NAMES = [
   "Sunday",
   "Monday",

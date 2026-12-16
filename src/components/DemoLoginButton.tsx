@@ -41,7 +41,7 @@ export function DemoLoginButton({
         disabled={loading}
         className={
           className ||
-          "inline-flex items-center justify-center rounded-[3px] border border-ink bg-surface px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+          "inline-flex items-center justify-center rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
         }
       >
         {loading ? "Signing in..." : label}

@@ -11,7 +11,7 @@ export function SlotsSkeleton({
         {Array.from({ length: 5 }, (_, idx) => (
           <div
             key={idx}
-            className="slotwise-skeleton h-[30px] rounded-[3px] border border-line"
+            className="slotwise-skeleton h-[30px] rounded-lg border border-line"
           />
         ))}
       </div>
@@ -22,12 +22,12 @@ export function SlotsSkeleton({
     <div aria-hidden="true" className="space-y-6">
       {[5, 5].map((count, groupIdx) => (
         <div key={groupIdx}>
-          <div className="slotwise-skeleton mb-2 h-3.5 w-20 rounded-[3px] border border-line/70" />
+          <div className="slotwise-skeleton mb-2 h-3.5 w-20 rounded-lg border border-line/70" />
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
             {Array.from({ length: count }, (_, idx) => (
               <div
                 key={idx}
-                className="slotwise-skeleton min-h-[44px] rounded-[3px] border border-line"
+                className="slotwise-skeleton min-h-[44px] rounded-lg border border-line"
               />
             ))}
           </div>

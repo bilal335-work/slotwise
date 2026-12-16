@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Slotwise tokens: appointment diary, deep teal ink, one coral accent.
+/* Slotwise tokens: warm stepped neutrals, teal ink, coral accent barely used.
    Every colour in the UI comes from here, no raw values in components. */
 @theme inline {
   --color-paper: var(--paper);
@@ -23,20 +23,20 @@
 
 :root {
   color-scheme: light;
-  --paper: #f6f3ec;
-  --surface: #fffdf7;
-  --surface-2: #efe9dc;
-  --ink: #0c2e2c;
-  --ink-2: #4f645c;
-  --line: #d8d2c2;
-  --accent: #c2431f;
-  --accent-hover: #a83618;
-  --accent-tint: #f9e2d6;
-  --on-accent: #fff6ec;
-  --teal: #0c2e2c;
-  --teal-mid: #14524c;
-  --on-teal: #f2ede1;
-  --success: #1e6b4f;
+  --paper: #f4f1ea;
+  --surface: #fbf9f4;
+  --surface-2: #eae4d6;
+  --ink: #14322e;
+  --ink-2: #5c6f68;
+  --line: #ddd5c4;
+  --accent: #c7502e;
+  --accent-hover: #ad3f20;
+  --accent-tint: #f3ddd2;
+  --on-accent: #fff8f1;
+  --teal: #14322e;
+  --teal-mid: #1d4a43;
+  --on-teal: #f6f2e9;
+  --success: #22684e;
   --warning: #8a5f0e;
   --danger: #b3261e;
 }
@@ -46,12 +46,6 @@ body {
   color: var(--ink);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-}
-
-.font-display {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.025em;
 }
 
 .font-mono-num {
@@ -83,44 +77,6 @@ select {
 
 html {
   scrollbar-color: var(--line) var(--paper);
-}
-
-/* Vertical time ruler: hour ticks down a rail, the diary motif. */
-.time-ruler {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    var(--line) 0,
-    var(--line) 1px,
-    transparent 1px,
-    transparent 48px
-  );
-  background-position: right top;
-  background-repeat: repeat-y;
-  background-size: 10px 48px;
-}
-
-.time-ruler-dark {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(242, 237, 225, 0.35) 0,
-    rgba(242, 237, 225, 0.35) 1px,
-    transparent 1px,
-    transparent 48px
-  );
-  background-position: right top;
-  background-repeat: repeat-y;
-  background-size: 10px 48px;
-}
-
-/* Breaks and unavailable time in the diary grid. */
-.diary-hatch {
-  background-image: repeating-linear-gradient(
-    135deg,
-    transparent 0,
-    transparent 6px,
-    rgba(12, 46, 44, 0.07) 6px,
-    rgba(12, 46, 44, 0.07) 7px
-  );
 }
 
 .skip-link {
@@ -253,64 +209,21 @@ button:not(:disabled):active {
   transform: scale(0.98);
 }
 
-.slotwise-spotlight-overlay {
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-.slotwise-spotlight-panel[data-pointer="active"] .slotwise-spotlight-overlay {
-  opacity: 1;
-  -webkit-mask-image: radial-gradient(
-    180px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
-    #000 0%,
-    rgba(0, 0, 0, 0.78) 58%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    180px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
-    #000 0%,
-    rgba(0, 0, 0, 0.78) 58%,
-    transparent 100%
-  );
-}
-
-.slotwise-spotlight-panel[data-revealed="true"] .slotwise-spotlight-overlay,
-.slotwise-spotlight-panel:focus-within .slotwise-spotlight-overlay,
-.slotwise-spotlight-shell:has(.slotwise-spotlight-toggle:focus-visible)
-  .slotwise-spotlight-overlay {
-  opacity: 1;
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-  }
-
+  /* Gentler, not dead: colour and opacity cues stay, movement goes. */
   .slotwise-switch-on,
   .slotwise-switch-off,
-  .slotwise-skeleton,
-  .slotwise-reveal,
-  .slotwise-progress-sheen,
-  .slotwise-spotlight-overlay {
-    animation: none !important;
+  .slotwise-reveal {
+    animation: none;
   }
 
-  .slotwise-spotlight-overlay {
-    transition: none !important;
-  }
-
-  button:not(:disabled):active {
-    transform: none;
+  .slotwise-skeleton {
+    animation: none;
+    background: var(--surface-2);
   }
 
   .slotwise-progress-sheen {
+    animation: none;
     transform: scaleX(0.88);
   }
 

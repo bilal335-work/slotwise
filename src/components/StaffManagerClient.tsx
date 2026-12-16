@@ -80,10 +80,10 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
   }
 
   return (
-    <section className="rounded-[3px] border border-line bg-surface p-6">
+    <section className="rounded-lg bg-surface p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div>
-          <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
+          <h2 className="text-lg font-semibold tracking-tight">
             {staff.name}
           </h2>
           <p className="text-xs text-ink-2">{staff.roleTitle}</p>
@@ -92,7 +92,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
           type="button"
           onClick={saveSchedule}
           disabled={saving}
-          className="rounded-[3px] bg-ink px-4 py-2 text-xs font-semibold text-paper transition hover:bg-accent disabled:opacity-50"
+          className="rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-paper transition hover:bg-teal-mid disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save schedule"}
         </button>
@@ -101,7 +101,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
       {message && (
         <p
           role="status"
-          className="mt-3 rounded-[3px] border border-accent/50 bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink"
+          className="mt-3 rounded-lg border border-accent/50 bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink"
         >
           {message}
         </p>
@@ -109,7 +109,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
       {error && (
         <p
           role="alert"
-          className="mt-3 rounded-[3px] border border-teal/30 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent"
+          className="mt-3 rounded-lg border border-success/30 bg-success/10 px-3 py-1.5 text-[13px] font-medium text-success"
         >
           {error}
         </p>
@@ -117,7 +117,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
 
       <div className="mt-5 grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-2">
+          <p className="mb-2 text-[13px] font-medium text-ink-2">
             Weekly hours
           </p>
           <div className="space-y-2">
@@ -157,7 +157,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                           next[idx] = { ...h, startTime: e.target.value };
                           setHours(next);
                         }}
-                        className="rounded-[3px] border border-line bg-surface px-2 py-1 text-ink"
+                        className="rounded-lg border border-line bg-paper px-2 py-1 text-ink"
                       />
                       <span className="text-ink-2">to</span>
                       <input
@@ -169,7 +169,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                           next[idx] = { ...h, endTime: e.target.value };
                           setHours(next);
                         }}
-                        className="rounded-[3px] border border-line bg-surface px-2 py-1 text-ink"
+                        className="rounded-lg border border-line bg-paper px-2 py-1 text-ink"
                       />
                     </div>
                   ) : (
@@ -183,7 +183,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
 
         <div className="space-y-5 lg:col-span-5">
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-2">
+            <p className="mb-2 text-[13px] font-medium text-ink-2">
               Daily breaks
             </p>
             {breaks.length === 0 ? (
@@ -203,7 +203,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                         next[idx] = { ...brk, label: e.target.value };
                         setBreaks(next);
                       }}
-                      className="w-28 rounded-[3px] border border-line bg-surface px-2 py-1 text-ink"
+                      className="w-28 rounded-lg border border-line bg-paper px-2 py-1 text-ink"
                     />
                     <input
                       type="time"
@@ -214,7 +214,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                         next[idx] = { ...brk, startTime: e.target.value };
                         setBreaks(next);
                       }}
-                      className="rounded-[3px] border border-line bg-surface px-2 py-1 font-mono-num text-ink"
+                      className="rounded-lg border border-line bg-paper px-2 py-1 font-mono-num text-ink"
                     />
                     <input
                       type="time"
@@ -225,12 +225,12 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                         next[idx] = { ...brk, endTime: e.target.value };
                         setBreaks(next);
                       }}
-                      className="rounded-[3px] border border-line bg-surface px-2 py-1 font-mono-num text-ink"
+                      className="rounded-lg border border-line bg-paper px-2 py-1 font-mono-num text-ink"
                     />
                     <button
                       type="button"
                       onClick={() => setBreaks(breaks.filter((_, i) => i !== idx))}
-                      className="text-accent hover:underline"
+                      className="font-medium underline underline-offset-4"
                     >
                       Remove
                     </button>
@@ -251,21 +251,21 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                   },
                 ])
               }
-              className="mt-2 text-xs font-medium text-accent underline"
+              className="mt-2 text-[13px] font-medium underline underline-offset-4"
             >
               + Add break
             </button>
           </div>
 
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-2">
+            <p className="mb-2 text-[13px] font-medium text-ink-2">
               Days off
             </p>
             <div className="space-y-1.5 text-xs">
               {daysOff.map((d) => (
                 <div
                   key={d.date}
-                  className="flex items-center justify-between rounded-[3px] border border-line bg-paper px-2.5 py-1.5"
+                  className="flex items-center justify-between rounded-lg border border-line bg-paper px-2.5 py-1.5"
                 >
                   <span className="text-ink">
                     <span className="font-mono-num font-medium">{d.date}</span> · {d.reason}
@@ -273,7 +273,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                   <button
                     type="button"
                     onClick={() => setDaysOff(daysOff.filter((item) => item.date !== d.date))}
-                    className="text-accent hover:underline"
+                    className="font-medium underline underline-offset-4"
                   >
                     Remove
                   </button>
@@ -286,14 +286,14 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                 aria-label={`Day off date for ${staff.name}`}
                 value={newOffDate}
                 onChange={(e) => setNewOffDate(e.target.value)}
-                className="rounded-[3px] border border-line bg-surface px-2 py-1 font-mono-num text-ink"
+                className="rounded-lg border border-line bg-paper px-2 py-1 font-mono-num text-ink"
               />
               <input
                 aria-label={`Day off reason for ${staff.name}`}
                 value={newOffReason}
                 onChange={(e) => setNewOffReason(e.target.value)}
                 placeholder="Reason"
-                className="w-28 rounded-[3px] border border-line bg-surface px-2 py-1 text-ink"
+                className="w-28 rounded-lg border border-line bg-paper px-2 py-1 text-ink"
               />
               <button
                 type="button"
@@ -304,7 +304,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                   }
                   setNewOffDate("");
                 }}
-                className="rounded-[3px] border border-line bg-surface-2 px-2.5 py-1 font-medium text-ink transition hover:bg-line/50"
+                className="rounded-lg border border-line bg-surface-2 px-2.5 py-1 font-medium text-ink transition hover:bg-line/50"
               >
                 Add day off
               </button>
@@ -353,7 +353,7 @@ export function StaffManagerClient({ initialStaff }: { initialStaff: StaffItem[]
     <div className="space-y-6">
       <form
         onSubmit={handleAddStaff}
-        className="rounded-[3px] border border-line bg-surface p-5"
+        className="rounded-lg bg-surface p-5"
       >
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-[180px] flex-1">
@@ -369,7 +369,7 @@ export function StaffManagerClient({ initialStaff }: { initialStaff: StaffItem[]
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Tomasz Nowak"
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
           <div className="w-44">
@@ -384,7 +384,7 @@ export function StaffManagerClient({ initialStaff }: { initialStaff: StaffItem[]
               required
               value={roleTitle}
               onChange={(e) => setRoleTitle(e.target.value)}
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
           <div className="min-w-[200px] flex-1">
@@ -399,13 +399,13 @@ export function StaffManagerClient({ initialStaff }: { initialStaff: StaffItem[]
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="Specialties or notes"
-              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
           <button
             type="submit"
             disabled={adding}
-            className="rounded-[3px] bg-accent px-4 py-2 text-sm font-semibold text-paper transition hover:bg-accent-hover disabled:opacity-50"
+            className="rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-paper transition hover:bg-teal-mid disabled:opacity-50"
           >
             {adding ? "Adding..." : "Add staff"}
           </button>
@@ -413,7 +413,7 @@ export function StaffManagerClient({ initialStaff }: { initialStaff: StaffItem[]
         {addError && (
           <p
             role="alert"
-            className="mt-3 rounded-[3px] border border-teal/30 bg-accent/10 px-3 py-1.5 text-xs text-accent"
+            className="mt-3 rounded-lg border border-success/30 bg-success/10 px-3 py-1.5 text-[13px] text-success"
           >
             {addError}
           </p>
