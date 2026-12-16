@@ -5,6 +5,7 @@ import { DEMO_BUSINESS_SLUG, ensureDemoBusiness } from "@/lib/demo-seed";
 import { formatDuration, formatMoney } from "@/lib/format";
 import { DemoLoginButton } from "@/components/DemoLoginButton";
 import { Logo } from "@/components/Logo";
+import { BookingSpotlight } from "@/components/BookingSpotlight";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export default async function HomePage() {
             </Link>
             <Link
               href="/signup"
-              className="rounded-sm bg-[#5c1a24] px-3.5 py-2 text-xs font-semibold text-[#fbf9f6] transition hover:bg-[#47131c] sm:text-sm"
+              className="rounded-sm border border-[#5c1a24] bg-[#ffffff] px-3.5 py-2 text-xs font-semibold text-[#5c1a24] transition hover:bg-[#5c1a24]/10 sm:text-sm"
             >
               Create shop account
             </Link>
@@ -171,6 +172,12 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <BookingSpotlight
+          staffNames={(demoBusiness?.staff ?? []).map((s) => s.name)}
+          bufferMinutes={demoBusiness?.bufferMinutes ?? 10}
+          cancellationWindowHours={demoBusiness?.cancellationWindowHours ?? 24}
+        />
+
         <section className="mt-12 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <h2 className="font-display text-2xl font-bold tracking-tight text-[#241419]">
@@ -185,7 +192,7 @@ export default async function HomePage() {
                   <h3 className="text-base font-semibold text-[#241419]">
                     Real staff schedules, breaks, and timezone rules
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#6f5f63]">
+                  <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-[#6f5f63]">
                     Slots are computed in the shop&apos;s IANA timezone across daylight
                     saving transitions, skipping each staff member&apos;s breaks, days
                     off, minimum notice window, and appointment buffers.
@@ -200,7 +207,7 @@ export default async function HomePage() {
                   <h3 className="text-base font-semibold text-[#241419]">
                     Concurrent double-booking protection
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#6f5f63]">
+                  <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-[#6f5f63]">
                     Bookings reserve minute-level staff lock rows inside a database
                     transaction. If two customers submit the same opening at the exact
                     same time, only one succeeds and the second gets a clean conflict
@@ -216,7 +223,7 @@ export default async function HomePage() {
                   <h3 className="text-base font-semibold text-[#241419]">
                     Self-serve manage links &amp; honest policy enforcement
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#6f5f63]">
+                  <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-[#6f5f63]">
                     Every confirmation includes a unique manage link where customers can
                     reschedule or cancel. Refunds and forfeitures follow the shop&apos;s
                     cancellation cutoff window automatically.
@@ -230,12 +237,12 @@ export default async function HomePage() {
             <h2 className="font-display text-xl font-bold tracking-tight text-[#241419]">
               Honest demo scope
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#6f5f63]">
+            <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#6f5f63]">
               Slotwise runs locally on SQLite with zero paid API keys. Unless Stripe test
               keys are configured in your environment, deposit holds and refunds run in
               Demo Payment Mode.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#6f5f63]">
+            <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#6f5f63]">
               Confirmation and reminder emails are stored as scheduled records and marked
               sent by a local stub worker, with delivery notes logged in the database.
             </p>

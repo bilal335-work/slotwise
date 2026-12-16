@@ -252,7 +252,15 @@ export default async function DashboardTodayPage() {
           </div>
 
           {staffWorkload.length === 0 ? (
-            <p className="mt-4 text-xs text-[#6f5f63]">No active staff members yet.</p>
+            <div className="mt-4 space-y-2 text-xs text-[#6f5f63]">
+              <p>No active staff members yet.</p>
+              <Link
+                href="/dashboard/staff"
+                className="inline-block font-medium text-[#5c1a24] underline hover:text-[#47131c]"
+              >
+                Add staff members
+              </Link>
+            </div>
           ) : (
             <div className="mt-4 space-y-3">
               {staffWorkload.map((member) => {
@@ -291,8 +299,22 @@ export default async function DashboardTodayPage() {
         </div>
 
         {todayBookings.length === 0 ? (
-          <div className="p-8 text-center text-sm text-[#6f5f63]">
-            No appointments scheduled for today yet.
+          <div className="space-y-3 p-8 text-center text-sm text-[#6f5f63]">
+            <p>No appointments scheduled for today yet.</p>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-xs">
+              <Link
+                href="/dashboard/calendar"
+                className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-1.5 font-medium text-[#241419] transition hover:bg-[#f4efe8]"
+              >
+                View calendar
+              </Link>
+              <Link
+                href={`/b/${business.slug}`}
+                className="rounded-sm bg-[#5c1a24] px-3 py-1.5 font-semibold text-[#fbf9f6] transition hover:bg-[#47131c]"
+              >
+                Open booking page
+              </Link>
+            </div>
           </div>
         ) : (
           <div className="divide-y divide-[#e2d7cf]">

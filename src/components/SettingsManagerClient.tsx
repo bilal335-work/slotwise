@@ -63,10 +63,14 @@ export function SettingsManagerClient({
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-medium text-[#6f5f63]">
+            <label
+              htmlFor="settings-name"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
               Business name
             </label>
             <input
+              id="settings-name"
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -74,10 +78,14 @@ export function SettingsManagerClient({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#6f5f63]">
+            <label
+              htmlFor="settings-category"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
               Category
             </label>
             <input
+              id="settings-category"
               required
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -85,10 +93,14 @@ export function SettingsManagerClient({
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-[#6f5f63]">
+            <label
+              htmlFor="settings-description"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
               Description
             </label>
             <textarea
+              id="settings-description"
               rows={2}
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -96,16 +108,28 @@ export function SettingsManagerClient({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#6f5f63]">Address</label>
+            <label
+              htmlFor="settings-address"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
+              Address
+            </label>
             <input
+              id="settings-address"
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
               className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#6f5f63]">Phone</label>
+            <label
+              htmlFor="settings-phone"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
+              Phone
+            </label>
             <input
+              id="settings-phone"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
@@ -120,10 +144,14 @@ export function SettingsManagerClient({
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-medium text-[#6f5f63]">
+            <label
+              htmlFor="settings-timezone"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
               IANA Timezone
             </label>
             <input
+              id="settings-timezone"
               required
               value={form.timezone}
               onChange={(e) => setForm({ ...form, timezone: e.target.value })}
@@ -131,10 +159,14 @@ export function SettingsManagerClient({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#6f5f63]">
+            <label
+              htmlFor="settings-slot-interval"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
               Slot interval (minutes)
             </label>
             <input
+              id="settings-slot-interval"
               type="number"
               min={5}
               max={60}
@@ -147,10 +179,14 @@ export function SettingsManagerClient({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#6f5f63]">
+            <label
+              htmlFor="settings-buffer"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
               Buffer between appointments (minutes)
             </label>
             <input
+              id="settings-buffer"
               type="number"
               min={0}
               max={60}
@@ -162,10 +198,14 @@ export function SettingsManagerClient({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#6f5f63]">
+            <label
+              htmlFor="settings-min-notice"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
               Minimum notice (minutes)
             </label>
             <input
+              id="settings-min-notice"
               type="number"
               min={0}
               max={10080}
@@ -177,10 +217,14 @@ export function SettingsManagerClient({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#6f5f63]">
+            <label
+              htmlFor="settings-max-advance"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
               Max advance booking (days)
             </label>
             <input
+              id="settings-max-advance"
               type="number"
               min={1}
               max={180}
@@ -192,10 +236,14 @@ export function SettingsManagerClient({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#6f5f63]">
+            <label
+              htmlFor="settings-cancel-window"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
               Free cancel / reschedule cutoff (hours)
             </label>
             <input
+              id="settings-cancel-window"
               type="number"
               min={0}
               max={168}
@@ -223,12 +271,18 @@ export function SettingsManagerClient({
       </div>
 
       {message && (
-        <p className="rounded-[2px] border border-[#b08a3c]/60 bg-[#f4efe8] px-3 py-2 text-sm text-[#241419]">
+        <p
+          role="status"
+          className="rounded-[2px] border border-[#b08a3c]/60 bg-[#f4efe8] px-3 py-2 text-sm text-[#241419]"
+        >
           {message}
         </p>
       )}
       {error && (
-        <p className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]">
+        <p
+          role="alert"
+          className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]"
+        >
           {error}
         </p>
       )}

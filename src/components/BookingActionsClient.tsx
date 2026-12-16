@@ -63,18 +63,24 @@ export function BookingActionsClient({
         {loading === "NO_SHOW" ? "Saving..." : "Mark no-show"}
       </button>
       {!compact && (
-        <HoldToConfirmButton
-          label="Cancel & refund deposit"
-          busyLabel="Cancelling..."
-          busy={loading === "CANCELLED"}
-          disabled={loading !== null}
-          onConfirm={() => updateStatus("CANCELLED")}
-          hint="Hold"
-          hintPosition="inline"
-          className="rounded-[2px] px-2.5 py-1 font-medium"
-        />
+        <div className="ml-auto border-l border-[#e2d7cf] pl-3">
+          <HoldToConfirmButton
+            label="Cancel & refund deposit"
+            busyLabel="Cancelling..."
+            busy={loading === "CANCELLED"}
+            disabled={loading !== null}
+            onConfirm={() => updateStatus("CANCELLED")}
+            hint="Hold"
+            hintPosition="inline"
+            className="rounded-[2px] px-2.5 py-1 font-medium"
+          />
+        </div>
       )}
-      {error && <span className="text-xs text-[#5c1a24]">{error}</span>}
+      {error && (
+        <span role="alert" className="text-xs text-[#5c1a24]">
+          {error}
+        </span>
+      )}
     </div>
   );
 }

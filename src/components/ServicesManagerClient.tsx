@@ -29,6 +29,7 @@ export function ServicesManagerClient({
   const [depositDollars, setDepositDollars] = useState("15");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [depositError, setDepositError] = useState<string | null>(null);
   const [optimisticActive, setOptimisticActive] = useState<Record<string, boolean>>({});
   const [toggleAnim, setToggleAnim] = useState<Record<string, "on" | "off">>({});
   const inFlightRef = useRef<Set<string>>(new Set());
@@ -47,10 +48,23 @@ export function ServicesManagerClient({
 
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault();
-    setSaving(true);
     setError(null);
     const priceCents = Math.round(Number(priceDollars) * 100);
     const depositCents = Math.round(Number(depositDollars) * 100);
+
+    if (
+      Number.isFinite(priceCents) &&
+      Number.isFinite(depositCents) &&
+      depositCents > priceCents
+    ) {
+      setDepositError(
+        "Deposit cannot be greater than the price. Lower the deposit or raise the price."
+      );
+      return;
+    }
+
+    setDepositError(null);
+    setSaving(true);
 
     try {
       const res = await fetch("/api/dashboard/services", {
@@ -198,10 +212,14 @@ export function ServicesManagerClient({
         </h2>
         <div className="mt-4 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[#241419]">
+            <label
+              htmlFor="service-name"
+              className="block text-sm font-medium text-[#241419]"
+            >
               Service name
             </label>
             <input
+              id="service-name"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -211,10 +229,14 @@ export function ServicesManagerClient({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#241419]">
+            <label
+              htmlFor="service-description"
+              className="block text-sm font-medium text-[#241419]"
+            >
               Description
             </label>
             <textarea
+              id="service-description"
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -225,10 +247,14 @@ export function ServicesManagerClient({
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#6f5f63]">
+              <label
+                htmlFor="service-duration"
+                className="block text-xs font-medium text-[#6f5f63]"
+              >
                 Duration (min)
               </label>
               <input
+                id="service-duration"
                 type="number"
                 min={10}
                 max={360}
@@ -239,35 +265,62 @@ export function ServicesManagerClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#6f5f63]">
+              <label
+                htmlFor="service-price"
+                className="block text-xs font-medium text-[#6f5f63]"
+              >
                 Price ($)
               </label>
               <input
+                id="service-price"
                 type="number"
                 min={0}
                 step="0.01"
                 value={priceDollars}
-                onChange={(e) => setPriceDollars(e.target.value)}
+                onChange={(e) => {
+                  setPriceDollars(e.target.value);
+                  if (depositError) setDepositError(null);
+                }}
                 className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-2.5 py-2 font-mono-num text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#6f5f63]">
+              <label
+                htmlFor="service-deposit"
+                className="block text-xs font-medium text-[#6f5f63]"
+              >
                 Deposit ($)
               </label>
               <input
+                id="service-deposit"
                 type="number"
                 min={0}
                 step="0.01"
                 value={depositDollars}
-                onChange={(e) => setDepositDollars(e.target.value)}
-                className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-2.5 py-2 font-mono-num text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
+                aria-invalid={depositError ? true : undefined}
+                aria-describedby={depositError ? "service-deposit-error" : undefined}
+                onChange={(e) => {
+                  setDepositDollars(e.target.value);
+                  if (depositError) setDepositError(null);
+                }}
+                className={`mt-1 w-full rounded-sm border bg-[#ffffff] px-2.5 py-2 font-mono-num text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none ${
+                  depositError ? "border-[#5c1a24]" : "border-[#e2d7cf]"
+                }`}
               />
             </div>
           </div>
 
+          {depositError && (
+            <p id="service-deposit-error" className="text-xs text-[#5c1a24]">
+              {depositError}
+            </p>
+          )}
+
           {error && (
-            <p className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-xs text-[#5c1a24]">
+            <p
+              role="alert"
+              className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-xs text-[#5c1a24]"
+            >
               {error}
             </p>
           )}

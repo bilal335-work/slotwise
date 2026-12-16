@@ -12,16 +12,31 @@ import { BookingActionsClient } from "@/components/BookingActionsClient";
 
 export const dynamic = "force-dynamic";
 
+const VALID_STATUS_KEYS = new Set([
+  "ALL",
+  "CONFIRMED",
+  "COMPLETED",
+  "NO_SHOW",
+  "CANCELLED",
+]);
+
 export default async function DashboardBookingDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ status?: string }>;
 }) {
   const user = await getSessionUser();
   if (!user?.business) redirect("/login");
   const business = user.business;
 
-  const { id } = await params;
+  const [{ id }, { status }] = await Promise.all([params, searchParams]);
+  const validatedStatus =
+    status && VALID_STATUS_KEYS.has(status) && status !== "ALL" ? status : null;
+  const backHref = validatedStatus
+    ? `/dashboard/bookings?status=${validatedStatus}`
+    : "/dashboard/bookings";
   const booking = await prisma.booking.findFirst({
     where: { id, businessId: business.id },
     include: {
@@ -40,7 +55,7 @@ export default async function DashboardBookingDetailPage({
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e2d7cf] pb-5">
         <div>
           <Link
-            href="/dashboard/bookings"
+            href={backHref}
             className="text-xs font-medium text-[#6f5f63] hover:text-[#241419]"
           >
             &larr; Back to bookings

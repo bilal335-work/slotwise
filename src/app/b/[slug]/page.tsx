@@ -92,7 +92,7 @@ export default async function PublicBusinessBookingPage({
                 {business.name}
               </h1>
               {business.description && (
-                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#6f5f63]">
+                <p className="mt-2.5 max-w-[68ch] text-sm leading-relaxed text-[#6f5f63]">
                   {business.description}
                 </p>
               )}

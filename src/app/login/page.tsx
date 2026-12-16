@@ -104,7 +104,10 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <p className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]">
+              <p
+                role="alert"
+                className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]"
+              >
                 {error}
               </p>
             )}

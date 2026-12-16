@@ -134,6 +134,44 @@ body {
     slotwise-progress-sheen 1.2s ease-in-out infinite;
 }
 
+button:not(:disabled) {
+  transition: transform 150ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.slotwise-spotlight-overlay {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.slotwise-spotlight-panel[data-pointer="active"] .slotwise-spotlight-overlay {
+  opacity: 1;
+  -webkit-mask-image: radial-gradient(
+    180px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.78) 58%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    180px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.78) 58%,
+    transparent 100%
+  );
+}
+
+.slotwise-spotlight-panel[data-revealed="true"] .slotwise-spotlight-overlay,
+.slotwise-spotlight-panel:focus-within .slotwise-spotlight-overlay,
+.slotwise-spotlight-shell:has(.slotwise-spotlight-toggle:focus-visible)
+  .slotwise-spotlight-overlay {
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -148,8 +186,17 @@ body {
   .slotwise-switch-off,
   .slotwise-skeleton,
   .slotwise-reveal,
-  .slotwise-progress-sheen {
+  .slotwise-progress-sheen,
+  .slotwise-spotlight-overlay {
     animation: none !important;
+  }
+
+  .slotwise-spotlight-overlay {
+    transition: none !important;
+  }
+
+  button:not(:disabled):active {
+    transform: none;
   }
 
   .slotwise-progress-sheen {

@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { DateTime } from "luxon";
-import { Calendar, CheckCircle2, Clock, CreditCard, User } from "lucide-react";
+import { Calendar, Check, CheckCircle2, Clock, CreditCard, User } from "lucide-react";
 import { formatDuration, formatMoney } from "@/lib/format";
 import { SlotsSkeleton } from "@/components/SlotsSkeleton";
+
+const EMAIL_SHAPE_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface PublicService {
   id: string;
@@ -83,16 +85,22 @@ export function BookingFlow({
   const [slots, setSlots] = useState<AvailableSlot[]>([]);
   const [loadingSlots, setLoadingSlots] = useState<boolean>(false);
   const [slotsError, setSlotsError] = useState<string | null>(null);
+  const [slotsRetry, setSlotsRetry] = useState(0);
   const [selectedSlot, setSelectedSlot] = useState<AvailableSlot | null>(null);
 
   const [customerName, setCustomerName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [notes, setNotes] = useState("");
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<ConfirmationPayload | null>(null);
+
+  const isNameEntered = customerName.trim().length > 0;
+  const isEmailValid = EMAIL_SHAPE_REGEX.test(customerEmail.trim());
 
   const selectedService = useMemo(
     () => services.find((s) => s.id === selectedServiceId) ?? null,
@@ -164,7 +172,7 @@ export function BookingFlow({
     return () => {
       active = false;
     };
-  }, [business.slug, selectedServiceId, selectedStaffId, selectedDate]);
+  }, [business.slug, selectedServiceId, selectedStaffId, selectedDate, slotsRetry]);
 
   const groupedSlots = useMemo(() => {
     const morning: AvailableSlot[] = [];
@@ -185,10 +193,57 @@ export function BookingFlow({
     ].filter((group) => group.items.length > 0);
   }, [slots, business.timezone]);
 
+  const progressSteps = useMemo(() => {
+    const raw = [
+      { key: "service", label: "Service", done: Boolean(selectedService) },
+      { key: "staff", label: "Staff", done: Boolean(selectedStaffId) },
+      { key: "datetime", label: "Date and time", done: Boolean(selectedSlot) },
+      { key: "details", label: "Details", done: isNameEntered && isEmailValid },
+    ];
+    const currentIndex = raw.findIndex((step) => !step.done);
+    return raw.map((step, index) => ({
+      ...step,
+      number: String(index + 1).padStart(2, "0"),
+      isCurrent: index === currentIndex,
+    }));
+  }, [selectedService, selectedStaffId, selectedSlot, isNameEntered, isEmailValid]);
+
+  const missingRequirements = useMemo(() => {
+    const items: string[] = [];
+    if (!selectedService) items.push("pick a service");
+    if (!selectedSlot) items.push("pick a time slot");
+    if (!isNameEntered) items.push("add name");
+    if (!isEmailValid) items.push("add email");
+    return items;
+  }, [selectedService, selectedSlot, isNameEntered, isEmailValid]);
+
   async function handleConfirmBooking(e: React.FormEvent) {
     e.preventDefault();
+
+    let hasFieldError = false;
+    if (!customerName.trim()) {
+      setNameError("Add your name so the shop knows who the booking is for.");
+      hasFieldError = true;
+    } else {
+      setNameError(null);
+    }
+
+    if (!EMAIL_SHAPE_REGEX.test(customerEmail.trim())) {
+      setEmailError(
+        "That email looks incomplete. Check it and try again, the manage link goes there."
+      );
+      hasFieldError = true;
+    } else {
+      setEmailError(null);
+    }
+
     if (!selectedService || !selectedSlot) {
       setSubmitError("Please choose a service, date, and time first.");
+      return;
+    }
+
+    if (hasFieldError) {
+      setSubmitError(null);
       return;
     }
 
@@ -313,6 +368,50 @@ export function BookingFlow({
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
       <div className="min-w-0 space-y-8 lg:col-span-8">
+        <nav
+          aria-label="Booking progress"
+          className="rounded-sm border border-[#e2d7cf] bg-[#ffffff]"
+        >
+          <ol className="grid grid-cols-2 divide-y divide-[#e2d7cf] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            {progressSteps.map((step, index) => (
+              <li
+                key={step.key}
+                aria-current={step.isCurrent ? "step" : undefined}
+                className={`flex items-center gap-2.5 px-4 py-3 ${
+                  index % 2 === 0 ? "border-r border-[#e2d7cf] sm:border-r-0" : ""
+                } ${step.isCurrent ? "bg-[#f4efe8]/75" : ""}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`font-mono-num flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border text-[11px] font-semibold ${
+                    step.done
+                      ? "border-[#2e5e4e] bg-[#2e5e4e] text-[#fbf9f6]"
+                      : step.isCurrent
+                        ? "border-[#5c1a24] bg-[#5c1a24] text-[#fbf9f6]"
+                        : "border-[#e2d7cf] bg-[#fbf9f6] text-[#6f5f63]"
+                  }`}
+                >
+                  {step.done ? <Check className="h-3 w-3" strokeWidth={2.5} /> : step.number}
+                </span>
+                <span
+                  className={`truncate text-xs font-medium ${
+                    step.done || step.isCurrent ? "text-[#241419]" : "text-[#6f5f63]"
+                  }`}
+                >
+                  {step.label}
+                </span>
+                <span className="sr-only">
+                  {step.done
+                    ? " (completed)"
+                    : step.isCurrent
+                      ? " (current step)"
+                      : " (remaining)"}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
         <section className="rounded-sm border border-[#e2d7cf] bg-[#ffffff]">
           <div className="flex items-center justify-between border-b border-[#e2d7cf] px-5 py-3.5 sm:px-6">
             <h2 className="font-display text-lg font-bold tracking-tight text-[#241419]">
@@ -331,6 +430,7 @@ export function BookingFlow({
                 <button
                   key={service.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedServiceId(service.id)}
                   className={`flex w-full items-start justify-between gap-4 border-l-[3px] px-5 py-4 text-left transition sm:px-6 ${
                     active
@@ -384,6 +484,7 @@ export function BookingFlow({
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <button
               type="button"
+              aria-pressed={selectedStaffId === "any"}
               onClick={() => setSelectedStaffId("any")}
               className={`rounded-sm border p-3.5 text-left transition ${
                 selectedStaffId === "any"
@@ -391,10 +492,23 @@ export function BookingFlow({
                   : "border-[#e2d7cf] bg-[#ffffff] hover:bg-[#fbf9f6]"
               }`}
             >
-              <div className="flex items-center gap-2">
-                <User className="h-4 w-4 text-[#5c1a24]" />
-                <span className="text-sm font-semibold text-[#241419]">
-                  First available
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <User className="h-4 w-4 text-[#5c1a24]" />
+                  <span className="text-sm font-semibold text-[#241419]">
+                    First available
+                  </span>
+                </div>
+                <span
+                  className={`mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[2px] border ${
+                    selectedStaffId === "any"
+                      ? "border-[#5c1a24] bg-[#5c1a24]"
+                      : "border-[#e2d7cf] bg-[#fbf9f6]"
+                  }`}
+                >
+                  {selectedStaffId === "any" && (
+                    <span className="h-1.5 w-1.5 bg-[#b08a3c]" aria-hidden="true" />
+                  )}
                 </span>
               </div>
               <p className="mt-1 text-xs text-[#6f5f63]">
@@ -408,6 +522,7 @@ export function BookingFlow({
                 <button
                   key={member.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedStaffId(member.id)}
                   className={`rounded-sm border p-3.5 text-left transition ${
                     active
@@ -415,8 +530,23 @@ export function BookingFlow({
                       : "border-[#e2d7cf] bg-[#ffffff] hover:bg-[#fbf9f6]"
                   }`}
                 >
-                  <p className="text-sm font-semibold text-[#241419]">{member.name}</p>
-                  <p className="text-xs font-medium text-[#5c1a24]">{member.roleTitle}</p>
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="text-sm font-semibold text-[#241419]">{member.name}</p>
+                      <p className="text-xs font-medium text-[#5c1a24]">{member.roleTitle}</p>
+                    </div>
+                    <span
+                      className={`mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[2px] border ${
+                        active
+                          ? "border-[#5c1a24] bg-[#5c1a24]"
+                          : "border-[#e2d7cf] bg-[#fbf9f6]"
+                      }`}
+                    >
+                      {active && (
+                        <span className="h-1.5 w-1.5 bg-[#b08a3c]" aria-hidden="true" />
+                      )}
+                    </span>
+                  </div>
                   {member.bio && (
                     <p className="mt-1 text-xs text-[#6f5f63]">{member.bio}</p>
                   )}
@@ -437,7 +567,7 @@ export function BookingFlow({
             </span>
           </div>
 
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1">
               {dateStrip.map((d) => {
                 const active = d.iso === selectedDate;
@@ -445,6 +575,7 @@ export function BookingFlow({
                   <button
                     key={d.iso}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setSelectedDate(d.iso)}
                     className={`flex min-w-[64px] shrink-0 flex-col items-center rounded-sm border px-2.5 py-2 text-center transition ${
                       active
@@ -467,7 +598,10 @@ export function BookingFlow({
             </div>
 
             <div className="shrink-0">
-              <label className="sr-only" htmlFor="booking-date-input">
+              <label
+                className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6f5f63]"
+                htmlFor="booking-date-input"
+              >
                 Choose another date
               </label>
               <input
@@ -484,16 +618,27 @@ export function BookingFlow({
             </div>
           </div>
 
-          <div className="mt-5 border-t border-[#e2d7cf] pt-5">
+          <div className="mt-5 min-h-[132px] border-t border-[#e2d7cf] pt-5">
             <span className="sr-only" role="status" aria-live="polite">
               {loadingSlots ? "Checking live openings..." : ""}
             </span>
             {loadingSlots ? (
               <SlotsSkeleton />
             ) : slotsError ? (
-              <p className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]">
-                {slotsError}
-              </p>
+              <div
+                role="alert"
+                className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-3 text-sm text-[#5c1a24]"
+              >
+                <p className="font-semibold">Openings failed to load.</p>
+                <p className="mt-0.5">{slotsError} Your picks above are kept.</p>
+                <button
+                  type="button"
+                  onClick={() => setSlotsRetry((v) => v + 1)}
+                  className="mt-2 rounded-[2px] border border-[#5c1a24] bg-[#ffffff] px-3 py-1.5 text-xs font-semibold text-[#5c1a24] transition hover:bg-[#f4efe8]"
+                >
+                  Try loading openings again
+                </button>
+              </div>
             ) : groupedSlots.length === 0 ? (
               <div
                 key={`${selectedDate}-${selectedStaffId}-${selectedServiceId}-empty`}
@@ -522,6 +667,7 @@ export function BookingFlow({
                           <button
                             key={slot.startAt}
                             type="button"
+                            aria-pressed={isPicked}
                             disabled={submitting}
                             onClick={() => setSelectedSlot(slot)}
                             className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-[2px] border px-2 py-2.5 font-mono-num text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-40 disabled:line-through ${
@@ -559,7 +705,7 @@ export function BookingFlow({
             </span>
           </div>
 
-          <form onSubmit={handleConfirmBooking} className="mt-5 space-y-4">
+          <form onSubmit={handleConfirmBooking} noValidate className="mt-5 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label
@@ -572,10 +718,28 @@ export function BookingFlow({
                   id="customerName"
                   required
                   value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
+                  aria-invalid={nameError ? true : undefined}
+                  aria-describedby={nameError ? "customerName-error" : undefined}
+                  autoComplete="name"
+                  onChange={(e) => {
+                    setCustomerName(e.target.value);
+                    if (nameError) setNameError(null);
+                  }}
+                  onBlur={() => {
+                    if (customerName && !customerName.trim()) {
+                      setNameError("Add your name so the shop knows who the booking is for.");
+                    }
+                  }}
                   placeholder="Jordan Alvarez"
-                  className="mt-1.5 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
+                  className={`mt-1.5 w-full rounded-sm border bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none ${
+                    nameError ? "border-[#5c1a24]" : "border-[#e2d7cf]"
+                  }`}
                 />
+                {nameError && (
+                  <p id="customerName-error" className="mt-1 text-xs text-[#5c1a24]">
+                    {nameError}
+                  </p>
+                )}
               </div>
               <div>
                 <label
@@ -589,10 +753,31 @@ export function BookingFlow({
                   type="email"
                   required
                   value={customerEmail}
-                  onChange={(e) => setCustomerEmail(e.target.value)}
+                  aria-invalid={emailError ? true : undefined}
+                  aria-describedby={emailError ? "customerEmail-error" : undefined}
+                  autoComplete="email"
+                  inputMode="email"
+                  onChange={(e) => {
+                    setCustomerEmail(e.target.value);
+                    if (emailError) setEmailError(null);
+                  }}
+                  onBlur={() => {
+                    if (customerEmail.trim() && !EMAIL_SHAPE_REGEX.test(customerEmail.trim())) {
+                      setEmailError(
+                        "That email looks incomplete. Check it and try again, the manage link goes there."
+                      );
+                    }
+                  }}
                   placeholder="jordan@fastmail.com"
-                  className="mt-1.5 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
+                  className={`mt-1.5 w-full rounded-sm border bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none ${
+                    emailError ? "border-[#5c1a24]" : "border-[#e2d7cf]"
+                  }`}
                 />
+                {emailError && (
+                  <p id="customerEmail-error" className="mt-1 text-xs text-[#5c1a24]">
+                    {emailError}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -606,6 +791,9 @@ export function BookingFlow({
                 </label>
                 <input
                   id="customerPhone"
+                  type="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="(503) 555-0199"
@@ -648,35 +836,48 @@ export function BookingFlow({
             </div>
 
             {submitError && (
-              <p className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]">
+              <p
+                role="alert"
+                className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]"
+              >
                 {submitError}
               </p>
             )}
 
-            <button
-              type="submit"
-              disabled={submitting || !selectedSlot || !selectedService}
-              aria-busy={submitting}
-              className={`relative w-full overflow-hidden rounded-sm bg-[#5c1a24] px-5 py-3 text-sm font-semibold text-[#fbf9f6] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c1a24] ${
-                submitting
-                  ? "cursor-wait"
-                  : "hover:bg-[#47131c] disabled:cursor-not-allowed disabled:opacity-50"
-              }`}
-            >
-              {submitting && (
-                <span
-                  aria-hidden="true"
-                  className="slotwise-progress-sheen pointer-events-none absolute inset-0 border-b-2 border-[#b08a3c]"
-                />
-              )}
-              <span className="relative z-10">
+            <div>
+              <button
+                type="submit"
+                disabled={submitting || !selectedSlot || !selectedService}
+                aria-busy={submitting}
+                aria-describedby="booking-submit-hint"
+                className={`relative w-full overflow-hidden rounded-sm bg-[#5c1a24] px-5 py-3 text-sm font-semibold text-[#fbf9f6] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c1a24] ${
+                  submitting
+                    ? "cursor-wait"
+                    : "hover:bg-[#47131c] disabled:cursor-not-allowed disabled:opacity-50"
+                }`}
+              >
+                {submitting && (
+                  <span
+                    aria-hidden="true"
+                    className="slotwise-progress-sheen pointer-events-none absolute inset-0 border-b-2 border-[#b08a3c]"
+                  />
+                )}
+                <span className="relative z-10">
+                  {submitting
+                    ? "Locking slot & recording deposit..."
+                    : selectedService && selectedSlot
+                      ? `Confirm & hold ${formatMoney(selectedService.depositCents, business.currency)} deposit (${stripeEnabled ? "Stripe" : "Demo"})`
+                      : "Pick a time slot above to continue"}
+                </span>
+              </button>
+              <p id="booking-submit-hint" className="mt-2 text-xs text-[#6f5f63]">
                 {submitting
-                  ? "Locking slot & recording deposit..."
-                  : selectedService && selectedSlot
-                    ? `Confirm & hold ${formatMoney(selectedService.depositCents, business.currency)} deposit (${stripeEnabled ? "Stripe" : "Demo"})`
-                    : "Pick a time slot above to continue"}
-              </span>
-            </button>
+                  ? "Locking your slot and recording the deposit."
+                  : missingRequirements.length > 0
+                    ? `Still needed: ${missingRequirements.join(", ")}.`
+                    : "Ready to confirm and hold your slot."}
+              </p>
+            </div>
           </form>
         </section>
       </div>

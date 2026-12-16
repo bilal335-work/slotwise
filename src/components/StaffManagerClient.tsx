@@ -49,10 +49,12 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
   const [newOffReason, setNewOffReason] = useState("Day off");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   async function saveSchedule() {
     setSaving(true);
     setMessage(null);
+    setError(null);
     try {
       const res = await fetch(`/api/dashboard/staff/${staff.id}`, {
         method: "PATCH",
@@ -68,10 +70,10 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
         router.refresh();
       } else {
         const data = await res.json();
-        setMessage(data.error ?? "Failed to save.");
+        setError(data.error ?? "Failed to save.");
       }
     } catch {
-      setMessage("Network error saving schedule.");
+      setError("Network error saving schedule.");
     } finally {
       setSaving(false);
     }
@@ -97,8 +99,19 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
       </div>
 
       {message && (
-        <p className="mt-3 rounded-[2px] border border-[#b08a3c]/50 bg-[#f4efe8] px-3 py-1.5 text-xs font-medium text-[#241419]">
+        <p
+          role="status"
+          className="mt-3 rounded-[2px] border border-[#b08a3c]/50 bg-[#f4efe8] px-3 py-1.5 text-xs font-medium text-[#241419]"
+        >
           {message}
+        </p>
+      )}
+      {error && (
+        <p
+          role="alert"
+          className="mt-3 rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-1.5 text-xs font-medium text-[#5c1a24]"
+        >
+          {error}
         </p>
       )}
 
@@ -108,53 +121,63 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
             Weekly hours
           </p>
           <div className="space-y-2">
-            {hours.map((h, idx) => (
-              <div
-                key={h.dayOfWeek}
-                className="flex flex-wrap items-center gap-3 text-xs"
-              >
-                <label className="flex w-20 items-center gap-2 font-medium text-[#241419]">
-                  <input
-                    type="checkbox"
-                    checked={h.isWorking}
-                    onChange={(e) => {
-                      const next = [...hours];
-                      next[idx] = { ...h, isWorking: e.target.checked };
-                      setHours(next);
-                    }}
-                  />
-                  {SHORT_DAY_NAMES[h.dayOfWeek]}
-                </label>
+            {hours.map((h, idx) => {
+              const dayName = SHORT_DAY_NAMES[h.dayOfWeek];
+              const checkboxId = `staff-${staff.id}-day-${h.dayOfWeek}-working`;
+              return (
+                <div
+                  key={h.dayOfWeek}
+                  className="flex flex-wrap items-center gap-3 text-xs"
+                >
+                  <label
+                    htmlFor={checkboxId}
+                    className="flex w-20 items-center gap-2 font-medium text-[#241419]"
+                  >
+                    <input
+                      id={checkboxId}
+                      type="checkbox"
+                      checked={h.isWorking}
+                      onChange={(e) => {
+                        const next = [...hours];
+                        next[idx] = { ...h, isWorking: e.target.checked };
+                        setHours(next);
+                      }}
+                    />
+                    {dayName}
+                  </label>
 
-                {h.isWorking ? (
-                  <div className="flex items-center gap-2 font-mono-num">
-                    <input
-                      type="time"
-                      value={h.startTime}
-                      onChange={(e) => {
-                        const next = [...hours];
-                        next[idx] = { ...h, startTime: e.target.value };
-                        setHours(next);
-                      }}
-                      className="rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-2 py-1 text-[#241419]"
-                    />
-                    <span className="text-[#6f5f63]">to</span>
-                    <input
-                      type="time"
-                      value={h.endTime}
-                      onChange={(e) => {
-                        const next = [...hours];
-                        next[idx] = { ...h, endTime: e.target.value };
-                        setHours(next);
-                      }}
-                      className="rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-2 py-1 text-[#241419]"
-                    />
-                  </div>
-                ) : (
-                  <span className="text-[#6f5f63]">Off</span>
-                )}
-              </div>
-            ))}
+                  {h.isWorking ? (
+                    <div className="flex items-center gap-2 font-mono-num">
+                      <input
+                        type="time"
+                        aria-label={`${dayName} start time for ${staff.name}`}
+                        value={h.startTime}
+                        onChange={(e) => {
+                          const next = [...hours];
+                          next[idx] = { ...h, startTime: e.target.value };
+                          setHours(next);
+                        }}
+                        className="rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-2 py-1 text-[#241419]"
+                      />
+                      <span className="text-[#6f5f63]">to</span>
+                      <input
+                        type="time"
+                        aria-label={`${dayName} end time for ${staff.name}`}
+                        value={h.endTime}
+                        onChange={(e) => {
+                          const next = [...hours];
+                          next[idx] = { ...h, endTime: e.target.value };
+                          setHours(next);
+                        }}
+                        className="rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-2 py-1 text-[#241419]"
+                      />
+                    </div>
+                  ) : (
+                    <span className="text-[#6f5f63]">Off</span>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -173,6 +196,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                     className="flex flex-wrap items-center gap-2 text-xs"
                   >
                     <input
+                      aria-label={`Break ${idx + 1} label for ${staff.name}`}
                       value={brk.label}
                       onChange={(e) => {
                         const next = [...breaks];
@@ -183,6 +207,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                     />
                     <input
                       type="time"
+                      aria-label={`Daily break ${idx + 1} start time for ${staff.name}`}
                       value={brk.startTime}
                       onChange={(e) => {
                         const next = [...breaks];
@@ -193,6 +218,7 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
                     />
                     <input
                       type="time"
+                      aria-label={`Daily break ${idx + 1} end time for ${staff.name}`}
                       value={brk.endTime}
                       onChange={(e) => {
                         const next = [...breaks];
@@ -257,11 +283,13 @@ function StaffEditorCard({ staff }: { staff: StaffItem }) {
             <div className="mt-2 flex flex-wrap gap-2 text-xs">
               <input
                 type="date"
+                aria-label={`Day off date for ${staff.name}`}
                 value={newOffDate}
                 onChange={(e) => setNewOffDate(e.target.value)}
                 className="rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-2 py-1 font-mono-num text-[#241419]"
               />
               <input
+                aria-label={`Day off reason for ${staff.name}`}
                 value={newOffReason}
                 onChange={(e) => setNewOffReason(e.target.value)}
                 placeholder="Reason"
@@ -294,66 +322,102 @@ export function StaffManagerClient({ initialStaff }: { initialStaff: StaffItem[]
   const [roleTitle, setRoleTitle] = useState("Barber");
   const [bio, setBio] = useState("");
   const [adding, setAdding] = useState(false);
+  const [addError, setAddError] = useState<string | null>(null);
 
   async function handleAddStaff(e: React.FormEvent) {
     e.preventDefault();
     setAdding(true);
-    const res = await fetch("/api/dashboard/staff", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, roleTitle, bio }),
-    });
-    if (res.ok) {
-      setName("");
-      setBio("");
-      router.refresh();
+    setAddError(null);
+    try {
+      const res = await fetch("/api/dashboard/staff", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, roleTitle, bio }),
+      });
+      if (res.ok) {
+        setName("");
+        setBio("");
+        router.refresh();
+      } else {
+        const data = await res.json();
+        setAddError(data.error ?? "Could not add staff member.");
+      }
+    } catch {
+      setAddError("Network error adding staff member.");
+    } finally {
+      setAdding(false);
     }
-    setAdding(false);
   }
 
   return (
     <div className="space-y-6">
       <form
         onSubmit={handleAddStaff}
-        className="flex flex-wrap items-end gap-3 rounded-sm border border-[#e2d7cf] bg-[#ffffff] p-5"
+        className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] p-5"
       >
-        <div className="min-w-[180px] flex-1">
-          <label className="block text-xs font-medium text-[#6f5f63]">
-            Staff member name
-          </label>
-          <input
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Tomasz Nowak"
-            className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
-          />
+        <div className="flex flex-wrap items-end gap-3">
+          <div className="min-w-[180px] flex-1">
+            <label
+              htmlFor="staff-new-name"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
+              Staff member name
+            </label>
+            <input
+              id="staff-new-name"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Tomasz Nowak"
+              className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
+            />
+          </div>
+          <div className="w-44">
+            <label
+              htmlFor="staff-new-role"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
+              Role
+            </label>
+            <input
+              id="staff-new-role"
+              required
+              value={roleTitle}
+              onChange={(e) => setRoleTitle(e.target.value)}
+              className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
+            />
+          </div>
+          <div className="min-w-[200px] flex-1">
+            <label
+              htmlFor="staff-new-bio"
+              className="block text-xs font-medium text-[#6f5f63]"
+            >
+              Short bio
+            </label>
+            <input
+              id="staff-new-bio"
+              value={bio}
+              onChange={(e) => setBio(e.target.value)}
+              placeholder="Specialties or notes"
+              className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={adding}
+            className="rounded-sm bg-[#5c1a24] px-4 py-2 text-sm font-semibold text-[#fbf9f6] transition hover:bg-[#47131c] disabled:opacity-50"
+          >
+            {adding ? "Adding..." : "Add staff"}
+          </button>
         </div>
-        <div className="w-44">
-          <label className="block text-xs font-medium text-[#6f5f63]">Role</label>
-          <input
-            required
-            value={roleTitle}
-            onChange={(e) => setRoleTitle(e.target.value)}
-            className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
-          />
-        </div>
-        <div className="min-w-[200px] flex-1">
-          <label className="block text-xs font-medium text-[#6f5f63]">Short bio</label>
-          <input
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-            placeholder="Specialties or notes"
-            className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
-          />
-        </div>
-        <button
-          type="submit"
-          disabled={adding}
-          className="rounded-sm bg-[#5c1a24] px-4 py-2 text-sm font-semibold text-[#fbf9f6] transition hover:bg-[#47131c] disabled:opacity-50"
-        >
-          {adding ? "Adding..." : "Add staff"}
-        </button>
+        {addError && (
+          <p
+            role="alert"
+            className="mt-3 rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-1.5 text-xs text-[#5c1a24]"
+          >
+            {addError}
+          </p>
+        )}
       </form>
 
       <div className="space-y-5">
