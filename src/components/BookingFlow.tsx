@@ -229,48 +229,60 @@ export function BookingFlow({
     }).toFormat("EEEE, MMMM d, yyyy 'at' h:mm a ZZZZ");
 
     return (
-      <div className="mx-auto max-w-2xl rounded-lg border border-[#214e3e]/30 bg-[#fffdf9] p-8">
+      <div className="mx-auto max-w-2xl rounded-sm border border-[#2e5e4e]/35 border-t-2 border-t-[#2e5e4e] bg-[#ffffff] p-6 sm:p-8">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#214e3e]" />
+          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#2e5e4e]" />
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#214e3e]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2e5e4e]">
               Appointment Confirmed
             </p>
-            <h2 className="font-display mt-1 text-3xl font-semibold">
+            <h2 className="font-display mt-1 text-3xl font-extrabold tracking-tight text-[#241419]">
               You&apos;re booked at {business.name}
             </h2>
           </div>
         </div>
 
-        <dl className="mt-6 grid gap-4 border-y border-[#ddd5c7] py-5 text-sm sm:grid-cols-2">
+        <dl className="mt-6 grid gap-4 border-y border-[#e2d7cf] py-5 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-xs uppercase tracking-wider text-[#57534e]">Service</dt>
-            <dd className="mt-1 font-medium">{confirmation.serviceName}</dd>
+            <dt className="text-[11px] uppercase tracking-wider text-[#6f5f63]">
+              Service
+            </dt>
+            <dd className="mt-1 font-semibold text-[#241419]">
+              {confirmation.serviceName}
+            </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wider text-[#57534e]">With</dt>
-            <dd className="mt-1 font-medium">{confirmation.staffName}</dd>
+            <dt className="text-[11px] uppercase tracking-wider text-[#6f5f63]">With</dt>
+            <dd className="mt-1 font-semibold text-[#241419]">
+              {confirmation.staffName}
+            </dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-xs uppercase tracking-wider text-[#57534e]">When</dt>
-            <dd className="mt-1 font-mono-num font-medium">{formattedWhen}</dd>
+            <dt className="text-[11px] uppercase tracking-wider text-[#6f5f63]">When</dt>
+            <dd className="mt-1 font-mono-num font-medium text-[#241419]">
+              {formattedWhen}
+            </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wider text-[#57534e]">Deposit</dt>
-            <dd className="mt-1 font-medium">
+            <dt className="text-[11px] uppercase tracking-wider text-[#6f5f63]">
+              Deposit
+            </dt>
+            <dd className="mt-1 font-mono-num font-medium text-[#2e5e4e]">
               {formatMoney(confirmation.depositCents, business.currency)} (
               {confirmation.paymentProvider === "DEMO" ? "Demo Payment Mode" : "Stripe"})
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wider text-[#57534e]">Reference</dt>
-            <dd className="mt-1 font-mono-num text-xs text-[#57534e]">
+            <dt className="text-[11px] uppercase tracking-wider text-[#6f5f63]">
+              Reference
+            </dt>
+            <dd className="mt-1 font-mono-num text-xs text-[#6f5f63]">
               {confirmation.paymentReference}
             </dd>
           </div>
         </dl>
 
-        <p className="mt-4 text-sm text-[#57534e]">
+        <p className="mt-4 text-sm text-[#6f5f63]">
           A confirmation record has been logged in our demo email stub, and reminders are
           scheduled for 24 hours and 2 hours before your visit.
         </p>
@@ -278,7 +290,7 @@ export function BookingFlow({
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
             href={`/manage/${confirmation.manageToken}`}
-            className="inline-flex items-center rounded-md bg-[#a84225] px-5 py-2.5 text-sm font-semibold text-[#fffdf9] transition hover:bg-[#8c351d]"
+            className="inline-flex items-center rounded-sm bg-[#5c1a24] px-5 py-2.5 text-sm font-semibold text-[#fbf9f6] transition hover:bg-[#47131c]"
           >
             Open manage booking link
           </Link>
@@ -288,7 +300,7 @@ export function BookingFlow({
               setConfirmation(null);
               setSelectedSlot(null);
             }}
-            className="inline-flex items-center rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-4 py-2.5 text-sm font-medium text-[#1c1917] transition hover:bg-[#f2ece1]"
+            className="inline-flex items-center rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-4 py-2.5 text-sm font-medium text-[#241419] transition hover:bg-[#f4efe8]"
           >
             Book another slot
           </button>
@@ -299,14 +311,19 @@ export function BookingFlow({
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-      <div className="space-y-8 lg:col-span-8">
-        <section className="rounded-lg border border-[#ddd5c7] bg-[#fffdf9] p-6">
-          <div className="flex items-center justify-between border-b border-[#ddd5c7] pb-3">
-            <h2 className="font-display text-xl font-semibold">1. Pick a service</h2>
-            <span className="text-xs text-[#57534e]">{services.length} available</span>
+      <div className="min-w-0 space-y-8 lg:col-span-8">
+        <section className="rounded-sm border border-[#e2d7cf] bg-[#ffffff]">
+          <div className="flex items-center justify-between border-b border-[#e2d7cf] px-5 py-3.5 sm:px-6">
+            <h2 className="font-display text-lg font-bold tracking-tight text-[#241419]">
+              <span className="font-mono-num mr-2 text-xs text-[#5c1a24]">01</span>
+              Pick a service
+            </h2>
+            <span className="font-mono-num text-xs text-[#6f5f63]">
+              {services.length} available
+            </span>
           </div>
 
-          <div className="mt-4 divide-y divide-[#eee7db]">
+          <div className="divide-y divide-[#e2d7cf]">
             {services.map((service) => {
               const active = service.id === selectedServiceId;
               return (
@@ -314,32 +331,38 @@ export function BookingFlow({
                   key={service.id}
                   type="button"
                   onClick={() => setSelectedServiceId(service.id)}
-                  className={`flex w-full items-start justify-between gap-4 rounded-md px-3 py-3.5 text-left transition ${
-                    active ? "bg-[#f2ece1]" : "hover:bg-[#faf6ef]"
+                  className={`flex w-full items-start justify-between gap-4 border-l-[3px] px-5 py-4 text-left transition sm:px-6 ${
+                    active
+                      ? "border-l-[#5c1a24] bg-[#f4efe8]/70"
+                      : "border-l-transparent bg-[#ffffff] hover:bg-[#fbf9f6]"
                   }`}
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="flex min-w-0 items-start gap-3">
                     <span
-                      className={`mt-1 h-4 w-4 shrink-0 rounded-full border ${
+                      className={`mt-1 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[2px] border ${
                         active
-                          ? "border-[#a84225] bg-[#a84225] ring-2 ring-[#a84225]/25 ring-offset-2"
-                          : "border-[#a8a29e]"
+                          ? "border-[#5c1a24] bg-[#5c1a24]"
+                          : "border-[#e2d7cf] bg-[#fbf9f6]"
                       }`}
-                    />
+                    >
+                      {active && (
+                        <span className="h-1.5 w-1.5 bg-[#b08a3c]" aria-hidden="true" />
+                      )}
+                    </span>
                     <div>
-                      <p className="font-medium text-[#1c1917]">{service.name}</p>
+                      <p className="font-semibold text-[#241419]">{service.name}</p>
                       {service.description && (
-                        <p className="mt-0.5 text-sm text-[#57534e]">
+                        <p className="mt-0.5 text-sm text-[#6f5f63]">
                           {service.description}
                         </p>
                       )}
-                      <p className="mt-1 text-xs text-[#57534e]">
+                      <p className="mt-1 font-mono-num text-xs text-[#6f5f63]">
                         {formatDuration(service.durationMinutes)} ·{" "}
                         {formatMoney(service.depositCents, business.currency)} deposit to hold
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono-num shrink-0 text-sm font-semibold text-[#1c1917]">
+                  <span className="font-mono-num shrink-0 text-right text-sm font-semibold tabular-nums text-[#241419]">
                     {formatMoney(service.priceCents, business.currency)}
                   </span>
                 </button>
@@ -348,27 +371,32 @@ export function BookingFlow({
           </div>
         </section>
 
-        <section className="rounded-lg border border-[#ddd5c7] bg-[#fffdf9] p-6">
-          <div className="flex items-center justify-between border-b border-[#ddd5c7] pb-3">
-            <h2 className="font-display text-xl font-semibold">2. Choose staff</h2>
-            <span className="text-xs text-[#57534e]">Specific person or first open</span>
+        <section className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] p-5 sm:p-6">
+          <div className="flex items-center justify-between border-b border-[#e2d7cf] pb-3">
+            <h2 className="font-display text-lg font-bold tracking-tight text-[#241419]">
+              <span className="font-mono-num mr-2 text-xs text-[#5c1a24]">02</span>
+              Choose staff
+            </h2>
+            <span className="text-xs text-[#6f5f63]">Specific person or first open</span>
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => setSelectedStaffId("any")}
-              className={`rounded-md border p-3.5 text-left transition ${
+              className={`rounded-sm border p-3.5 text-left transition ${
                 selectedStaffId === "any"
-                  ? "border-[#a84225] bg-[#f2ece1]"
-                  : "border-[#ddd5c7] bg-[#fffdf9] hover:bg-[#faf6ef]"
+                  ? "border-[#5c1a24] border-l-[3px] bg-[#f4efe8]"
+                  : "border-[#e2d7cf] bg-[#ffffff] hover:bg-[#fbf9f6]"
               }`}
             >
               <div className="flex items-center gap-2">
-                <User className="h-4 w-4 text-[#a84225]" />
-                <span className="text-sm font-semibold">First available</span>
+                <User className="h-4 w-4 text-[#5c1a24]" />
+                <span className="text-sm font-semibold text-[#241419]">
+                  First available
+                </span>
               </div>
-              <p className="mt-1 text-xs text-[#57534e]">
+              <p className="mt-1 text-xs text-[#6f5f63]">
                 See every open time across the whole team.
               </p>
             </button>
@@ -380,16 +408,16 @@ export function BookingFlow({
                   key={member.id}
                   type="button"
                   onClick={() => setSelectedStaffId(member.id)}
-                  className={`rounded-md border p-3.5 text-left transition ${
+                  className={`rounded-sm border p-3.5 text-left transition ${
                     active
-                      ? "border-[#a84225] bg-[#f2ece1]"
-                      : "border-[#ddd5c7] bg-[#fffdf9] hover:bg-[#faf6ef]"
+                      ? "border-[#5c1a24] border-l-[3px] bg-[#f4efe8]"
+                      : "border-[#e2d7cf] bg-[#ffffff] hover:bg-[#fbf9f6]"
                   }`}
                 >
-                  <p className="text-sm font-semibold text-[#1c1917]">{member.name}</p>
-                  <p className="text-xs font-medium text-[#a84225]">{member.roleTitle}</p>
+                  <p className="text-sm font-semibold text-[#241419]">{member.name}</p>
+                  <p className="text-xs font-medium text-[#5c1a24]">{member.roleTitle}</p>
                   {member.bio && (
-                    <p className="mt-1 text-xs text-[#57534e]">{member.bio}</p>
+                    <p className="mt-1 text-xs text-[#6f5f63]">{member.bio}</p>
                   )}
                 </button>
               );
@@ -397,16 +425,19 @@ export function BookingFlow({
           </div>
         </section>
 
-        <section className="rounded-lg border border-[#ddd5c7] bg-[#fffdf9] p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ddd5c7] pb-3">
-            <h2 className="font-display text-xl font-semibold">3. Pick date &amp; time</h2>
-            <span className="font-mono-num text-xs text-[#57534e]">
+        <section className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2d7cf] pb-3">
+            <h2 className="font-display text-lg font-bold tracking-tight text-[#241419]">
+              <span className="font-mono-num mr-2 text-xs text-[#5c1a24]">03</span>
+              Pick date &amp; time
+            </h2>
+            <span className="font-mono-num text-xs text-[#6f5f63]">
               Timezone: {business.timezone}
             </span>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-1 gap-2 overflow-x-auto pb-1">
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1">
               {dateStrip.map((d) => {
                 const active = d.iso === selectedDate;
                 return (
@@ -414,23 +445,27 @@ export function BookingFlow({
                     key={d.iso}
                     type="button"
                     onClick={() => setSelectedDate(d.iso)}
-                    className={`flex min-w-[68px] flex-col items-center rounded-md border px-2.5 py-2 text-center transition ${
+                    className={`flex min-w-[64px] shrink-0 flex-col items-center rounded-sm border px-2.5 py-2 text-center transition ${
                       active
-                        ? "border-[#1c1917] bg-[#1c1917] text-[#faf6ef]"
-                        : "border-[#ddd5c7] bg-[#fffdf9] text-[#1c1917] hover:bg-[#f2ece1]"
+                        ? "border-[#5c1a24] border-b-2 border-b-[#b08a3c] bg-[#5c1a24] text-[#fbf9f6]"
+                        : "border-[#e2d7cf] bg-[#fbf9f6] text-[#241419] hover:border-[#5c1a24]"
                     }`}
                   >
-                    <span className="text-[11px] uppercase tracking-wider opacity-80">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider opacity-75">
                       {d.dow}
                     </span>
-                    <span className="font-mono-num text-base font-semibold">{d.day}</span>
-                    <span className="text-[11px] opacity-80">{d.month}</span>
+                    <span className="font-display my-0.5 text-2xl font-extrabold leading-none tracking-tight tabular-nums">
+                      {d.day}
+                    </span>
+                    <span className="font-mono-num text-[10px] uppercase opacity-75">
+                      {d.month}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            <div>
+            <div className="shrink-0">
               <label className="sr-only" htmlFor="booking-date-input">
                 Choose another date
               </label>
@@ -443,29 +478,31 @@ export function BookingFlow({
                 onChange={(e) => {
                   if (e.target.value) setSelectedDate(e.target.value);
                 }}
-                className="rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-3 py-2 font-mono-num text-xs text-[#1c1917]"
+                className="w-full rounded-sm border border-[#e2d7cf] bg-[#fbf9f6] px-3 py-2 font-mono-num text-xs text-[#241419] focus:border-[#5c1a24] focus:outline-none sm:w-auto"
               />
             </div>
           </div>
 
-          <div className="mt-5">
+          <div className="mt-5 border-t border-[#e2d7cf] pt-5">
             {loadingSlots ? (
-              <p className="py-6 text-sm text-[#57534e]">Checking live openings...</p>
+              <p className="py-6 text-sm text-[#6f5f63]">Checking live openings...</p>
             ) : slotsError ? (
-              <p className="rounded border border-[#a84225]/30 bg-[#a84225]/10 px-3 py-2 text-sm text-[#a84225]">
+              <p className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]">
                 {slotsError}
               </p>
             ) : groupedSlots.length === 0 ? (
-              <div className="rounded-md border border-[#ddd5c7] bg-[#faf6ef] p-5 text-sm text-[#57534e]">
+              <div className="rounded-sm border border-[#e2d7cf] bg-[#fbf9f6] p-5 text-sm text-[#6f5f63]">
                 No open slots left on{" "}
-                <span className="font-medium text-[#1c1917]">{selectedDate}</span>. Try
-                another day or choose &ldquo;First available&rdquo; above.
+                <span className="font-mono-num font-medium text-[#241419]">
+                  {selectedDate}
+                </span>
+                . Try another day or choose &ldquo;First available&rdquo; above.
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 {groupedSlots.map((group) => (
                   <div key={group.label}>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#57534e]">
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6f5f63]">
                       {group.label}
                     </p>
                     <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
@@ -475,14 +512,21 @@ export function BookingFlow({
                           <button
                             key={slot.startAt}
                             type="button"
+                            disabled={submitting}
                             onClick={() => setSelectedSlot(slot)}
-                            className={`rounded-md border px-2.5 py-2 font-mono-num text-xs font-medium transition ${
+                            className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-[2px] border px-2 py-2.5 font-mono-num text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-40 disabled:line-through ${
                               isPicked
-                                ? "border-[#a84225] bg-[#a84225] text-[#fffdf9]"
-                                : "border-[#ddd5c7] bg-[#fffdf9] text-[#1c1917] hover:border-[#1c1917]"
+                                ? "border-[#5c1a24] bg-[#5c1a24] text-[#fbf9f6]"
+                                : "border-[#e2d7cf] bg-[#fbf9f6] text-[#241419] hover:border-[#5c1a24]"
                             }`}
                           >
-                            {slot.localTimeLabel}
+                            {isPicked && (
+                              <span
+                                className="h-1.5 w-1.5 shrink-0 bg-[#b08a3c]"
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span>{slot.localTimeLabel}</span>
                           </button>
                         );
                       })}
@@ -494,10 +538,13 @@ export function BookingFlow({
           </div>
         </section>
 
-        <section className="rounded-lg border border-[#ddd5c7] bg-[#fffdf9] p-6">
-          <div className="flex items-center justify-between border-b border-[#ddd5c7] pb-3">
-            <h2 className="font-display text-xl font-semibold">4. Your details &amp; deposit</h2>
-            <span className="rounded border border-[#ddd5c7] bg-[#f2ece1] px-2 py-0.5 text-xs font-medium text-[#57534e]">
+        <section className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2d7cf] pb-3">
+            <h2 className="font-display text-lg font-bold tracking-tight text-[#241419]">
+              <span className="font-mono-num mr-2 text-xs text-[#5c1a24]">04</span>
+              Your details &amp; deposit
+            </h2>
+            <span className="rounded-[2px] border border-[#e2d7cf] bg-[#f4efe8] px-2 py-0.5 font-mono-num text-[11px] font-medium text-[#6f5f63]">
               {paymentModeLabel}
             </span>
           </div>
@@ -505,7 +552,10 @@ export function BookingFlow({
           <form onSubmit={handleConfirmBooking} className="mt-5 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium" htmlFor="customerName">
+                <label
+                  className="block text-sm font-medium text-[#241419]"
+                  htmlFor="customerName"
+                >
                   Full name
                 </label>
                 <input
@@ -514,11 +564,14 @@ export function BookingFlow({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Jordan Alvarez"
-                  className="mt-1.5 w-full rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-3 py-2 text-sm focus:border-[#1c1917] focus:outline-none"
+                  className="mt-1.5 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium" htmlFor="customerEmail">
+                <label
+                  className="block text-sm font-medium text-[#241419]"
+                  htmlFor="customerEmail"
+                >
                   Email for manage link
                 </label>
                 <input
@@ -528,14 +581,17 @@ export function BookingFlow({
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   placeholder="jordan@fastmail.com"
-                  className="mt-1.5 w-full rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-3 py-2 text-sm focus:border-[#1c1917] focus:outline-none"
+                  className="mt-1.5 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium" htmlFor="customerPhone">
+                <label
+                  className="block text-sm font-medium text-[#241419]"
+                  htmlFor="customerPhone"
+                >
                   Phone (optional)
                 </label>
                 <input
@@ -543,11 +599,14 @@ export function BookingFlow({
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="(503) 555-0199"
-                  className="mt-1.5 w-full rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-3 py-2 text-sm focus:border-[#1c1917] focus:outline-none"
+                  className="mt-1.5 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium" htmlFor="bookingNotes">
+                <label
+                  className="block text-sm font-medium text-[#241419]"
+                  htmlFor="bookingNotes"
+                >
                   Notes for the shop (optional)
                 </label>
                 <input
@@ -555,19 +614,19 @@ export function BookingFlow({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Anything your barber should know"
-                  className="mt-1.5 w-full rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-3 py-2 text-sm focus:border-[#1c1917] focus:outline-none"
+                  className="mt-1.5 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="rounded-md border border-[#ddd5c7] bg-[#f2ece1] p-4 text-sm">
-              <div className="flex items-center gap-2 font-semibold text-[#1c1917]">
-                <CreditCard className="h-4 w-4 text-[#a84225]" />
+            <div className="rounded-sm border border-[#e2d7cf] bg-[#f4efe8] p-4 text-sm">
+              <div className="flex items-center gap-2 font-semibold text-[#241419]">
+                <CreditCard className="h-4 w-4 text-[#5c1a24]" />
                 <span>
                   {stripeEnabled ? "Stripe Test Mode Deposit" : "Demo Payment Mode"}
                 </span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-[#57534e]">
+              <p className="mt-1 text-xs leading-relaxed text-[#6f5f63]">
                 {stripeEnabled
                   ? "Stripe test keys are active on this server."
                   : `No card is charged in demo mode. Submitting records a simulated ${
@@ -579,7 +638,7 @@ export function BookingFlow({
             </div>
 
             {submitError && (
-              <p className="rounded border border-[#a84225]/30 bg-[#a84225]/10 px-3 py-2 text-sm text-[#a84225]">
+              <p className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]">
                 {submitError}
               </p>
             )}
@@ -587,7 +646,7 @@ export function BookingFlow({
             <button
               type="submit"
               disabled={submitting || !selectedSlot || !selectedService}
-              className="w-full rounded-md bg-[#a84225] px-5 py-3 text-sm font-semibold text-[#fffdf9] transition hover:bg-[#8c351d] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-sm bg-[#5c1a24] px-5 py-3 text-sm font-semibold text-[#fbf9f6] transition hover:bg-[#47131c] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
                 ? "Locking slot & recording deposit..."
@@ -599,54 +658,60 @@ export function BookingFlow({
         </section>
       </div>
 
-      <aside className="rounded-lg border border-[#ddd5c7] bg-[#fffdf9] p-6 lg:sticky lg:top-6 lg:col-span-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#57534e]">
+      <aside className="rounded-sm border border-[#47131c] border-t-2 border-t-[#b08a3c] bg-[#5c1a24] p-6 text-[#fbf9f6] lg:sticky lg:top-6 min-w-0 lg:col-span-4">
+        <p className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.14em] text-[#b08a3c]">
           Booking Summary
         </p>
-        <h3 className="font-display mt-1 text-xl font-semibold">{business.name}</h3>
+        <h3 className="font-display mt-1 text-xl font-extrabold tracking-tight text-[#fbf9f6]">
+          {business.name}
+        </h3>
 
-        <dl className="mt-5 space-y-3 border-t border-[#ddd5c7] pt-4 text-sm">
+        <dl className="mt-5 space-y-3 border-t border-[#fbf9f6]/15 pt-4 text-sm">
           <div className="flex justify-between gap-2">
-            <dt className="text-[#57534e]">Service</dt>
-            <dd className="text-right font-medium">
+            <dt className="text-[#f4efe8]/75">Service</dt>
+            <dd className="text-right font-medium text-[#fbf9f6]">
               {selectedService?.name ?? "None selected"}
             </dd>
           </div>
           <div className="flex justify-between gap-2">
-            <dt className="text-[#57534e]">Staff</dt>
-            <dd className="text-right font-medium">{selectedStaffName}</dd>
+            <dt className="text-[#f4efe8]/75">Staff</dt>
+            <dd className="text-right font-medium text-[#fbf9f6]">
+              {selectedStaffName}
+            </dd>
           </div>
           <div className="flex justify-between gap-2">
-            <dt className="flex items-center gap-1.5 text-[#57534e]">
-              <Calendar className="h-3.5 w-3.5" /> Date
+            <dt className="flex items-center gap-1.5 text-[#f4efe8]/75">
+              <Calendar className="h-3.5 w-3.5 text-[#b08a3c]" /> Date
             </dt>
-            <dd className="font-mono-num text-right font-medium">{selectedDate}</dd>
+            <dd className="font-mono-num text-right font-medium text-[#fbf9f6]">
+              {selectedDate}
+            </dd>
           </div>
           <div className="flex justify-between gap-2">
-            <dt className="flex items-center gap-1.5 text-[#57534e]">
-              <Clock className="h-3.5 w-3.5" /> Time
+            <dt className="flex items-center gap-1.5 text-[#f4efe8]/75">
+              <Clock className="h-3.5 w-3.5 text-[#b08a3c]" /> Time
             </dt>
-            <dd className="font-mono-num text-right font-medium">
+            <dd className="font-mono-num text-right font-medium text-[#fbf9f6]">
               {selectedSlot ? selectedSlot.localTimeLabel : "Pick a slot"}
             </dd>
           </div>
         </dl>
 
         {selectedService && (
-          <dl className="mt-4 space-y-2 border-t border-[#ddd5c7] pt-4 text-sm">
+          <dl className="mt-4 space-y-2 border-t border-[#fbf9f6]/15 pt-4 text-sm">
             <div className="flex justify-between">
-              <dt className="text-[#57534e]">Service total</dt>
-              <dd className="font-mono-num font-medium">
+              <dt className="text-[#f4efe8]/75">Service total</dt>
+              <dd className="font-mono-num font-medium text-[#fbf9f6]">
                 {formatMoney(selectedService.priceCents, business.currency)}
               </dd>
             </div>
-            <div className="flex justify-between text-[#a84225]">
-              <dt className="font-medium">Deposit due now</dt>
+            <div className="flex justify-between text-[#b08a3c]">
+              <dt className="font-semibold">Deposit due now</dt>
               <dd className="font-mono-num font-semibold">
                 {formatMoney(selectedService.depositCents, business.currency)}
               </dd>
             </div>
-            <div className="flex justify-between text-xs text-[#57534e]">
+            <div className="flex justify-between text-xs text-[#f4efe8]/75">
               <dt>Remaining at shop</dt>
               <dd className="font-mono-num">
                 {formatMoney(
@@ -658,9 +723,9 @@ export function BookingFlow({
           </dl>
         )}
 
-        <div className="mt-5 rounded border border-[#ddd5c7] bg-[#faf6ef] p-3 text-xs leading-relaxed text-[#57534e]">
+        <div className="mt-5 rounded-sm border border-[#fbf9f6]/20 bg-[#47131c] p-3 text-xs leading-relaxed text-[#f4efe8]/85">
           Free reschedule or deposit refund up to{" "}
-          <span className="font-semibold text-[#1c1917]">
+          <span className="font-semibold text-[#fbf9f6]">
             {business.cancellationWindowHours} hours
           </span>{" "}
           before your appointment. Later cancellations forfeit the deposit.

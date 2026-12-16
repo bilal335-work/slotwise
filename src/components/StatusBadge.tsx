@@ -1,9 +1,9 @@
 export function BookingStatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    CONFIRMED: "border-[#214e3e]/25 bg-[#214e3e]/10 text-[#214e3e]",
-    COMPLETED: "border-[#1c1917]/20 bg-[#1c1917]/5 text-[#1c1917]",
-    CANCELLED: "border-[#a84225]/25 bg-[#a84225]/10 text-[#a84225]",
-    NO_SHOW: "border-[#9a5b13]/30 bg-[#9a5b13]/10 text-[#9a5b13]",
+    CONFIRMED: "border-[#2e5e4e]/35 bg-[#2e5e4e]/10 text-[#2e5e4e]",
+    COMPLETED: "border-[#241419]/20 bg-[#f4efe8] text-[#241419]",
+    CANCELLED: "border-[#5c1a24]/30 bg-[#5c1a24]/10 text-[#5c1a24]",
+    NO_SHOW: "border-[#b08a3c]/50 bg-[#b08a3c]/15 text-[#7a5b1b]",
   };
 
   const labels: Record<string, string> = {
@@ -15,8 +15,8 @@ export function BookingStatusBadge({ status }: { status: string }) {
 
   return (
     <span
-      className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ${
-        styles[status] ?? "border-[#ddd5c7] bg-[#f2ece1] text-[#57534e]"
+      className={`inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-[11px] font-medium leading-none ${
+        styles[status] ?? "border-[#e2d7cf] bg-[#f4efe8] text-[#6f5f63]"
       }`}
     >
       {labels[status] ?? status}
@@ -35,17 +35,19 @@ export function DepositStatusBadge({ status }: { status: string }) {
     NONE: "No deposit",
   };
 
-  const isRefunded = status.startsWith("REFUNDED");
+  const isHeld = status.startsWith("HELD");
   const isForfeited = status.startsWith("FORFEITED");
 
-  const cls = isRefunded
-    ? "border-[#57534e]/25 bg-[#f2ece1] text-[#57534e]"
+  const cls = isHeld
+    ? "border-[#2e5e4e]/35 bg-[#2e5e4e]/10 text-[#2e5e4e]"
     : isForfeited
-      ? "border-[#9a5b13]/30 bg-[#9a5b13]/10 text-[#9a5b13]"
-      : "border-[#214e3e]/25 bg-[#214e3e]/10 text-[#214e3e]";
+      ? "border-[#b08a3c]/50 bg-[#b08a3c]/15 text-[#7a5b1b]"
+      : "border-[#e2d7cf] bg-[#f4efe8] text-[#6f5f63]";
 
   return (
-    <span className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ${cls}`}>
+    <span
+      className={`inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-[11px] font-medium leading-none ${cls}`}
+    >
       {labels[status] ?? status}
     </span>
   );

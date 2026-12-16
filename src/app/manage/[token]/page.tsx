@@ -40,7 +40,7 @@ export default async function ManageBookingPage({
     booking.status === "CONFIRMED" && booking.startAt.getTime() > now.getTime();
 
   return (
-    <div className="min-h-screen bg-[#faf6ef] px-6 py-10 text-[#1c1917]">
+    <div className="min-h-screen bg-[#fbf9f6] px-4 py-10 text-[#241419] sm:px-6">
       <div className="mx-auto max-w-2xl">
         <ManageBookingClient
           manageToken={token}

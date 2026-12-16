@@ -76,12 +76,14 @@ export function ServicesManagerClient({
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-      <div className="rounded-lg border border-[#ddd5c7] bg-[#fffdf9] lg:col-span-7">
-        <div className="border-b border-[#ddd5c7] px-6 py-4">
-          <h2 className="font-display text-xl font-semibold">Current services</h2>
+      <div className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] lg:col-span-7">
+        <div className="border-b border-[#e2d7cf] px-6 py-4">
+          <h2 className="font-display text-xl font-bold tracking-tight text-[#241419]">
+            Current services
+          </h2>
         </div>
 
-        <div className="divide-y divide-[#eee7db]">
+        <div className="divide-y divide-[#e2d7cf]">
           {initialServices.map((service) => (
             <div
               key={service.id}
@@ -89,17 +91,17 @@ export function ServicesManagerClient({
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <p className="font-semibold">{service.name}</p>
+                  <p className="font-semibold text-[#241419]">{service.name}</p>
                   {!service.isActive && (
-                    <span className="rounded bg-[#f2ece1] px-2 py-0.5 text-[11px] text-[#57534e]">
+                    <span className="rounded-[2px] border border-[#e2d7cf] bg-[#f4efe8] px-1.5 py-0.5 text-[11px] text-[#6f5f63]">
                       Hidden
                     </span>
                   )}
                 </div>
                 {service.description && (
-                  <p className="mt-0.5 text-xs text-[#57534e]">{service.description}</p>
+                  <p className="mt-0.5 text-xs text-[#6f5f63]">{service.description}</p>
                 )}
-                <p className="mt-1 font-mono-num text-xs text-[#57534e]">
+                <p className="mt-1 font-mono-num text-xs text-[#6f5f63]">
                   {formatDuration(service.durationMinutes)} ·{" "}
                   {formatMoney(service.priceCents, currency)} total ·{" "}
                   {formatMoney(service.depositCents, currency)} deposit
@@ -109,7 +111,7 @@ export function ServicesManagerClient({
               <button
                 type="button"
                 onClick={() => handleToggle(service)}
-                className="rounded border border-[#ddd5c7] px-3 py-1.5 text-xs font-medium hover:bg-[#f2ece1]"
+                className="rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-3 py-1.5 text-xs font-medium text-[#241419] transition hover:bg-[#f4efe8]"
               >
                 {service.isActive ? "Hide" : "Activate"}
               </button>
@@ -120,35 +122,41 @@ export function ServicesManagerClient({
 
       <form
         onSubmit={handleAdd}
-        className="rounded-lg border border-[#ddd5c7] bg-[#fffdf9] p-6 lg:col-span-5"
+        className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] p-6 lg:col-span-5"
       >
-        <h2 className="font-display text-xl font-semibold">Add a service</h2>
+        <h2 className="font-display text-xl font-bold tracking-tight text-[#241419]">
+          Add a service
+        </h2>
         <div className="mt-4 space-y-4">
           <div>
-            <label className="block text-sm font-medium">Service name</label>
+            <label className="block text-sm font-medium text-[#241419]">
+              Service name
+            </label>
             <input
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Straight-Razor Shave"
-              className="mt-1 w-full rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium">Description</label>
+            <label className="block text-sm font-medium text-[#241419]">
+              Description
+            </label>
             <textarea
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Warm lather, two-pass shave, and cold towel finish."
-              className="mt-1 w-full rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#57534e]">
+              <label className="block text-xs font-medium text-[#6f5f63]">
                 Duration (min)
               </label>
               <input
@@ -158,11 +166,11 @@ export function ServicesManagerClient({
                 step={5}
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                className="mt-1 w-full rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-2.5 py-2 font-mono-num text-sm"
+                className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-2.5 py-2 font-mono-num text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#57534e]">
+              <label className="block text-xs font-medium text-[#6f5f63]">
                 Price ($)
               </label>
               <input
@@ -171,11 +179,11 @@ export function ServicesManagerClient({
                 step="0.01"
                 value={priceDollars}
                 onChange={(e) => setPriceDollars(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-2.5 py-2 font-mono-num text-sm"
+                className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-2.5 py-2 font-mono-num text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#57534e]">
+              <label className="block text-xs font-medium text-[#6f5f63]">
                 Deposit ($)
               </label>
               <input
@@ -184,13 +192,13 @@ export function ServicesManagerClient({
                 step="0.01"
                 value={depositDollars}
                 onChange={(e) => setDepositDollars(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#ddd5c7] bg-[#fffdf9] px-2.5 py-2 font-mono-num text-sm"
+                className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-2.5 py-2 font-mono-num text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
               />
             </div>
           </div>
 
           {error && (
-            <p className="rounded border border-[#a84225]/30 bg-[#a84225]/10 px-3 py-2 text-xs text-[#a84225]">
+            <p className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-xs text-[#5c1a24]">
               {error}
             </p>
           )}
@@ -198,7 +206,7 @@ export function ServicesManagerClient({
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-md bg-[#1c1917] px-4 py-2.5 text-sm font-semibold text-[#faf6ef] hover:bg-[#332e2a] disabled:opacity-50"
+            className="w-full rounded-sm bg-[#5c1a24] px-4 py-2.5 text-sm font-semibold text-[#fbf9f6] transition hover:bg-[#47131c] disabled:opacity-50"
           >
             {saving ? "Adding..." : "Add service"}
           </button>

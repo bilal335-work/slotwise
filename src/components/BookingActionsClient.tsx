@@ -49,7 +49,7 @@ export function BookingActionsClient({
         type="button"
         disabled={loading !== null}
         onClick={() => updateStatus("COMPLETED")}
-        className="rounded border border-[#214e3e]/40 bg-[#214e3e]/10 px-2.5 py-1 text-xs font-medium text-[#214e3e] transition hover:bg-[#214e3e]/20 disabled:opacity-50"
+        className="rounded-[2px] border border-[#241419]/30 bg-[#ffffff] px-2.5 py-1 text-xs font-medium text-[#241419] transition hover:bg-[#f4efe8] disabled:opacity-50"
       >
         {loading === "COMPLETED" ? "Saving..." : "Mark completed"}
       </button>
@@ -57,7 +57,7 @@ export function BookingActionsClient({
         type="button"
         disabled={loading !== null}
         onClick={() => updateStatus("NO_SHOW")}
-        className="rounded border border-[#9a5b13]/40 bg-[#9a5b13]/10 px-2.5 py-1 text-xs font-medium text-[#9a5b13] transition hover:bg-[#9a5b13]/20 disabled:opacity-50"
+        className="rounded-[2px] border border-[#b08a3c]/50 bg-[#b08a3c]/10 px-2.5 py-1 text-xs font-medium text-[#7a5b1b] transition hover:bg-[#b08a3c]/20 disabled:opacity-50"
       >
         {loading === "NO_SHOW" ? "Saving..." : "Mark no-show"}
       </button>
@@ -66,12 +66,12 @@ export function BookingActionsClient({
           type="button"
           disabled={loading !== null}
           onClick={() => updateStatus("CANCELLED")}
-          className="rounded border border-[#a84225]/40 bg-[#a84225]/10 px-2.5 py-1 text-xs font-medium text-[#a84225] transition hover:bg-[#a84225]/20 disabled:opacity-50"
+          className="rounded-[2px] border border-[#5c1a24]/35 bg-[#5c1a24]/10 px-2.5 py-1 text-xs font-medium text-[#5c1a24] transition hover:bg-[#5c1a24]/20 disabled:opacity-50"
         >
           {loading === "CANCELLED" ? "Cancelling..." : "Cancel & refund deposit"}
         </button>
       )}
-      {error && <span className="text-xs text-[#a84225]">{error}</span>}
+      {error && <span className="text-xs text-[#5c1a24]">{error}</span>}
     </div>
   );
 }

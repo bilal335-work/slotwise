@@ -185,16 +185,16 @@ export function ManageBookingClient(props: ManageProps) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-[#ddd5c7] bg-[#fffdf9] p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#ddd5c7] pb-4">
+      <div className="rounded-sm border border-[#e2d7cf] border-t-2 border-t-[#5c1a24] bg-[#ffffff] p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#e2d7cf] pb-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#a84225]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5c1a24]">
               {business.name}
             </p>
-            <h1 className="font-display mt-1 text-2xl font-semibold">
+            <h1 className="font-display mt-1 text-2xl font-extrabold tracking-tight text-[#241419]">
               Manage your appointment
             </h1>
-            <p className="mt-1 text-xs text-[#57534e]">{business.address}</p>
+            <p className="mt-1 font-mono-num text-xs text-[#6f5f63]">{business.address}</p>
           </div>
           <div className="flex items-center gap-2">
             <BookingStatusBadge status={booking.status} />
@@ -204,34 +204,40 @@ export function ManageBookingClient(props: ManageProps) {
 
         <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-xs uppercase tracking-wider text-[#57534e]">Service</dt>
-            <dd className="mt-1 font-medium">
+            <dt className="text-[11px] uppercase tracking-wider text-[#6f5f63]">
+              Service
+            </dt>
+            <dd className="mt-1 font-medium text-[#241419]">
               {service.name} ({formatDuration(service.durationMinutes)})
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wider text-[#57534e]">Staff</dt>
-            <dd className="mt-1 font-medium">
+            <dt className="text-[11px] uppercase tracking-wider text-[#6f5f63]">Staff</dt>
+            <dd className="mt-1 font-medium text-[#241419]">
               {staff.name} · {staff.roleTitle}
             </dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-xs uppercase tracking-wider text-[#57534e]">Date &amp; time</dt>
-            <dd className="mt-1 font-mono-num font-medium">{whenFormatted}</dd>
+            <dt className="text-[11px] uppercase tracking-wider text-[#6f5f63]">
+              Date &amp; time
+            </dt>
+            <dd className="mt-1 font-mono-num font-medium text-[#241419]">
+              {whenFormatted}
+            </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wider text-[#57534e]">
+            <dt className="text-[11px] uppercase tracking-wider text-[#6f5f63]">
               Customer
             </dt>
-            <dd className="mt-1">
+            <dd className="mt-1 text-[#241419]">
               {booking.customerName} ({booking.customerEmail})
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wider text-[#57534e]">
+            <dt className="text-[11px] uppercase tracking-wider text-[#6f5f63]">
               Price &amp; deposit
             </dt>
-            <dd className="mt-1 font-mono-num">
+            <dd className="mt-1 font-mono-num text-[#241419]">
               {formatMoney(booking.priceCents, business.currency)} total ·{" "}
               {formatMoney(booking.depositCents, business.currency)} deposit
             </dd>
@@ -239,27 +245,27 @@ export function ManageBookingClient(props: ManageProps) {
         </dl>
 
         {booking.notes && (
-          <p className="mt-4 rounded border border-[#ddd5c7] bg-[#faf6ef] px-3 py-2 text-xs text-[#57534e]">
+          <p className="mt-4 rounded-[2px] border border-[#e2d7cf] bg-[#fbf9f6] px-3 py-2 text-xs text-[#6f5f63]">
             Note: {booking.notes}
           </p>
         )}
 
         {actionMessage && (
-          <p className="mt-4 rounded border border-[#214e3e]/30 bg-[#214e3e]/10 px-3 py-2 text-sm text-[#214e3e]">
+          <p className="mt-4 rounded-[2px] border border-[#b08a3c]/60 bg-[#f4efe8] px-3 py-2 text-sm text-[#241419]">
             {actionMessage}
           </p>
         )}
         {actionError && (
-          <p className="mt-4 rounded border border-[#a84225]/30 bg-[#a84225]/10 px-3 py-2 text-sm text-[#a84225]">
+          <p className="mt-4 rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-sm text-[#5c1a24]">
             {actionError}
           </p>
         )}
 
         {booking.status === "CONFIRMED" && props.canModifyOnline && (
-          <div className="mt-6 border-t border-[#ddd5c7] pt-5">
-            <p className="text-xs text-[#57534e]">
+          <div className="mt-6 border-t border-[#e2d7cf] pt-5">
+            <p className="text-xs text-[#6f5f63]">
               Policy: Reschedule or cancel at least{" "}
-              <span className="font-semibold text-[#1c1917]">
+              <span className="font-semibold text-[#241419]">
                 {business.cancellationWindowHours} hours
               </span>{" "}
               before your appointment for a deposit refund.{" "}
@@ -276,7 +282,7 @@ export function ManageBookingClient(props: ManageProps) {
                     setShowReschedule((v) => !v);
                     setShowCancelConfirm(false);
                   }}
-                  className="rounded-md border border-[#1c1917] bg-[#fffdf9] px-4 py-2 text-sm font-medium text-[#1c1917] transition hover:bg-[#f2ece1]"
+                  className="rounded-sm border border-[#241419] bg-[#ffffff] px-4 py-2 text-sm font-medium text-[#241419] transition hover:bg-[#f4efe8]"
                 >
                   {showReschedule ? "Close reschedule" : "Reschedule appointment"}
                 </button>
@@ -288,7 +294,7 @@ export function ManageBookingClient(props: ManageProps) {
                   setShowCancelConfirm((v) => !v);
                   setShowReschedule(false);
                 }}
-                className="rounded-md border border-[#a84225] bg-[#fffdf9] px-4 py-2 text-sm font-medium text-[#a84225] transition hover:bg-[#a84225]/10"
+                className="rounded-sm border border-[#5c1a24] bg-[#ffffff] px-4 py-2 text-sm font-medium text-[#5c1a24] transition hover:bg-[#5c1a24]/10"
               >
                 {showCancelConfirm ? "Keep appointment" : "Cancel appointment"}
               </button>
@@ -297,12 +303,14 @@ export function ManageBookingClient(props: ManageProps) {
             {showReschedule && (
               <form
                 onSubmit={handleReschedule}
-                className="mt-5 rounded-md border border-[#ddd5c7] bg-[#faf6ef] p-4"
+                className="mt-5 rounded-sm border border-[#e2d7cf] bg-[#fbf9f6] p-4"
               >
-                <h2 className="text-sm font-semibold">Choose a new time</h2>
+                <h2 className="text-sm font-semibold text-[#241419]">
+                  Choose a new time
+                </h2>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-medium text-[#57534e]">
+                    <label className="block text-xs font-medium text-[#6f5f63]">
                       Date
                     </label>
                     <input
@@ -310,17 +318,17 @@ export function ManageBookingClient(props: ManageProps) {
                       min={props.todayDate}
                       value={newDate}
                       onChange={(e) => setNewDate(e.target.value)}
-                      className="mt-1 w-full rounded border border-[#ddd5c7] bg-[#fffdf9] px-3 py-2 font-mono-num text-xs"
+                      className="mt-1 w-full rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 font-mono-num text-xs text-[#241419]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#57534e]">
+                    <label className="block text-xs font-medium text-[#6f5f63]">
                       Staff
                     </label>
                     <select
                       value={newStaffId}
                       onChange={(e) => setNewStaffId(e.target.value)}
-                      className="mt-1 w-full rounded border border-[#ddd5c7] bg-[#fffdf9] px-3 py-2 text-xs"
+                      className="mt-1 w-full rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-xs text-[#241419]"
                     >
                       <option value="any">First available</option>
                       {allStaff.map((s) => (
@@ -334,9 +342,9 @@ export function ManageBookingClient(props: ManageProps) {
 
                 <div className="mt-3">
                   {loadingSlots ? (
-                    <p className="text-xs text-[#57534e]">Loading open slots...</p>
+                    <p className="text-xs text-[#6f5f63]">Loading open slots...</p>
                   ) : slots.length === 0 ? (
-                    <p className="text-xs text-[#57534e]">
+                    <p className="text-xs text-[#6f5f63]">
                       No openings on that day. Try another date.
                     </p>
                   ) : (
@@ -346,10 +354,10 @@ export function ManageBookingClient(props: ManageProps) {
                           key={s.startAt}
                           type="button"
                           onClick={() => setPickedSlot(s.startAt)}
-                          className={`rounded border px-2 py-1.5 font-mono-num text-xs ${
+                          className={`rounded-[2px] border px-2 py-1.5 font-mono-num text-xs ${
                             pickedSlot === s.startAt
-                              ? "border-[#a84225] bg-[#a84225] text-[#fffdf9]"
-                              : "border-[#ddd5c7] bg-[#fffdf9]"
+                              ? "border-[#5c1a24] bg-[#5c1a24] text-[#fbf9f6]"
+                              : "border-[#e2d7cf] bg-[#ffffff] text-[#241419] hover:border-[#5c1a24]"
                           }`}
                         >
                           {s.localTimeLabel}
@@ -362,7 +370,7 @@ export function ManageBookingClient(props: ManageProps) {
                 <button
                   type="submit"
                   disabled={!pickedSlot || actionLoading}
-                  className="mt-4 rounded-md bg-[#1c1917] px-4 py-2 text-xs font-semibold text-[#faf6ef] disabled:opacity-50"
+                  className="mt-4 rounded-sm bg-[#5c1a24] px-4 py-2 text-xs font-semibold text-[#fbf9f6] transition hover:bg-[#47131c] disabled:opacity-50"
                 >
                   {actionLoading ? "Saving..." : "Confirm new time"}
                 </button>
@@ -370,13 +378,13 @@ export function ManageBookingClient(props: ManageProps) {
             )}
 
             {showCancelConfirm && (
-              <div className="mt-5 rounded-md border border-[#a84225]/30 bg-[#a84225]/5 p-4">
-                <p className="text-sm font-semibold text-[#1c1917]">
+              <div className="mt-5 rounded-sm border border-[#5c1a24]/30 bg-[#5c1a24]/5 p-4">
+                <p className="text-sm font-semibold text-[#241419]">
                   {props.eligibleForRefund
                     ? `Cancel appointment & refund ${formatMoney(booking.depositCents, business.currency)} (${booking.paymentProvider === "DEMO" ? "Demo mode" : "Stripe"})`
                     : `Cancel appointment & forfeit ${formatMoney(booking.depositCents, business.currency)} deposit`}
                 </p>
-                <p className="mt-1 text-xs text-[#57534e]">
+                <p className="mt-1 text-xs text-[#6f5f63]">
                   {props.eligibleForRefund
                     ? "Your time slot will reopen for other customers and your demo deposit will be marked refunded."
                     : `Because this is inside the ${business.cancellationWindowHours}-hour window, the deposit isn't refunded.`}
@@ -386,14 +394,14 @@ export function ManageBookingClient(props: ManageProps) {
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
                   placeholder="Optional reason for cancelling"
-                  className="mt-3 w-full rounded border border-[#ddd5c7] bg-[#fffdf9] px-3 py-2 text-xs"
+                  className="mt-3 w-full rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-xs text-[#241419]"
                 />
                 <div className="mt-3 flex gap-2">
                   <button
                     type="button"
                     disabled={actionLoading}
                     onClick={handleCancel}
-                    className="rounded-md bg-[#a84225] px-4 py-2 text-xs font-semibold text-[#fffdf9] transition hover:bg-[#8c351d] disabled:opacity-50"
+                    className="rounded-sm bg-[#5c1a24] px-4 py-2 text-xs font-semibold text-[#fbf9f6] transition hover:bg-[#47131c] disabled:opacity-50"
                   >
                     {actionLoading ? "Cancelling..." : "Confirm cancellation"}
                   </button>
@@ -404,29 +412,29 @@ export function ManageBookingClient(props: ManageProps) {
         )}
 
         {booking.status === "CANCELLED" && booking.cancellationReason && (
-          <p className="mt-5 border-t border-[#ddd5c7] pt-4 text-xs text-[#57534e]">
+          <p className="mt-5 border-t border-[#e2d7cf] pt-4 text-xs text-[#6f5f63]">
             Cancellation reason: {booking.cancellationReason}
           </p>
         )}
       </div>
 
-      <div className="rounded-lg border border-[#ddd5c7] bg-[#fffdf9] p-6">
-        <h2 className="font-display text-lg font-semibold">
+      <div className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] p-6">
+        <h2 className="font-display text-lg font-bold tracking-tight text-[#241419]">
           Scheduled email reminders (Demo stub)
         </h2>
-        <div className="mt-3 divide-y divide-[#eee7db] text-xs">
+        <div className="mt-3 divide-y divide-[#e2d7cf] text-xs">
           {reminders.map((r) => (
             <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
               <div>
-                <span className="font-mono-num font-medium text-[#1c1917]">{r.type}</span>
-                <p className="text-[#57534e]">
+                <span className="font-mono-num font-medium text-[#241419]">{r.type}</span>
+                <p className="text-[#6f5f63]">
                   {r.deliveryNote ||
                     `Scheduled for ${DateTime.fromISO(r.scheduledForIso, {
                       zone: business.timezone,
                     }).toFormat("MMM d, h:mm a")}`}
                 </p>
               </div>
-              <span className="rounded border border-[#ddd5c7] bg-[#f2ece1] px-2 py-0.5 font-mono-num text-[11px] uppercase">
+              <span className="rounded-[2px] border border-[#e2d7cf] bg-[#f4efe8] px-2 py-0.5 font-mono-num text-[11px] uppercase text-[#6f5f63]">
                 {r.status}
               </span>
             </div>
@@ -434,8 +442,8 @@ export function ManageBookingClient(props: ManageProps) {
         </div>
       </div>
 
-      <div className="text-center text-xs text-[#57534e]">
-        <Link href={`/b/${business.slug}`} className="underline hover:text-[#1c1917]">
+      <div className="text-center text-xs text-[#6f5f63]">
+        <Link href={`/b/${business.slug}`} className="underline hover:text-[#241419]">
           Back to {business.name} booking page
         </Link>
       </div>

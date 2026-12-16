@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="Slotwise logo" width="64" height="64" />
+
 # Slotwise
 
 Slotwise is an online appointment booking and deposit management app for local service businesses like barbershops, clinics, studios, and repair shops. Customers pick a service, choose a staff member or first available opening, hold their slot with a deposit, and reschedule or cancel from a private manage link. Business owners manage staff schedules, breaks, days off, services, no-shows, and deposits from one dashboard.

@@ -21,11 +21,11 @@ export default async function DashboardStaffPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#a84225]">
+      <div className="border-b border-[#e2d7cf] pb-5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5c1a24]">
           Team &amp; Schedules
         </p>
-        <h1 className="font-display mt-1 text-3xl font-semibold">
+        <h1 className="font-display mt-1 text-3xl font-extrabold tracking-tight text-[#241419]">
           Staff hours, breaks &amp; days off
         </h1>
       </div>
