@@ -130,14 +130,14 @@ export function ServicesManagerClient({
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-      <div className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] lg:col-span-7">
-        <div className="border-b border-[#e2d7cf] px-6 py-4">
-          <h2 className="font-display text-xl font-bold tracking-tight text-[#241419]">
+      <div className="rounded-[3px] border border-line bg-surface lg:col-span-7">
+        <div className="border-b border-line px-6 py-4">
+          <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
             Current services
           </h2>
         </div>
 
-        <div className="divide-y divide-[#e2d7cf]">
+        <div className="divide-y divide-line">
           {initialServices.map((service) => {
             const isActive = optimisticActive[service.id] ?? service.isActive;
             const anim = toggleAnim[service.id];
@@ -148,17 +148,17 @@ export function ServicesManagerClient({
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <p className="font-semibold text-[#241419]">{service.name}</p>
+                    <p className="font-semibold text-ink">{service.name}</p>
                     {!isActive && (
-                      <span className="rounded-[2px] border border-[#e2d7cf] bg-[#f4efe8] px-1.5 py-0.5 text-[11px] text-[#6f5f63]">
+                      <span className="rounded-[3px] border border-line bg-surface-2 px-1.5 py-0.5 text-[11px] text-ink-2">
                         Hidden
                       </span>
                     )}
                   </div>
                   {service.description && (
-                    <p className="mt-0.5 text-xs text-[#6f5f63]">{service.description}</p>
+                    <p className="mt-0.5 text-xs text-ink-2">{service.description}</p>
                   )}
-                  <p className="mt-1 font-mono-num text-xs text-[#6f5f63]">
+                  <p className="mt-1 font-mono-num text-xs text-ink-2">
                     {formatDuration(service.durationMinutes)} ·{" "}
                     {formatMoney(service.priceCents, currency)} total ·{" "}
                     {formatMoney(service.depositCents, currency)} deposit
@@ -166,7 +166,7 @@ export function ServicesManagerClient({
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <span className="w-11 text-right font-mono-num text-[11px] font-medium text-[#6f5f63]">
+                  <span className="w-11 text-right font-mono-num text-[11px] font-medium text-ink-2">
                     {isActive ? "Visible" : "Hidden"}
                   </span>
                   <button
@@ -175,16 +175,16 @@ export function ServicesManagerClient({
                     aria-checked={isActive}
                     aria-label={`Service visible on booking page for ${service.name}`}
                     onClick={() => handleToggle(service)}
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border p-[2px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c1a24] ${
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border p-[2px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${
                       isActive
-                        ? "border-[#5c1a24] bg-[#5c1a24]"
-                        : "border-[#e2d7cf] bg-[#f4efe8] hover:border-[#241419]/30"
+                        ? "border-teal bg-teal"
+                        : "border-line bg-surface-2 hover:border-ink/30"
                     }`}
                   >
                     <span
                       aria-hidden="true"
                       className={`pointer-events-none block h-[18px] w-[18px] rounded-full ${
-                        isActive ? "bg-[#fbf9f6]" : "bg-[#6f5f63]"
+                        isActive ? "bg-paper" : "bg-ink-2"
                       } ${
                         anim === "on"
                           ? "slotwise-switch-on"
@@ -205,16 +205,16 @@ export function ServicesManagerClient({
 
       <form
         onSubmit={handleAdd}
-        className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] p-6 lg:col-span-5"
+        className="rounded-[3px] border border-line bg-surface p-6 lg:col-span-5"
       >
-        <h2 className="font-display text-xl font-bold tracking-tight text-[#241419]">
+        <h2 className="text-xl font-bold font-bold tracking-tight text-ink">
           Add a service
         </h2>
         <div className="mt-4 space-y-4">
           <div>
             <label
               htmlFor="service-name"
-              className="block text-sm font-medium text-[#241419]"
+              className="block text-sm font-medium text-ink"
             >
               Service name
             </label>
@@ -224,14 +224,14 @@ export function ServicesManagerClient({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Straight-Razor Shave"
-              className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
+              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
 
           <div>
             <label
               htmlFor="service-description"
-              className="block text-sm font-medium text-[#241419]"
+              className="block text-sm font-medium text-ink"
             >
               Description
             </label>
@@ -241,7 +241,7 @@ export function ServicesManagerClient({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Warm lather, two-pass shave, and cold towel finish."
-              className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-2 text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
+              className="mt-1 w-full rounded-[3px] border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-teal"
             />
           </div>
 
@@ -249,7 +249,7 @@ export function ServicesManagerClient({
             <div>
               <label
                 htmlFor="service-duration"
-                className="block text-xs font-medium text-[#6f5f63]"
+                className="block text-xs font-medium text-ink-2"
               >
                 Duration (min)
               </label>
@@ -261,13 +261,13 @@ export function ServicesManagerClient({
                 step={5}
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-2.5 py-2 font-mono-num text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
+                className="mt-1 w-full rounded-[3px] border border-line bg-surface px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal"
               />
             </div>
             <div>
               <label
                 htmlFor="service-price"
-                className="block text-xs font-medium text-[#6f5f63]"
+                className="block text-xs font-medium text-ink-2"
               >
                 Price ($)
               </label>
@@ -281,13 +281,13 @@ export function ServicesManagerClient({
                   setPriceDollars(e.target.value);
                   if (depositError) setDepositError(null);
                 }}
-                className="mt-1 w-full rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-2.5 py-2 font-mono-num text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none"
+                className="mt-1 w-full rounded-[3px] border border-line bg-surface px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal"
               />
             </div>
             <div>
               <label
                 htmlFor="service-deposit"
-                className="block text-xs font-medium text-[#6f5f63]"
+                className="block text-xs font-medium text-ink-2"
               >
                 Deposit ($)
               </label>
@@ -303,15 +303,15 @@ export function ServicesManagerClient({
                   setDepositDollars(e.target.value);
                   if (depositError) setDepositError(null);
                 }}
-                className={`mt-1 w-full rounded-sm border bg-[#ffffff] px-2.5 py-2 font-mono-num text-sm text-[#241419] focus:border-[#5c1a24] focus:outline-none ${
-                  depositError ? "border-[#5c1a24]" : "border-[#e2d7cf]"
+                className={`mt-1 w-full rounded-[3px] border bg-surface px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal ${
+                  depositError ? "border-teal" : "border-line"
                 }`}
               />
             </div>
           </div>
 
           {depositError && (
-            <p id="service-deposit-error" className="text-xs text-[#5c1a24]">
+            <p id="service-deposit-error" className="text-xs text-accent">
               {depositError}
             </p>
           )}
@@ -319,7 +319,7 @@ export function ServicesManagerClient({
           {error && (
             <p
               role="alert"
-              className="rounded-[2px] border border-[#5c1a24]/30 bg-[#5c1a24]/10 px-3 py-2 text-xs text-[#5c1a24]"
+              className="rounded-[3px] border border-teal/30 bg-teal/10 px-3 py-2 text-xs text-accent"
             >
               {error}
             </p>
@@ -328,7 +328,7 @@ export function ServicesManagerClient({
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-sm bg-[#5c1a24] px-4 py-2.5 text-sm font-semibold text-[#fbf9f6] transition hover:bg-[#47131c] disabled:opacity-50"
+            className="w-full rounded-[3px] bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent transition hover:bg-accent-hover disabled:opacity-50"
           >
             {saving ? "Adding..." : "Add service"}
           </button>

@@ -48,12 +48,12 @@ export default async function DashboardBookingsPage({
   return (
     <div className="space-y-6">
       <BookingsScrollRestore />
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e2d7cf] pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5c1a24]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
             Bookings Ledger
           </p>
-          <h1 className="font-display mt-1 text-3xl font-extrabold tracking-tight text-[#241419]">
+          <h1 className="font-display mt-1 text-3xl tracking-tight text-ink">
             All bookings
           </h1>
         </div>
@@ -61,10 +61,10 @@ export default async function DashboardBookingsPage({
         <BookingStatusTabs tabs={STATUS_TABS} activeFilter={activeFilter} />
       </div>
 
-      <div className="overflow-x-auto rounded-sm border border-[#e2d7cf] bg-[#ffffff]">
+      <div className="overflow-x-auto rounded-[3px] border border-line bg-surface">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[#e2d7cf] bg-[#fbf9f6] text-[11px] uppercase tracking-wider text-[#6f5f63]">
+            <tr className="border-b border-line bg-paper text-[11px] uppercase tracking-wider text-ink-2">
               <th className="px-5 py-3 font-semibold">When</th>
               <th className="px-5 py-3 font-semibold">Customer</th>
               <th className="px-5 py-3 font-semibold">Service</th>
@@ -74,10 +74,10 @@ export default async function DashboardBookingsPage({
               <th className="px-5 py-3 text-right font-semibold">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e2d7cf]">
+          <tbody className="divide-y divide-line">
             {bookings.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-5 py-8 text-center text-[#6f5f63]">
+                <td colSpan={7} className="px-5 py-8 text-center text-ink-2">
                   {activeFilter === "ALL" ? (
                     <div className="space-y-2">
                       <p>No bookings yet.</p>
@@ -85,7 +85,7 @@ export default async function DashboardBookingsPage({
                         Share your booking page to receive your first appointment:{" "}
                         <Link
                           href={`/b/${business.slug}`}
-                          className="font-medium text-[#5c1a24] underline hover:text-[#47131c]"
+                          className="font-medium text-accent underline hover:text-teal"
                         >
                           Open /b/{business.slug}
                         </Link>
@@ -95,7 +95,7 @@ export default async function DashboardBookingsPage({
                     <div className="space-y-2">
                       <p>
                         No bookings match the{" "}
-                        <span className="font-medium text-[#241419]">
+                        <span className="font-medium text-ink">
                           {STATUS_TABS.find((t) => t.key === activeFilter)?.label ??
                             activeFilter}
                         </span>{" "}
@@ -104,7 +104,7 @@ export default async function DashboardBookingsPage({
                       <p className="text-xs">
                         <Link
                           href="/dashboard/bookings"
-                          className="font-medium text-[#5c1a24] underline hover:text-[#47131c]"
+                          className="font-medium text-accent underline hover:text-teal"
                         >
                           Clear filter to show all bookings
                         </Link>
@@ -120,27 +120,27 @@ export default async function DashboardBookingsPage({
                     ? `/dashboard/bookings/${booking.id}?status=${activeFilter}`
                     : `/dashboard/bookings/${booking.id}`;
                 return (
-                  <tr key={booking.id} className="hover:bg-[#fbf9f6]">
+                  <tr key={booking.id} className="hover:bg-paper">
                     <td className="px-5 py-3.5">
-                      <p className="font-mono-num text-xs font-semibold text-[#241419]">
+                      <p className="font-mono-num text-xs font-semibold text-ink">
                         {formatDateInZone(booking.startAt, business.timezone)}
                       </p>
-                      <p className="font-mono-num text-xs text-[#6f5f63]">
+                      <p className="font-mono-num text-xs text-ink-2">
                         {formatTimeInZone(booking.startAt, business.timezone)}
                       </p>
                     </td>
                     <td className="px-5 py-3.5">
-                      <p className="font-medium text-[#241419]">{booking.customerName}</p>
-                      <p className="text-xs text-[#6f5f63]">{booking.customerEmail}</p>
+                      <p className="font-medium text-ink">{booking.customerName}</p>
+                      <p className="text-xs text-ink-2">{booking.customerEmail}</p>
                     </td>
-                    <td className="px-5 py-3.5 text-[#241419]">{booking.service.name}</td>
-                    <td className="px-5 py-3.5 text-[#241419]">{booking.staff.name}</td>
+                    <td className="px-5 py-3.5 text-ink">{booking.service.name}</td>
+                    <td className="px-5 py-3.5 text-ink">{booking.staff.name}</td>
                     <td className="px-5 py-3.5">
                       <BookingStatusBadge status={booking.status} />
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex flex-col items-start gap-1">
-                        <span className="font-mono-num text-xs font-medium text-[#241419]">
+                        <span className="font-mono-num text-xs font-medium text-ink">
                           {formatMoney(booking.depositCents, business.currency)}
                         </span>
                         <DepositStatusBadge status={booking.depositStatus} />
@@ -149,7 +149,7 @@ export default async function DashboardBookingsPage({
                     <td className="px-5 py-3.5 text-right">
                       <BookingOpenLink
                         href={detailHref}
-                        className="rounded-[2px] border border-[#e2d7cf] bg-[#ffffff] px-2.5 py-1 text-xs font-medium text-[#241419] transition hover:bg-[#f4efe8]"
+                        className="rounded-[3px] border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink transition hover:bg-surface-2"
                       >
                         Open
                       </BookingOpenLink>

@@ -33,11 +33,13 @@ export function ReminderRunnerButton({
 
   const buttonClass =
     variant === "dark"
-      ? "rounded-sm border border-[#fbf9f6] bg-[#fbf9f6] px-3.5 py-1.5 text-xs font-semibold text-[#241419] transition hover:bg-[#f4efe8] disabled:opacity-50"
-      : "rounded-sm border border-[#241419] bg-[#ffffff] px-3.5 py-1.5 text-xs font-medium text-[#241419] transition hover:bg-[#f4efe8] disabled:opacity-50";
+      ? "rounded-[3px] border border-on-teal/35 bg-teal-mid px-4 py-2 text-xs font-semibold text-on-teal transition hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-teal disabled:opacity-50"
+      : "rounded-[3px] border border-ink bg-surface px-4 py-2 text-xs font-medium text-ink transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50";
 
   const resultClass =
-    variant === "dark" ? "text-xs text-[#f4efe8]" : "text-xs text-[#6f5f63]";
+    variant === "dark"
+      ? "font-mono-num text-xs text-on-teal/90"
+      : "font-mono-num text-xs text-ink-2";
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -49,7 +51,11 @@ export function ReminderRunnerButton({
       >
         {running ? "Running..." : "Run due reminders (Demo stub)"}
       </button>
-      {result && <span className={resultClass}>{result}</span>}
+      {result && (
+        <span role="status" className={resultClass}>
+          {result}
+        </span>
+      )}
     </div>
   );
 }

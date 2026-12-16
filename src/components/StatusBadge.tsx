@@ -1,9 +1,9 @@
 export function BookingStatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    CONFIRMED: "border-[#2e5e4e]/35 bg-[#2e5e4e]/10 text-[#2e5e4e]",
-    COMPLETED: "border-[#241419]/20 bg-[#f4efe8] text-[#241419]",
-    CANCELLED: "border-[#5c1a24]/30 bg-[#5c1a24]/10 text-[#5c1a24]",
-    NO_SHOW: "border-[#b08a3c]/50 bg-[#b08a3c]/15 text-[#7a5b1b]",
+    CONFIRMED: "border-success/35 bg-success/10 text-success",
+    COMPLETED: "border-ink/20 bg-surface-2 text-ink",
+    CANCELLED: "border-danger/35 bg-danger/10 text-danger",
+    NO_SHOW: "border-warning/40 bg-warning/12 text-warning",
   };
 
   const labels: Record<string, string> = {
@@ -15,8 +15,8 @@ export function BookingStatusBadge({ status }: { status: string }) {
 
   return (
     <span
-      className={`inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-[11px] font-medium leading-none ${
-        styles[status] ?? "border-[#e2d7cf] bg-[#f4efe8] text-[#6f5f63]"
+      className={`inline-flex items-center rounded-full border whitespace-nowrap px-2.5 py-0.5 font-mono-num text-[11px] font-medium leading-none ${
+        styles[status] ?? "border-line bg-surface-2 text-ink-2"
       }`}
     >
       {labels[status] ?? status}
@@ -39,14 +39,14 @@ export function DepositStatusBadge({ status }: { status: string }) {
   const isForfeited = status.startsWith("FORFEITED");
 
   const cls = isHeld
-    ? "border-[#2e5e4e]/35 bg-[#2e5e4e]/10 text-[#2e5e4e]"
+    ? "border-success/35 bg-success/10 text-success"
     : isForfeited
-      ? "border-[#b08a3c]/50 bg-[#b08a3c]/15 text-[#7a5b1b]"
-      : "border-[#e2d7cf] bg-[#f4efe8] text-[#6f5f63]";
+      ? "border-warning/40 bg-warning/12 text-warning"
+      : "border-line bg-surface-2 text-ink-2";
 
   return (
     <span
-      className={`inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-[11px] font-medium leading-none ${cls}`}
+      className={`inline-flex items-center rounded-full border whitespace-nowrap px-2.5 py-0.5 font-mono-num text-[11px] font-medium leading-none ${cls}`}
     >
       {labels[status] ?? status}
     </span>

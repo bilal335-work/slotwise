@@ -49,84 +49,120 @@ export function DashboardShell({
     router.refresh();
   }
 
+  const navLink = (item: (typeof NAV_ITEMS)[number]) => {
+    const Icon = item.icon;
+    const active =
+      item.href === "/dashboard"
+        ? pathname === "/dashboard"
+        : pathname.startsWith(item.href);
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        className={`flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-[3px] px-3 py-2 text-sm transition-colors duration-150 ${
+          active
+            ? "bg-on-teal font-bold text-teal"
+            : "font-medium text-on-teal/75 hover:bg-teal-mid hover:text-on-teal"
+        }`}
+      >
+        <Icon className={`h-4 w-4 shrink-0 ${active ? "text-accent" : ""}`} aria-hidden="true" />
+        {item.label}
+        {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />}
+      </Link>
+    );
+  };
+
   return (
-    <div className="min-h-screen bg-[#fbf9f6] text-[#241419]">
-      {isDemo && (
-        <div className="border-b border-[#e2d7cf] bg-[#f4efe8] px-4 py-2 text-center text-xs text-[#6f5f63] sm:px-6">
-          <span className="font-semibold text-[#5c1a24]">Fictional Demo Account</span>
-          {" · "}
-          Numbers below come directly from stored sample and test bookings in SQLite.{" "}
-          {paymentModeLabel} is active.
-        </div>
-      )}
+    <div className="min-h-screen bg-paper text-ink lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
 
-      <header className="border-b border-[#e2d7cf] bg-[#ffffff]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <Link href="/dashboard" className="flex items-center gap-2.5">
-              <Logo size={24} />
-              <span className="font-display text-lg font-extrabold tracking-tight text-[#241419]">
-                Slotwise
-              </span>
-            </Link>
-            <span className="hidden h-5 w-[1px] bg-[#e2d7cf] sm:inline-block" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-semibold text-[#241419]">{businessName}</p>
-              <p className="font-mono-num text-[11px] text-[#6f5f63]">
-                {timezone} · {paymentModeLabel}
-              </p>
-            </div>
+      {/* Diary spine: deep teal rail on desktop, top bar on mobile. */}
+      <aside className="bg-teal text-on-teal lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+        <div className="time-ruler-dark flex items-center justify-between gap-3 px-4 py-4 pr-6 sm:px-5 lg:block lg:px-5 lg:pr-8">
+          <Link href="/dashboard" className="flex items-center gap-2.5">
+            <Logo size={26} />
+            <span className="font-display text-xl tracking-tight">Slotwise</span>
+          </Link>
+          <div className="text-right lg:mt-5 lg:text-left">
+            <p className="text-sm font-semibold leading-tight">{businessName}</p>
+            <p className="font-mono-num mt-0.5 text-[11px] text-on-teal/70">
+              {timezone}
+            </p>
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 text-xs">
-            <span className="hidden text-[#6f5f63] md:inline">
-              Signed in as {ownerName}
-            </span>
+        <nav
+          aria-label="Dashboard"
+          className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:px-3 lg:pb-0"
+        >
+          {NAV_ITEMS.map(navLink)}
+        </nav>
+
+        <div className="mt-auto hidden px-5 pb-5 pt-6 lg:block">
+          <p className="font-mono-num text-[11px] uppercase tracking-[0.14em] text-on-teal/60">
+            {paymentModeLabel}
+          </p>
+          <p className="mt-1 truncate text-xs text-on-teal/75">
+            Signed in as {ownerName}
+          </p>
+          <div className="mt-3 flex flex-col gap-1.5">
             <Link
               href={`/b/${businessSlug}`}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-1.5 font-medium text-[#241419] transition hover:bg-[#f4efe8]"
+              className="inline-flex items-center gap-1.5 rounded-[3px] border border-on-teal/30 px-3 py-2 text-xs font-semibold text-on-teal transition-colors duration-150 hover:bg-teal-mid"
             >
               Public booking page
-              <ExternalLink className="h-3.5 w-3.5" />
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-[#e2d7cf] px-3 py-1.5 font-medium text-[#6f5f63] transition hover:bg-[#f4efe8] hover:text-[#241419]"
+              className="inline-flex items-center gap-1.5 rounded-[3px] px-3 py-2 text-left text-xs font-medium text-on-teal/75 transition-colors duration-150 hover:bg-teal-mid hover:text-on-teal"
             >
-              <LogOut className="h-3.5 w-3.5" />
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Sign out
             </button>
           </div>
         </div>
 
-        <nav className="mx-auto flex max-w-7xl gap-5 overflow-x-auto border-t border-[#e2d7cf] px-4 sm:gap-7 sm:px-6">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active =
-              item.href === "/dashboard"
-                ? pathname === "/dashboard"
-                : pathname.startsWith(item.href);
+        <div className="flex items-center justify-between gap-2 border-t border-on-teal/15 px-4 py-2.5 lg:hidden">
+          <span className="truncate text-xs text-on-teal/75">
+            {ownerName} · {paymentModeLabel}
+          </span>
+          <span className="flex shrink-0 items-center gap-1.5">
+            <Link
+              href={`/b/${businessSlug}`}
+              className="inline-flex items-center gap-1 rounded-[3px] border border-on-teal/30 px-2.5 py-1.5 text-xs font-semibold"
+            >
+              Booking page
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1 rounded-[3px] px-2.5 py-1.5 text-xs font-medium text-on-teal/80"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              Sign out
+            </button>
+          </span>
+        </div>
+      </aside>
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`inline-flex shrink-0 items-center gap-2 border-b-2 py-2.5 text-sm transition ${
-                  active
-                    ? "border-[#5c1a24] font-semibold text-[#241419]"
-                    : "border-transparent font-medium text-[#6f5f63] hover:text-[#241419]"
-                }`}
-              >
-                <Icon className={`h-4 w-4 ${active ? "text-[#5c1a24]" : ""}`} />
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">{children}</main>
+      <div className="min-w-0">
+        {isDemo && (
+          <div className="border-b border-line bg-surface-2 px-4 py-2 text-xs text-ink-2 sm:px-6">
+            <span className="font-bold text-ink">Fictional demo account.</span>{" "}
+            Numbers come from stored sample and test bookings in SQLite.{" "}
+            {paymentModeLabel} is active, no real card is charged.
+          </div>
+        )}
+        <main id="main" className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }

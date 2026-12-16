@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { todayDateInZone } from "@/lib/format";
 import { ManageBookingClient } from "@/components/ManageBookingClient";
+import { Logo } from "@/components/Logo";
 
 export const dynamic = "force-dynamic";
 
@@ -40,8 +42,28 @@ export default async function ManageBookingPage({
     booking.status === "CONFIRMED" && booking.startAt.getTime() > now.getTime();
 
   return (
-    <div className="min-h-screen bg-[#fbf9f6] px-4 py-10 text-[#241419] sm:px-6">
-      <div className="mx-auto max-w-2xl">
+    <div className="min-h-screen bg-paper text-ink">
+      <header className="border-b border-line bg-surface">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-[3px] text-xs text-ink-2 transition hover:text-ink"
+          >
+            <Logo size={18} />
+            <span className="font-mono-num uppercase tracking-[0.12em]">
+              Slotwise
+            </span>
+          </Link>
+          <Link
+            href={`/b/${booking.business.slug}`}
+            className="font-mono-num text-xs font-medium text-ink underline hover:text-accent"
+          >
+            {booking.business.name}
+          </Link>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <ManageBookingClient
           manageToken={token}
           booking={{
@@ -98,7 +120,7 @@ export default async function ManageBookingPage({
           eligibleForRefund={eligibleForRefund}
           canModifyOnline={canModifyOnline}
         />
-      </div>
+      </main>
     </div>
   );
 }

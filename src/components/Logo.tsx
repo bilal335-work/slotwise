@@ -15,16 +15,16 @@ export function Logo({
       aria-hidden="true"
       className={className}
     >
-      <rect width="32" height="32" rx="2" fill="#5c1a24" />
-      <rect x="6" y="6" width="4" height="4" fill="#fbf9f6" />
-      <rect x="14" y="6" width="4" height="4" fill="#fbf9f6" />
-      <rect x="22" y="6" width="4" height="4" fill="#fbf9f6" />
-      <rect x="6" y="14" width="4" height="4" fill="#fbf9f6" />
-      <rect x="14" y="14" width="4" height="4" fill="#fbf9f6" />
-      <rect x="6" y="22" width="4" height="4" fill="#fbf9f6" />
-      <rect x="14" y="22" width="4" height="4" fill="#fbf9f6" />
-      <rect x="22" y="22" width="4" height="4" fill="#fbf9f6" />
-      <rect x="21" y="13" width="6" height="6" fill="#b08a3c" />
+      <rect width="32" height="32" rx="3" fill="var(--teal)" />
+      <rect x="6" y="6" width="4" height="4" fill="var(--on-teal)" />
+      <rect x="14" y="6" width="4" height="4" fill="var(--on-teal)" />
+      <rect x="22" y="6" width="4" height="4" fill="var(--on-teal)" />
+      <rect x="6" y="14" width="4" height="4" fill="var(--on-teal)" />
+      <rect x="14" y="14" width="4" height="4" fill="var(--on-teal)" />
+      <rect x="6" y="22" width="4" height="4" fill="var(--on-teal)" />
+      <rect x="14" y="22" width="4" height="4" fill="var(--on-teal)" />
+      <rect x="22" y="22" width="4" height="4" fill="var(--on-teal)" />
+      <rect x="21" y="13" width="6" height="6" fill="var(--accent)" />
     </svg>
   );
 }

@@ -14,13 +14,13 @@ const DEFAULT_DEMO_STAFF = [
   "Devon Patel",
 ];
 
-const TIME_COLUMNS = ["9:00", "10:00", "11:00", "12:00", "1:00"];
+const TIME_COLUMNS = ["09:00", "10:00", "11:00", "12:00", "13:00"];
 
 interface CellSpec {
   baseStatus: "Booked" | "Open";
   primaryCheck: string;
   secondaryCheck: string;
-  tone: "oxblood" | "brass" | "open";
+  tone: "booked" | "check" | "open";
 }
 
 function buildDemoRows(
@@ -36,19 +36,19 @@ function buildDemoRows(
         baseStatus: "Booked",
         primaryCheck: "Deposit held",
         secondaryCheck: "Locked, no double booking",
-        tone: "oxblood",
+        tone: "booked",
       },
       {
         baseStatus: "Open",
         primaryCheck: `Buffer ${bufferMinutes}m`,
         secondaryCheck: "Slot open",
-        tone: "brass",
+        tone: "check",
       },
       {
         baseStatus: "Booked",
         primaryCheck: "Reminder 24h",
         secondaryCheck: "Reminder 2h queued",
-        tone: "oxblood",
+        tone: "booked",
       },
       {
         baseStatus: "Open",
@@ -60,7 +60,7 @@ function buildDemoRows(
         baseStatus: "Booked",
         primaryCheck: `${cancellationWindowHours}h refund cutoff`,
         secondaryCheck: "Deposit held",
-        tone: "oxblood",
+        tone: "booked",
       },
     ],
     [
@@ -68,25 +68,25 @@ function buildDemoRows(
         baseStatus: "Open",
         primaryCheck: `Buffer ${bufferMinutes}m`,
         secondaryCheck: "Open to book",
-        tone: "brass",
+        tone: "check",
       },
       {
         baseStatus: "Booked",
         primaryCheck: "Locked, no double booking",
         secondaryCheck: "Deposit held",
-        tone: "oxblood",
+        tone: "booked",
       },
       {
         baseStatus: "Booked",
         primaryCheck: "Reminder 24h",
         secondaryCheck: "Manage link active",
-        tone: "oxblood",
+        tone: "booked",
       },
       {
         baseStatus: "Open",
         primaryCheck: "Reminder 2h rule",
         secondaryCheck: "Open to book",
-        tone: "brass",
+        tone: "check",
       },
       {
         baseStatus: "Open",
@@ -100,7 +100,7 @@ function buildDemoRows(
         baseStatus: "Booked",
         primaryCheck: "Reminder 24h",
         secondaryCheck: "Deposit held",
-        tone: "oxblood",
+        tone: "booked",
       },
       {
         baseStatus: "Open",
@@ -112,19 +112,19 @@ function buildDemoRows(
         baseStatus: "Open",
         primaryCheck: `Buffer ${bufferMinutes}m`,
         secondaryCheck: "Open to book",
-        tone: "brass",
+        tone: "check",
       },
       {
         baseStatus: "Booked",
         primaryCheck: "Locked, no double booking",
         secondaryCheck: "Reminder 2h queued",
-        tone: "oxblood",
+        tone: "booked",
       },
       {
         baseStatus: "Booked",
         primaryCheck: `${cancellationWindowHours}h cancel rule`,
         secondaryCheck: "Deposit held",
-        tone: "oxblood",
+        tone: "booked",
       },
     ],
   ];
@@ -166,45 +166,54 @@ export function BookingSpotlight({
   return (
     <section
       aria-labelledby="spotlight-heading"
-      className="mt-12 grid gap-8 border-b border-[#e2d7cf] pb-12 lg:grid-cols-12 lg:items-start"
+      className="mt-16 grid gap-8 border-b border-line pb-16 lg:grid-cols-12 lg:items-start"
     >
       <div className="lg:col-span-4">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5c1a24]">
-          Under the calendar (Demo)
-        </p>
+        <div className="flex items-center gap-2">
+          <span className="h-[1px] w-6 bg-accent" aria-hidden="true" />
+          <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.14em] text-ink-2">
+            Under the calendar (Demo)
+          </p>
+        </div>
         <h2
           id="spotlight-heading"
-          className="font-display mt-2 text-2xl font-bold tracking-tight text-[#241419]"
+          className="font-display mt-3 text-2xl leading-[1.15] text-ink sm:text-3xl"
         >
-          Plain booking grid on top, shop rules underneath
+          Quiet ledger on top, shop rules underneath
         </h2>
-        <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#6f5f63]">
+        <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-ink-2">
           Customers see a straightforward list of open and booked times. Underneath each
           cell, Slotwise checks staff breaks and buffers, holds deposits, schedules
           reminders, and locks minutes in the database so two people cannot book the same
           slot.
         </p>
-        <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#6f5f63]">
-          Move your cursor across the demo schedule to inspect what is checked, or use the
-          button to show every annotation at once.
+        <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-ink-2">
+          Move your cursor across the demo diary to inspect what is checked, or use the
+          toggle to show every annotation at once.
         </p>
       </div>
 
       <div className="slotwise-spotlight-shell min-w-0 lg:col-span-8">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono-num text-[11px] uppercase tracking-[0.12em] text-[#6f5f63]">
+          <span className="font-mono-num text-[11px] uppercase tracking-[0.12em] text-ink-2">
             Fictional demo schedule ledger
           </span>
           <button
             type="button"
             aria-pressed={revealed}
             onClick={() => setRevealed((v) => !v)}
-            className={`slotwise-spotlight-toggle rounded-sm border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c1a24] ${
+            className={`slotwise-spotlight-toggle inline-flex items-center gap-2 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               revealed
-                ? "border-[#5c1a24] bg-[#5c1a24] text-[#fbf9f6]"
-                : "border-[#241419] bg-[#ffffff] text-[#241419] hover:bg-[#f4efe8]"
+                ? "border-teal bg-teal text-on-teal"
+                : "border-ink bg-surface text-ink hover:bg-surface-2"
             }`}
           >
+            <span
+              aria-hidden="true"
+              className={`h-1.5 w-1.5 rounded-full ${
+                revealed ? "bg-accent" : "bg-ink-2"
+              }`}
+            />
             {revealed ? "Hide the checks" : "Reveal what Slotwise checks"}
           </button>
         </div>
@@ -215,7 +224,7 @@ export function BookingSpotlight({
           data-revealed={revealed ? "true" : "false"}
           data-pointer={pointerActive ? "active" : "idle"}
           onPointerLeave={handlePointerLeave}
-          className="slotwise-spotlight-panel rounded-sm border border-[#e2d7cf] bg-[#ffffff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c1a24]"
+          className="slotwise-spotlight-panel overflow-hidden rounded-[6px] border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <div className="overflow-x-auto">
             <div
@@ -223,27 +232,31 @@ export function BookingSpotlight({
               className="relative min-w-[600px]"
             >
               {/* Base flat ledger grid */}
-              <div className="grid grid-cols-[132px_repeat(5,minmax(92px,1fr))] divide-x divide-[#e2d7cf] border-b border-[#e2d7cf] bg-[#fbf9f6]">
-                <div className="px-3 py-2.5 font-mono-num text-[11px] font-semibold uppercase tracking-wider text-[#6f5f63]">
+              <div className="grid grid-cols-[140px_repeat(5,minmax(92px,1fr))] divide-x divide-line border-b border-line bg-paper">
+                <div className="px-3 py-2.5 font-mono-num text-[11px] font-medium uppercase tracking-wider text-ink-2">
                   Staff (Demo)
                 </div>
                 {TIME_COLUMNS.map((time) => (
                   <div
                     key={time}
-                    className="px-2.5 py-2.5 font-mono-num text-xs font-semibold text-[#241419]"
+                    className="relative px-2.5 py-2.5 font-mono-num text-xs font-medium text-ink"
                   >
+                    <span
+                      className="absolute left-0 top-0 h-1.5 w-[1px] bg-ink-2/50"
+                      aria-hidden="true"
+                    />
                     {time}
                   </div>
                 ))}
               </div>
 
-              <div className="divide-y divide-[#e2d7cf]">
+              <div className="divide-y divide-line">
                 {rows.map((row) => (
                   <div
                     key={row.staffName}
-                    className="grid h-[70px] grid-cols-[132px_repeat(5,minmax(92px,1fr))] divide-x divide-[#e2d7cf]"
+                    className="grid h-[72px] grid-cols-[140px_repeat(5,minmax(92px,1fr))] divide-x divide-line"
                   >
-                    <div className="flex items-center px-3 py-2 text-xs font-medium text-[#241419]">
+                    <div className="flex items-center px-3 py-2 text-xs font-medium text-ink">
                       <span className="truncate">{row.staffName}</span>
                     </div>
                     {row.cells.map((cell, idx) => (
@@ -251,8 +264,8 @@ export function BookingSpotlight({
                         key={`${row.staffName}-${idx}`}
                         className={`flex flex-col justify-center px-2.5 py-2 ${
                           cell.baseStatus === "Booked"
-                            ? "bg-[#f4efe8]/70 text-[#6f5f63]"
-                            : "bg-[#ffffff] text-[#6f5f63]"
+                            ? "bg-surface-2/70 text-ink-2"
+                            : "bg-surface text-ink-2"
                         }`}
                       >
                         <span className="font-mono-num text-[11px] font-medium">
@@ -267,38 +280,38 @@ export function BookingSpotlight({
               {/* Spotlight overlay with identical geometry */}
               <div
                 aria-hidden="true"
-                className="slotwise-spotlight-overlay pointer-events-none absolute inset-0 bg-[#fbf9f6]"
+                className="slotwise-spotlight-overlay pointer-events-none absolute inset-0 bg-paper"
               >
-                <div className="grid grid-cols-[132px_repeat(5,minmax(92px,1fr))] divide-x divide-[#e2d7cf] border-b border-[#5c1a24]/30 bg-[#f4efe8]">
-                  <div className="px-3 py-2.5 font-mono-num text-[11px] font-semibold uppercase tracking-wider text-[#5c1a24]">
+                <div className="grid grid-cols-[140px_repeat(5,minmax(92px,1fr))] divide-x divide-teal-mid border-b border-teal-mid bg-teal text-on-teal">
+                  <div className="px-3 py-2.5 font-mono-num text-[11px] font-medium uppercase tracking-wider text-on-teal">
                     Slotwise checks
                   </div>
                   {TIME_COLUMNS.map((time) => (
                     <div
                       key={time}
-                      className="px-2.5 py-2.5 font-mono-num text-xs font-semibold text-[#5c1a24]"
+                      className="px-2.5 py-2.5 font-mono-num text-xs font-medium text-on-teal"
                     >
                       {time}
                     </div>
                   ))}
                 </div>
 
-                <div className="divide-y divide-[#e2d7cf]">
+                <div className="divide-y divide-line">
                   {rows.map((row) => (
                     <div
                       key={`${row.staffName}-overlay`}
-                      className="grid h-[70px] grid-cols-[132px_repeat(5,minmax(92px,1fr))] divide-x divide-[#e2d7cf]"
+                      className="grid h-[72px] grid-cols-[140px_repeat(5,minmax(92px,1fr))] divide-x divide-line"
                     >
-                      <div className="flex items-center bg-[#ffffff] px-3 py-2 text-xs font-semibold text-[#241419]">
+                      <div className="flex items-center bg-surface px-3 py-2 text-xs font-semibold text-ink">
                         <span className="truncate">{row.staffName}</span>
                       </div>
                       {row.cells.map((cell, idx) => {
                         const toneClasses =
-                          cell.tone === "oxblood"
-                            ? "bg-[#5c1a24]/10 border-l-2 border-l-[#5c1a24]"
-                            : cell.tone === "brass"
-                              ? "bg-[#b08a3c]/12 border-l-2 border-l-[#b08a3c]"
-                              : "bg-[#ffffff]";
+                          cell.tone === "booked"
+                            ? "bg-teal/8"
+                            : cell.tone === "check"
+                              ? "bg-surface-2"
+                              : "bg-surface";
                         return (
                           <div
                             key={`${row.staffName}-overlay-${idx}`}
@@ -306,16 +319,16 @@ export function BookingSpotlight({
                           >
                             <span
                               className={`font-mono-num text-[11px] font-semibold leading-tight ${
-                                cell.tone === "oxblood"
-                                  ? "text-[#5c1a24]"
-                                  : cell.tone === "brass"
-                                    ? "text-[#7a5b1b]"
-                                    : "text-[#241419]"
+                                cell.tone === "booked"
+                                  ? "text-ink"
+                                  : cell.tone === "check"
+                                    ? "text-warning"
+                                    : "text-ink"
                               }`}
                             >
                               {cell.primaryCheck}
                             </span>
-                            <span className="mt-0.5 text-[10px] leading-tight text-[#6f5f63]">
+                            <span className="mt-0.5 text-[10px] leading-tight text-ink-2">
                               {cell.secondaryCheck}
                             </span>
                           </div>
@@ -329,33 +342,33 @@ export function BookingSpotlight({
           </div>
         </div>
 
-        <ul className="mt-3 space-y-1 border-t border-[#e2d7cf] pt-3 text-xs text-[#6f5f63]">
+        <ul className="mt-4 space-y-1.5 border-t border-line pt-4 text-xs text-ink-2">
           <li>
-            <span className="font-mono-num font-medium text-[#241419]">
+            <span className="font-mono-num font-medium text-ink">
               Deposit &amp; cutoff:
             </span>{" "}
             Demo deposit held at booking, refundable up to {cancellationWindowHours} hours
             before the appointment.
           </li>
           <li>
-            <span className="font-mono-num font-medium text-[#241419]">
+            <span className="font-mono-num font-medium text-ink">
               Reminders:
             </span>{" "}
             24h and 2h email reminder records scheduled automatically per confirmed visit.
           </li>
           <li>
-            <span className="font-mono-num font-medium text-[#241419]">
+            <span className="font-mono-num font-medium text-ink">
               Slot lock &amp; buffer:
             </span>{" "}
             Minute-level locks prevent double booking and keep a {bufferMinutes}-minute
             buffer between visits.
           </li>
           <li>
-            <span className="font-mono-num font-medium text-[#241419]">
-              Workload shading (Demo):
+            <span className="font-mono-num font-medium text-ink">
+              Diary shading (Demo):
             </span>{" "}
-            Oxblood cells show locked bookings with deposits; brass cells mark buffer and
-            reminder checks.
+            Teal tinted cells mark locked bookings with deposits; muted
+            cells mark buffer and reminder checks.
           </li>
         </ul>
       </div>

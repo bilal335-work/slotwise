@@ -92,12 +92,12 @@ export function BookingStatusTabs({
       ref={containerRef}
       role="navigation"
       aria-label="Booking status filter"
-      className="relative flex flex-wrap gap-1.5"
+      className="relative flex flex-wrap gap-1.5 rounded-[3px] border border-line bg-surface p-1"
     >
       {pill && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute z-10 rounded-sm bg-[#5c1a24]"
+          className="pointer-events-none absolute z-10 rounded-[3px] bg-teal"
           style={{
             left: pill.left,
             right: pill.right,
@@ -124,14 +124,20 @@ export function BookingStatusTabs({
             href={href}
             aria-current={active ? "page" : undefined}
             onClick={() => setOptimisticFilter(tab.key)}
-            className={`relative z-20 rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c1a24] ${
+            className={`relative z-20 inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               active
                 ? pill
-                  ? "border-transparent bg-transparent text-[#fbf9f6]"
-                  : "border-[#5c1a24] bg-[#5c1a24] text-[#fbf9f6]"
-                : "border-[#e2d7cf] bg-transparent text-[#6f5f63] hover:bg-[#ffffff] hover:text-[#241419]"
+                  ? "border-transparent bg-transparent font-semibold text-on-teal"
+                  : "border-teal bg-teal font-semibold text-on-teal"
+                : "border-transparent bg-transparent font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"
             }`}
           >
+            {active && (
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+              />
+            )}
             <span className="relative z-20">{tab.label}</span>
           </Link>
         );

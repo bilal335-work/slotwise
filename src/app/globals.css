@@ -1,32 +1,143 @@
 @import "tailwindcss";
 
+/* Slotwise tokens: appointment diary, deep teal ink, one coral accent.
+   Every colour in the UI comes from here, no raw values in components. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-tint: var(--accent-tint);
+  --color-on-accent: var(--on-accent);
+  --color-teal: var(--teal);
+  --color-teal-mid: var(--teal-mid);
+  --color-on-teal: var(--on-teal);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+}
+
 :root {
-  --bg-paper: #fbf9f6;
-  --bg-card: #ffffff;
-  --bg-muted: #f4efe8;
-  --ink-primary: #241419;
-  --ink-secondary: #6f5f63;
-  --border-stone: #e2d7cf;
-  --accent-oxblood: #5c1a24;
-  --accent-oxblood-hover: #47131c;
-  --accent-brass: #b08a3c;
-  --accent-green: #2e5e4e;
+  color-scheme: light;
+  --paper: #f6f3ec;
+  --surface: #fffdf7;
+  --surface-2: #efe9dc;
+  --ink: #0c2e2c;
+  --ink-2: #4f645c;
+  --line: #d8d2c2;
+  --accent: #c2431f;
+  --accent-hover: #a83618;
+  --accent-tint: #f9e2d6;
+  --on-accent: #fff6ec;
+  --teal: #0c2e2c;
+  --teal-mid: #14524c;
+  --on-teal: #f2ede1;
+  --success: #1e6b4f;
+  --warning: #8a5f0e;
+  --danger: #b3261e;
 }
 
 body {
-  background-color: var(--bg-paper);
-  color: var(--ink-primary);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 .font-display {
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .font-mono-num {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-tint);
+  color: var(--ink);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--teal);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--accent);
+  font: inherit;
+}
+
+html {
+  scrollbar-color: var(--line) var(--paper);
+}
+
+/* Vertical time ruler: hour ticks down a rail, the diary motif. */
+.time-ruler {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--line) 0,
+    var(--line) 1px,
+    transparent 1px,
+    transparent 48px
+  );
+  background-position: right top;
+  background-repeat: repeat-y;
+  background-size: 10px 48px;
+}
+
+.time-ruler-dark {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(242, 237, 225, 0.35) 0,
+    rgba(242, 237, 225, 0.35) 1px,
+    transparent 1px,
+    transparent 48px
+  );
+  background-position: right top;
+  background-repeat: repeat-y;
+  background-size: 10px 48px;
+}
+
+/* Breaks and unavailable time in the diary grid. */
+.diary-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 6px,
+    rgba(12, 46, 44, 0.07) 6px,
+    rgba(12, 46, 44, 0.07) 7px
+  );
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 50;
+  background: var(--teal);
+  color: var(--on-teal);
+  padding: 8px 16px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-link:focus-visible {
+  top: 16px;
 }
 
 @keyframes slotwise-switch-on {
@@ -79,9 +190,9 @@ body {
 .slotwise-skeleton {
   background: linear-gradient(
     90deg,
-    #f4efe8 0%,
-    rgba(176, 138, 60, 0.16) 50%,
-    #f4efe8 100%
+    var(--surface-2) 0%,
+    rgba(12, 46, 44, 0.08) 50%,
+    var(--surface-2) 100%
   );
   background-size: 200% 100%;
   animation: slotwise-shimmer 1.4s ease-in-out infinite;
@@ -124,9 +235,9 @@ body {
   transform-origin: left center;
   background: linear-gradient(
     90deg,
-    rgba(176, 138, 60, 0.35) 0%,
-    rgba(176, 138, 60, 0.62) 50%,
-    rgba(176, 138, 60, 0.35) 100%
+    rgba(242, 237, 225, 0.22) 0%,
+    rgba(255, 253, 247, 0.42) 50%,
+    rgba(242, 237, 225, 0.22) 100%
   );
   background-size: 200% 100%;
   animation:
@@ -144,7 +255,7 @@ button:not(:disabled):active {
 
 .slotwise-spotlight-overlay {
   opacity: 0;
-  transition: opacity 150ms ease;
+  transition: opacity 200ms ease;
 }
 
 .slotwise-spotlight-panel[data-pointer="active"] .slotwise-spotlight-overlay {

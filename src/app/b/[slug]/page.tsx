@@ -43,85 +43,88 @@ export default async function PublicBusinessBookingPage({
   const paymentMode = getPaymentModeInfo();
 
   return (
-    <div className="min-h-screen bg-[#fbf9f6] text-[#241419]">
+    <div className="min-h-screen bg-paper text-ink">
       {business.isDemo && (
-        <div className="border-b border-[#e2d7cf] bg-[#f4efe8] px-4 py-2.5 text-center text-xs text-[#6f5f63] sm:px-6">
-          <span className="font-semibold text-[#5c1a24]">Fictional Demo Business</span>
+        <div className="border-b border-line bg-surface-2 px-4 py-2.5 text-center text-xs text-ink-2 sm:px-6">
+          <span className="font-mono-num font-semibold uppercase tracking-wider text-ink">
+            Fictional Demo Business
+          </span>
           {" · "}
           Payments run in {paymentMode.label}. No real card is charged and emails are
           logged locally.
         </div>
       )}
 
-      <header className="border-t-[6px] border-t-[#5c1a24] bg-[#ffffff]">
-        <div className="h-[1px] w-full bg-[#b08a3c]" aria-hidden="true" />
-        <div className="border-b border-[#e2d7cf]">
-          <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e2d7cf] pb-4">
+      <header className="border-b border-line bg-surface">
+        <div className="h-1 w-full bg-teal" aria-hidden="true" />
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 rounded-[3px] text-xs text-ink-2 transition hover:text-ink"
+            >
+              <Logo size={18} />
+              <span className="font-mono-num uppercase tracking-[0.12em]">
+                Booked with Slotwise
+              </span>
+            </Link>
+
+            <div className="flex items-center gap-2.5 text-xs">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 text-xs text-[#6f5f63] transition hover:text-[#241419]"
+                className="rounded-[3px] border border-line bg-surface px-3 py-1.5 font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink"
               >
-                <Logo size={16} />
-                <span className="font-mono-num uppercase tracking-[0.12em]">
-                  Booked with Slotwise
-                </span>
+                About Slotwise
               </Link>
-
-              <div className="flex items-center gap-2.5 text-xs">
-                <Link
-                  href="/"
-                  className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] px-3 py-1.5 font-medium text-[#6f5f63] transition hover:text-[#241419]"
-                >
-                  About Slotwise
-                </Link>
-                <Link
-                  href="/login"
-                  className="rounded-sm bg-[#241419] px-3.5 py-1.5 font-medium text-[#fbf9f6] transition hover:bg-[#5c1a24]"
-                >
-                  Owner login
-                </Link>
-              </div>
+              <Link
+                href="/login"
+                className="rounded-[3px] border border-ink bg-teal px-3.5 py-1.5 font-medium text-on-teal transition hover:bg-teal-mid"
+              >
+                Owner login
+              </Link>
             </div>
+          </div>
 
-            <div className="mt-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5c1a24]">
+          <div className="mt-6">
+            <div className="flex items-center gap-2">
+              <span className="h-[1px] w-6 bg-accent" aria-hidden="true" />
+              <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.16em] text-ink-2">
                 {business.category}
               </p>
-              <h1 className="font-display mt-1.5 text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-[#241419] sm:text-5xl">
-                {business.name}
-              </h1>
-              {business.description && (
-                <p className="mt-2.5 max-w-[68ch] text-sm leading-relaxed text-[#6f5f63]">
-                  {business.description}
-                </p>
+            </div>
+            <h1 className="font-display mt-2 text-4xl leading-[1.04] tracking-[-0.03em] text-ink sm:text-5xl">
+              {business.name}
+            </h1>
+            {business.description && (
+              <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-ink-2">
+                {business.description}
+              </p>
+            )}
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono-num text-xs text-ink-2">
+              {business.address && (
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  {business.address}
+                </span>
               )}
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono-num text-xs text-[#6f5f63]">
-                {business.address && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-[#5c1a24]" />
-                    {business.address}
-                  </span>
-                )}
-                {business.phone && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <Phone className="h-3.5 w-3.5 text-[#5c1a24]" />
-                    {business.phone}
-                  </span>
-                )}
-              </div>
+              {business.phone && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Phone className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
+                  {business.phone}
+                </span>
+              )}
             </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         {business.services.length === 0 || business.staff.length === 0 ? (
-          <div className="rounded-sm border border-[#e2d7cf] bg-[#ffffff] p-8 text-center">
-            <h2 className="font-display text-xl font-bold text-[#241419]">
+          <div className="rounded-[6px] border border-line bg-surface p-8 text-center">
+            <h2 className="font-display text-xl text-ink">
               Online booking isn&apos;t open yet
             </h2>
-            <p className="mt-2 text-sm text-[#6f5f63]">
+            <p className="mt-2 text-sm text-ink-2">
               This shop hasn&apos;t added active services and staff hours yet.
             </p>
           </div>

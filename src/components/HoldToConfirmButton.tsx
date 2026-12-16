@@ -23,7 +23,7 @@ export function HoldToConfirmButton({
   holdDurationMs = 900,
   hint = "Hold to confirm",
   hintPosition = "below",
-  className = "rounded-sm px-4 py-2 font-semibold",
+  className = "rounded-[3px] px-4 py-2 font-semibold",
 }: HoldToConfirmButtonProps) {
   const [holding, setHolding] = useState(false);
   const [armed, setArmed] = useState(false);
@@ -185,22 +185,22 @@ export function HoldToConfirmButton({
       onKeyDown={handleKeyDown}
       onClick={handleClick}
       onBlur={handleBlur}
-      className={`relative inline-flex touch-none select-none items-center justify-center overflow-hidden border text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c1a24] disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`relative inline-flex touch-none select-none items-center justify-center overflow-hidden rounded-[3px] border text-xs transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50 ${
         armed
-          ? "border-[#5c1a24] bg-[#5c1a24] text-[#fbf9f6]"
-          : "border-[#5c1a24]/35 bg-[#5c1a24]/10 text-[#5c1a24] hover:bg-[#5c1a24]/20"
+          ? "border-danger bg-danger text-surface"
+          : "border-danger/40 bg-danger/10 text-danger hover:bg-danger/15"
       } ${className}`}
     >
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
         <span>{displayLabel}</span>
         {showInlineHint && (
-          <span className="text-[10px] font-normal opacity-75">{hint}</span>
+          <span className="font-mono-num text-[10px] font-normal opacity-80">{hint}</span>
         )}
       </span>
 
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#5c1a24] text-[#fbf9f6]"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-danger text-surface"
         style={{
           clipPath: holding ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)",
           transitionProperty: "clip-path",
@@ -211,7 +211,7 @@ export function HoldToConfirmButton({
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
           <span>{displayLabel}</span>
           {showInlineHint && (
-            <span className="text-[10px] font-normal opacity-80">{hint}</span>
+            <span className="font-mono-num text-[10px] font-normal opacity-85">{hint}</span>
           )}
         </span>
       </span>
@@ -226,7 +226,7 @@ export function HoldToConfirmButton({
     return (
       <div className="inline-flex flex-col items-start gap-1">
         {buttonNode}
-        <span className="text-[11px] text-[#6f5f63]">{hint}</span>
+        <span className="font-mono-num text-[11px] text-ink-2">{hint}</span>
       </div>
     );
   }
