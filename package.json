@@ -13,7 +13,13 @@
     "db:seed": "tsx prisma/seed.ts",
     "reminders:run": "tsx src/scripts/run-reminders.ts"
   },
-  "keywords": ["booking", "appointments", "nextjs", "prisma", "sqlite"],
+  "keywords": [
+    "booking",
+    "appointments",
+    "nextjs",
+    "prisma",
+    "sqlite"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
@@ -21,7 +27,7 @@
     "bcryptjs": "^3.0.3",
     "lucide-react": "^0.475.0",
     "luxon": "^3.7.2",
-    "next": "^15.5.29",
+    "next": "^15.5.31",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "stripe": "^17.7.0",
