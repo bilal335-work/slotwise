@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { todayDateInZone } from "@/lib/format";
 import { ManageBookingClient } from "@/components/ManageBookingClient";
@@ -42,28 +43,32 @@ export default async function ManageBookingPage({
     booking.status === "CONFIRMED" && booking.startAt.getTime() > now.getTime();
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <header>
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-lg text-xs text-ink-2 transition hover:text-ink"
-          >
-            <Logo size={18} />
-            <span className="">
-              Slotwise
+    <div className="min-h-screen w-full bg-[#e8e6eb] p-2 text-[#16141f] sm:p-3 xl:p-4">
+      <div className="min-h-[calc(100vh-16px)] w-full rounded-[26px] bg-[#f3f3f6] p-3 sm:min-h-[calc(100vh-24px)] sm:rounded-[30px] sm:p-4 xl:min-h-[calc(100vh-32px)] xl:px-5 xl:py-5">
+      <header className="flex items-center justify-between gap-4">
+        <div className="flex h-[52px] items-center gap-3 rounded-full bg-white pl-2.5 pr-4">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <Logo size={32} />
+              <span className="text-[15.5px] font-semibold tracking-[-0.02em] text-[#16141f]">
+                Slotwise
+              </span>
+            </Link>
+            <span className="hidden h-4 w-px bg-[#e8e5ec] sm:inline-block" aria-hidden="true" />
+            <span className="hidden text-[13px] font-medium text-[#5c5969] sm:inline">
+              Manage Booking
             </span>
-          </Link>
-          <Link
-            href={`/b/${booking.business.slug}`}
-            className="text-sm font-medium underline underline-offset-4"
-          >
-            {booking.business.name}
-          </Link>
         </div>
+
+        <Link
+          href={`/b/${booking.business.slug}`}
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-medium text-[#16141f] transition-all duration-300 ease-out hover:bg-[#faf0f4] hover:text-[#ad4278]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          {booking.business.name}
+        </Link>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mt-5 w-full">
         <ManageBookingClient
           manageToken={token}
           booking={{
@@ -121,6 +126,7 @@ export default async function ManageBookingPage({
           canModifyOnline={canModifyOnline}
         />
       </main>
+      </div>
     </div>
   );
 }

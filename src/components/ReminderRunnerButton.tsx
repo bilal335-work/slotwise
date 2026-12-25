@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Play } from "lucide-react";
 
 export function ReminderRunnerButton() {
   const router = useRouter();
@@ -27,23 +28,22 @@ export function ReminderRunnerButton() {
     }
   }
 
-  const buttonClass =
-    "rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-2 disabled:opacity-50";
-
-  const resultClass = "text-[13px] text-ink-2";
-
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-2.5">
       <button
         type="button"
         onClick={handleRun}
         disabled={running}
-        className={buttonClass}
+        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#3a1b2d] px-4 text-[12.5px] font-medium text-white transition-all duration-300 ease-out hover:bg-[#4e253d] disabled:opacity-50"
       >
+        <Play className="h-3.5 w-3.5" aria-hidden="true" />
         {running ? "Running..." : "Run due reminders"}
       </button>
       {result && (
-        <span role="status" className={resultClass}>
+        <span
+          role="status"
+          className="rounded-full bg-[#f5f3f7] px-3 py-1 text-[12px] font-medium text-[#5c5969]"
+        >
           {result}
         </span>
       )}

@@ -45,25 +45,25 @@ export function BookingActionsClient({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-1.5">
       <button
         type="button"
         disabled={loading !== null}
         onClick={() => updateStatus("COMPLETED")}
-        className="rounded-lg border border-ink/30 bg-surface px-2.5 py-1 text-xs font-medium text-ink transition hover:bg-surface-2 disabled:opacity-50"
+        className="rounded-full bg-[#ecfdf5] px-3 py-1.5 text-[12px] font-medium text-[#209e54] transition-all duration-300 ease-out hover:bg-[#dcfce7] disabled:opacity-50"
       >
-        {loading === "COMPLETED" ? "Saving..." : "Mark completed"}
+        {loading === "COMPLETED" ? "Saving..." : "Complete"}
       </button>
       <button
         type="button"
         disabled={loading !== null}
         onClick={() => updateStatus("NO_SHOW")}
-        className="rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-1 text-xs font-medium text-warning transition hover:bg-warning/20 disabled:opacity-50"
+        className="rounded-full bg-[#fffbeb] px-3 py-1.5 text-[12px] font-medium text-[#b45309] transition-all duration-300 ease-out hover:bg-[#fef3c7] disabled:opacity-50"
       >
-        {loading === "NO_SHOW" ? "Saving..." : "Mark no-show"}
+        {loading === "NO_SHOW" ? "Saving..." : "No-show"}
       </button>
       {!compact && (
-        <div className="ml-auto border-l border-line pl-3">
+        <div className="ml-auto border-l border-[#e8e5ec] pl-3">
           <HoldToConfirmButton
             label="Cancel & refund deposit"
             busyLabel="Cancelling..."
@@ -72,12 +72,12 @@ export function BookingActionsClient({
             onConfirm={() => updateStatus("CANCELLED")}
             hint="Hold"
             hintPosition="inline"
-            className="rounded-lg px-2.5 py-1 font-medium"
+            className="rounded-full px-3.5 py-1.5 font-medium"
           />
         </div>
       )}
       {error && (
-        <span role="alert" className="text-[13px] text-danger">
+        <span role="alert" className="text-[12.5px] font-medium text-[#dc2626]">
           {error}
         </span>
       )}

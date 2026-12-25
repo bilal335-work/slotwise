@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Plus } from "lucide-react";
 import { formatDuration, formatMoney } from "@/lib/format";
 
 interface ServiceItem {
@@ -129,44 +130,59 @@ export function ServicesManagerClient({
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-      <div className="rounded-lg bg-surface lg:col-span-7">
-        <div className="border-b border-line px-6 py-4">
-          <h2 className="text-lg font-semibold tracking-tight">
-            Current services
-          </h2>
+    <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
+      <div className="sw-card p-4 sm:p-[18px] lg:col-span-7">
+        <div className="flex items-center justify-between gap-2 pb-4">
+          <div>
+            <h2 className="text-[17px] font-medium tracking-[-0.015em] text-[#16141f]">
+              Current Services
+            </h2>
+            <p className="mt-0.5 text-[12.5px] text-[#5c5969]">
+              Toggle visibility to show or hide services on your public booking page.
+            </p>
+          </div>
+          <span className="rounded-full bg-[#faf0f4] px-3 py-1 font-mono-num text-[12px] font-semibold text-[#ad4278]">
+            {initialServices.length} total
+          </span>
         </div>
 
-        <div className="divide-y divide-line">
+        <div className="space-y-2.5">
           {initialServices.map((service) => {
             const isActive = optimisticActive[service.id] ?? service.isActive;
             const anim = toggleAnim[service.id];
             return (
               <div
                 key={service.id}
-                className="flex flex-wrap items-center justify-between gap-4 px-6 py-4"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] bg-[#f5f3f7] px-4 py-3.5 transition-all duration-300 ease-out hover:bg-[#efebf3]"
               >
-                <div>
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <p className="font-semibold text-ink">{service.name}</p>
+                    <p className="font-semibold text-[#16141f]">{service.name}</p>
                     {!isActive && (
-                      <span className="text-[13px] text-ink-2">
+                      <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#5c5969]">
                         Hidden
                       </span>
                     )}
                   </div>
                   {service.description && (
-                    <p className="mt-0.5 text-xs text-ink-2">{service.description}</p>
+                    <p className="mt-0.5 text-[12.5px] text-[#5c5969]">
+                      {service.description}
+                    </p>
                   )}
-                  <p className="mt-1 font-mono-num text-xs text-ink-2">
+                  <p className="mt-1.5 font-mono-num text-[12px] text-[#5c5969]">
                     {formatDuration(service.durationMinutes)} ·{" "}
-                    {formatMoney(service.priceCents, currency)} total ·{" "}
-                    {formatMoney(service.depositCents, currency)} deposit
+                    <span className="font-semibold text-[#16141f]">
+                      {formatMoney(service.priceCents, currency)}
+                    </span>{" "}
+                    total ·{" "}
+                    <span className="font-semibold text-[#ad4278]">
+                      {formatMoney(service.depositCents, currency)} deposit
+                    </span>
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <span className="w-11 text-right font-mono-num text-[11px] font-medium text-ink-2">
+                  <span className="w-12 text-right font-mono-num text-[11.5px] font-medium text-[#5c5969]">
                     {isActive ? "Visible" : "Hidden"}
                   </span>
                   <button
@@ -175,17 +191,15 @@ export function ServicesManagerClient({
                     aria-checked={isActive}
                     aria-label={`Service visible on booking page for ${service.name}`}
                     onClick={() => handleToggle(service)}
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border p-[2px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border p-[2px] transition-all duration-300 ease-out ${
                       isActive
-                        ? "border-teal bg-teal"
-                        : "border-line bg-surface-2 hover:border-ink/30"
+                        ? "border-[#ad4278] bg-[#ad4278]"
+                        : "border-[#d8d3de] bg-[#e2dde8]"
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none block h-[18px] w-[18px] rounded-full ${
-                        isActive ? "bg-paper" : "bg-ink-2"
-                      } ${
+                      className={`pointer-events-none block h-[18px] w-[18px] rounded-full bg-white shadow-sm ${
                         anim === "on"
                           ? "slotwise-switch-on"
                           : anim === "off"
@@ -203,18 +217,21 @@ export function ServicesManagerClient({
         </div>
       </div>
 
-      <form
-        onSubmit={handleAdd}
-        className="rounded-lg bg-surface p-6 lg:col-span-5"
-      >
-        <h2 className="text-lg font-semibold tracking-tight">
-          Add a service
-        </h2>
-        <div className="mt-4 space-y-4">
+      <form onSubmit={handleAdd} className="sw-card p-5 sm:p-6 lg:col-span-5">
+        <div className="pb-4">
+          <h2 className="text-[17px] font-medium tracking-[-0.015em] text-[#16141f]">
+            Add a Service
+          </h2>
+          <p className="mt-0.5 text-[12.5px] text-[#5c5969]">
+            New services appear immediately on your public booking page.
+          </p>
+        </div>
+
+        <div className="space-y-4">
           <div>
             <label
               htmlFor="service-name"
-              className="block text-sm font-medium text-ink"
+              className="block text-[12.5px] font-medium text-[#16141f]"
             >
               Service name
             </label>
@@ -224,14 +241,14 @@ export function ServicesManagerClient({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Straight-Razor Shave"
-              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1.5 w-full rounded-[14px] border border-[#e5e1ea] bg-[#f5f3f7] px-3.5 py-2.5 text-[13.5px] text-[#16141f] focus:bg-white"
             />
           </div>
 
           <div>
             <label
               htmlFor="service-description"
-              className="block text-sm font-medium text-ink"
+              className="block text-[12.5px] font-medium text-[#16141f]"
             >
               Description
             </label>
@@ -241,7 +258,7 @@ export function ServicesManagerClient({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Warm lather, two-pass shave, and cold towel finish."
-              className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-teal"
+              className="mt-1.5 w-full rounded-[14px] border border-[#e5e1ea] bg-[#f5f3f7] px-3.5 py-2.5 text-[13.5px] text-[#16141f] focus:bg-white"
             />
           </div>
 
@@ -249,9 +266,9 @@ export function ServicesManagerClient({
             <div>
               <label
                 htmlFor="service-duration"
-                className="block text-xs font-medium text-ink-2"
+                className="block text-[12px] font-medium text-[#5c5969]"
               >
-                Duration (min)
+                Duration (m)
               </label>
               <input
                 id="service-duration"
@@ -261,13 +278,13 @@ export function ServicesManagerClient({
                 step={5}
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-line bg-paper px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal"
+                className="mt-1.5 w-full rounded-[14px] border border-[#e5e1ea] bg-[#f5f3f7] px-3 py-2 font-mono-num text-[13.5px] text-[#16141f] focus:bg-white"
               />
             </div>
             <div>
               <label
                 htmlFor="service-price"
-                className="block text-xs font-medium text-ink-2"
+                className="block text-[12px] font-medium text-[#5c5969]"
               >
                 Price ($)
               </label>
@@ -281,13 +298,13 @@ export function ServicesManagerClient({
                   setPriceDollars(e.target.value);
                   if (depositError) setDepositError(null);
                 }}
-                className="mt-1 w-full rounded-lg border border-line bg-paper px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal"
+                className="mt-1.5 w-full rounded-[14px] border border-[#e5e1ea] bg-[#f5f3f7] px-3 py-2 font-mono-num text-[13.5px] text-[#16141f] focus:bg-white"
               />
             </div>
             <div>
               <label
                 htmlFor="service-deposit"
-                className="block text-xs font-medium text-ink-2"
+                className="block text-[12px] font-medium text-[#5c5969]"
               >
                 Deposit ($)
               </label>
@@ -303,15 +320,18 @@ export function ServicesManagerClient({
                   setDepositDollars(e.target.value);
                   if (depositError) setDepositError(null);
                 }}
-                className={`mt-1 w-full rounded-lg border bg-surface px-2.5 py-2 font-mono-num text-sm text-ink focus:border-teal ${
-                  depositError ? "border-teal" : "border-line"
+                className={`mt-1.5 w-full rounded-[14px] border bg-[#f5f3f7] px-3 py-2 font-mono-num text-[13.5px] text-[#16141f] focus:bg-white ${
+                  depositError ? "border-[#dc2626]" : "border-[#e5e1ea]"
                 }`}
               />
             </div>
           </div>
 
           {depositError && (
-            <p id="service-deposit-error" className="text-[13px] text-danger">
+            <p
+              id="service-deposit-error"
+              className="rounded-[14px] bg-[#fef2f2] px-3.5 py-2 text-[12.5px] text-[#dc2626]"
+            >
               {depositError}
             </p>
           )}
@@ -319,7 +339,7 @@ export function ServicesManagerClient({
           {error && (
             <p
               role="alert"
-              className="rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-[13px] text-success"
+              className="rounded-[14px] bg-[#fef2f2] px-3.5 py-2 text-[12.5px] text-[#dc2626]"
             >
               {error}
             </p>
@@ -328,8 +348,9 @@ export function ServicesManagerClient({
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-lg bg-teal px-4 py-2.5 text-sm font-semibold text-on-teal transition hover:bg-teal-mid disabled:opacity-50"
+            className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-2xl bg-[#3a1b2d] px-4 text-[13.5px] font-medium text-white transition-all duration-300 ease-out hover:bg-[#4e253d] disabled:opacity-50"
           >
+            <Plus className="h-4 w-4" aria-hidden="true" />
             {saving ? "Adding..." : "Add service"}
           </button>
         </div>

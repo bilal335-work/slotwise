@@ -22,20 +22,26 @@ export function todayDateInZone(timezone: string, now: Date = new Date()): strin
   return DateTime.fromJSDate(now, { zone: timezone }).toISODate() ?? "2026-12-15";
 }
 
-export function formatDateInZone(date: Date, timezone: string): string {
-  return DateTime.fromJSDate(date, { zone: timezone }).toFormat("EEE, MMM d, yyyy");
+function toLuxon(date: Date | string, timezone: string): DateTime {
+  return typeof date === "string"
+    ? DateTime.fromISO(date, { zone: timezone })
+    : DateTime.fromJSDate(date, { zone: timezone });
 }
 
-export function formatTimeInZone(date: Date, timezone: string): string {
-  return DateTime.fromJSDate(date, { zone: timezone }).toFormat("h:mm a");
+export function formatDateInZone(date: Date | string, timezone: string): string {
+  return toLuxon(date, timezone).toFormat("EEE, MMM d, yyyy");
 }
 
-export function formatTimeWithZoneAbbr(date: Date, timezone: string): string {
-  return DateTime.fromJSDate(date, { zone: timezone }).toFormat("h:mm a ZZZZ");
+export function formatTimeInZone(date: Date | string, timezone: string): string {
+  return toLuxon(date, timezone).toFormat("h:mm a");
 }
 
-export function formatDateTimeInZone(date: Date, timezone: string): string {
-  return DateTime.fromJSDate(date, { zone: timezone }).toFormat("EEE, MMM d 'at' h:mm a ZZZZ");
+export function formatTimeWithZoneAbbr(date: Date | string, timezone: string): string {
+  return toLuxon(date, timezone).toFormat("h:mm a ZZZZ");
+}
+
+export function formatDateTimeInZone(date: Date | string, timezone: string): string {
+  return toLuxon(date, timezone).toFormat("EEE, MMM d 'at' h:mm a ZZZZ");
 }
 
 export function slugify(input: string): string {
@@ -56,6 +62,7 @@ const REMINDER_TYPE_LABELS: Record<string, string> = {
 const REMINDER_STATUS_LABELS: Record<string, string> = {
   PENDING: "Pending",
   SENT: "Sent",
+  CANCELLED: "Cancelled",
   FAILED: "Failed",
   SKIPPED: "Skipped",
 };

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* Slotwise tokens: warm stepped neutrals, teal ink, coral accent barely used.
-   Every colour in the UI comes from here, no raw values in components. */
+/* Slotwise unified tokens: Rose-Plum brand palette with Finexy shell geometry */
 @theme inline {
   --color-paper: var(--paper);
   --color-surface: var(--surface);
@@ -23,28 +22,28 @@
 
 :root {
   color-scheme: light;
-  --paper: #f4f1ea;
-  --surface: #fbf9f4;
-  --surface-2: #eae4d6;
-  --ink: #14322e;
-  --ink-2: #5c6f68;
-  --line: #ddd5c4;
-  --accent: #c7502e;
-  --accent-hover: #ad3f20;
-  --accent-tint: #f3ddd2;
-  --on-accent: #fff8f1;
-  --teal: #14322e;
-  --teal-mid: #1d4a43;
-  --on-teal: #f6f2e9;
-  --success: #22684e;
-  --warning: #8a5f0e;
-  --danger: #b3261e;
+  --paper: #f3f3f6;
+  --surface: #ffffff;
+  --surface-2: #f5f3f7;
+  --ink: #16141f;
+  --ink-2: #5c5969;
+  --line: #e8e5ec;
+  --accent: #ad4278;
+  --accent-hover: #8f3262;
+  --accent-tint: #faf0f4;
+  --on-accent: #ffffff;
+  --teal: #3a1b2d;
+  --teal-mid: #4e253d;
+  --on-teal: #ffffff;
+  --success: #209e54;
+  --warning: #d97706;
+  --danger: #dc2626;
 }
 
 body {
   background-color: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-jakarta), var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -53,30 +52,96 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-*:focus-visible {
-  outline: 2px solid var(--accent);
+/* Zero-specificity smooth default hover/focus transitions for all app controls */
+:where(a, button, input, select, textarea, tr, [role="tab"], [role="switch"]) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 260ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Single crisp solid focus border on all form fields — zero double border + outline ring gap */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus-visible,
+select:focus,
+select:focus-visible,
+textarea:focus,
+textarea:focus-visible {
+  outline: none !important;
+  border-color: #ad4278 !important;
+  box-shadow: none !important;
+}
+
+.auth-pill-field input:focus,
+.auth-pill-field input:focus-visible,
+.auth-pill-field select:focus,
+.auth-pill-field select:focus-visible {
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #ad4278;
   outline-offset: 2px;
 }
 
 ::selection {
-  background: var(--accent-tint);
-  color: var(--ink);
+  background: #f3d8e4;
+  color: #16141f;
 }
 
 input[type="checkbox"],
 input[type="radio"] {
-  accent-color: var(--teal);
+  accent-color: #ad4278;
 }
 
 input,
 textarea,
 select {
-  caret-color: var(--accent);
+  caret-color: #ad4278;
   font: inherit;
 }
 
-html {
-  scrollbar-color: var(--line) var(--paper);
+/* Hide scrollbars everywhere while keeping smooth scrolling active */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Finexy-inspired card & hatch utilities in Slotwise rose-plum palette */
+.sw-card {
+  border-radius: 22px;
+  background-color: #ffffff;
+}
+
+.sw-inset {
+  border-radius: 16px;
+  background-color: #f5f3f7;
+}
+
+.sw-striped-track {
+  background-color: #f3f1f6;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #e5e1ea 0 2px,
+    transparent 2px 7px
+  );
+}
+
+.sw-rose-hatch {
+  background-color: #ad4278;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.32) 0 2px,
+    transparent 2px 6px
+  );
 }
 
 .skip-link {
@@ -84,10 +149,10 @@ html {
   left: 16px;
   top: -48px;
   z-index: 50;
-  background: var(--teal);
-  color: var(--on-teal);
+  background: #3a1b2d;
+  color: #ffffff;
   padding: 8px 16px;
-  border-radius: 3px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -96,13 +161,27 @@ html {
   top: 16px;
 }
 
+/* Instant pure opacity cross-dissolve for console tab switching and auth mode switching */
+@keyframes console-dissolve {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.console-dissolve {
+  animation: console-dissolve 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes slotwise-switch-on {
   0% {
     transform: translateX(0) scaleX(1);
     transform-origin: left center;
   }
   45% {
-    transform: translateX(6px) scaleX(1.36);
+    transform: translateX(6px) scaleX(1.32);
     transform-origin: left center;
   }
   100% {
@@ -117,7 +196,7 @@ html {
     transform-origin: right center;
   }
   45% {
-    transform: translateX(14px) scaleX(1.36);
+    transform: translateX(14px) scaleX(1.32);
     transform-origin: right center;
   }
   100% {
@@ -146,9 +225,9 @@ html {
 .slotwise-skeleton {
   background: linear-gradient(
     90deg,
-    var(--surface-2) 0%,
-    rgba(12, 46, 44, 0.08) 50%,
-    var(--surface-2) 100%
+    #f5f3f7 0%,
+    rgba(173, 66, 120, 0.1) 50%,
+    #f5f3f7 100%
   );
   background-size: 200% 100%;
   animation: slotwise-shimmer 1.4s ease-in-out infinite;
@@ -167,72 +246,4 @@ html {
 
 .slotwise-reveal {
   animation: slotwise-reveal 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes slotwise-progress-fill {
-  0% {
-    transform: scaleX(0.06);
-  }
-  100% {
-    transform: scaleX(0.88);
-  }
-}
-
-@keyframes slotwise-progress-sheen {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-.slotwise-progress-sheen {
-  transform-origin: left center;
-  background: linear-gradient(
-    90deg,
-    rgba(242, 237, 225, 0.22) 0%,
-    rgba(255, 253, 247, 0.42) 50%,
-    rgba(242, 237, 225, 0.22) 100%
-  );
-  background-size: 200% 100%;
-  animation:
-    slotwise-progress-fill 2600ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
-    slotwise-progress-sheen 1.2s ease-in-out infinite;
-}
-
-button:not(:disabled) {
-  transition: transform 150ms ease;
-}
-
-button:not(:disabled):active {
-  transform: scale(0.98);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* Gentler, not dead: colour and opacity cues stay, movement goes. */
-  .slotwise-switch-on,
-  .slotwise-switch-off,
-  .slotwise-reveal {
-    animation: none;
-  }
-
-  .slotwise-skeleton {
-    animation: none;
-    background: var(--surface-2);
-  }
-
-  .slotwise-progress-sheen {
-    animation: none;
-    transform: scaleX(0.88);
-  }
-
-  /* Knob still lands on the correct side without the slide. */
-  .slotwise-switch-on {
-    transform: translateX(20px);
-  }
-
-  .slotwise-switch-off {
-    transform: translateX(0);
-  }
 }

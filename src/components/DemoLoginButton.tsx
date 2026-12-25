@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 
 export function DemoLoginButton({
   label = "Try demo owner dashboard",
@@ -10,7 +9,6 @@ export function DemoLoginButton({
   label?: string;
   className?: string;
 }) {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,15 +16,17 @@ export function DemoLoginButton({
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/auth/demo-login", { method: "POST" });
+      const res = await fetch("/api/auth/demo-login", {
+        method: "POST",
+        credentials: "same-origin",
+      });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error ?? "Could not sign into demo account.");
         setLoading(false);
         return;
       }
-      router.push("/dashboard");
-      router.refresh();
+      window.location.assign("/dashboard");
     } catch {
       setError("Network error while signing into demo.");
       setLoading(false);

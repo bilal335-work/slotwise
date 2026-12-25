@@ -18,9 +18,11 @@ interface PillRect {
 export function BookingStatusTabs({
   tabs,
   activeFilter,
+  onSelectFilter,
 }: {
   tabs: BookingStatusTab[];
   activeFilter: string;
+  onSelectFilter?: (key: string) => void;
 }) {
   const [optimisticFilter, setOptimisticFilter] = useState(activeFilter);
   const [pill, setPill] = useState<PillRect | null>(null);
@@ -82,9 +84,9 @@ export function BookingStatusTabs({
 
   const pillTransition =
     direction === "right"
-      ? "right 190ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, left 240ms cubic-bezier(0.22, 1, 0.36, 1) 45ms, top 200ms cubic-bezier(0.22, 1, 0.36, 1), height 200ms cubic-bezier(0.22, 1, 0.36, 1)"
+      ? "right 200ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, left 260ms cubic-bezier(0.22, 1, 0.36, 1) 45ms, top 220ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms cubic-bezier(0.22, 1, 0.36, 1)"
       : direction === "left"
-        ? "left 190ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, right 240ms cubic-bezier(0.22, 1, 0.36, 1) 45ms, top 200ms cubic-bezier(0.22, 1, 0.36, 1), height 200ms cubic-bezier(0.22, 1, 0.36, 1)"
+        ? "left 200ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, right 260ms cubic-bezier(0.22, 1, 0.36, 1) 45ms, top 220ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms cubic-bezier(0.22, 1, 0.36, 1)"
         : "none";
 
   return (
@@ -92,12 +94,12 @@ export function BookingStatusTabs({
       ref={containerRef}
       role="navigation"
       aria-label="Booking status filter"
-      className="relative flex flex-wrap gap-1 rounded-lg bg-surface-2/70 p-1"
+      className="relative flex flex-wrap gap-1 rounded-full bg-[#f5f3f7] p-1"
     >
       {pill && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute z-10 rounded-lg bg-surface"
+          className="pointer-events-none absolute z-10 rounded-full bg-[#3a1b2d]"
           style={{
             left: pill.left,
             right: pill.right,
@@ -123,21 +125,21 @@ export function BookingStatusTabs({
             }}
             href={href}
             aria-current={active ? "page" : undefined}
-            onClick={() => setOptimisticFilter(tab.key)}
-            className={`relative z-20 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            onClick={(e) => {
+              setOptimisticFilter(tab.key);
+              if (onSelectFilter) {
+                e.preventDefault();
+                onSelectFilter(tab.key);
+              }
+            }}
+            className={`relative z-20 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] transition-all duration-300 ease-out ${
               active
                 ? pill
-                  ? "border-transparent bg-transparent font-semibold text-ink"
-                  : "border-transparent bg-surface font-semibold text-ink"
-                : "border-transparent bg-transparent font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"
+                  ? "font-medium text-white"
+                  : "bg-[#3a1b2d] font-medium text-white"
+                : "font-medium text-[#5c5969] hover:text-[#16141f]"
             }`}
           >
-            {active && (
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-              />
-            )}
             <span className="relative z-20">{tab.label}</span>
           </Link>
         );

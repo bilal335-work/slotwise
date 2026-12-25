@@ -4,21 +4,30 @@
   "description": "Online appointment booking, deposit holding, and calendar management for local service businesses.",
   "private": true,
   "scripts": {
+    "postinstall": "prisma generate",
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
+    "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "reminders:run": "tsx src/scripts/run-reminders.ts"
   },
-  "keywords": ["booking", "appointments", "nextjs", "prisma", "sqlite"],
+  "keywords": [
+    "booking",
+    "appointments",
+    "nextjs",
+    "prisma",
+    "sqlite"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
+    "lenis": "^1.3.32",
     "lucide-react": "^0.475.0",
     "luxon": "^3.7.2",
     "next": "^15.5.29",
